@@ -1,0 +1,28 @@
+name: Atualizar conteúdo
+
+on:
+  schedule:
+    - cron: '17 10 * * *'   # 07h17 em São Paulo
+    - cron: '47 22 * * *'   # 19h47 em São Paulo (depois dos vídeos das 18h30)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/atualizar.mjs
+      - name: Salvar se mudou
+        run: |
+          if git diff --quiet data.json; then echo "Sem novidades"; exit 0; fi
+          git config user.name "Ascen Bot"
+          git config user.email "contato@ascencripto.com.br"
+          git add data.json
+          git commit -m "Atualiza conteúdo da página de links"
+          git push
