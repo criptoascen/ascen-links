@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ascen Cripto · Links oficiais</title>
-<meta name="description" content="Links oficiais da Ascen Cripto: consultoria gratuita, newsletter, Ascen Cast, Research Free, ferramentas e contato.">
+<meta name="description" content="Links oficiais da Ascen Cripto: consultoria gratuita, newsletter, Ascen Cast, research gratuito, ferramentas e contato.">
 <meta name="theme-color" content="#0A1A2E">
 <link rel="canonical" href="https://links.ascencripto.com.br/">
 <meta property="og:type" content="website">
@@ -116,6 +116,16 @@ h2 em{font-style:normal;color:var(--laranja)}
 .capa-res{display:block;aspect-ratio:3/2;overflow:hidden;border-bottom:1px solid var(--linha);background:#0c1d31}
 .capa-res img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .card:hover .capa-res img{transform:scale(1.04)}
+/* Produtos com as artes oficiais do site */
+.grade-prod{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prod{display:flex;flex-direction:column;background:var(--navy-up);border:1px solid var(--linha);border-radius:16px;overflow:hidden;transition:border-color .22s var(--ease),transform .22s var(--ease),box-shadow .22s}
+.prod:hover{border-color:rgba(201,169,110,.45);transform:translateY(-3px);box-shadow:var(--sombra)}
+.pimg{display:block;aspect-ratio:1200/466;overflow:hidden;background:#0c1d31}
+.pimg img{width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .6s var(--ease)}
+.prod:hover .pimg img{transform:scale(1.05)}
+.pt{padding:11px 13px 13px}
+.pt b{display:block;font-size:14.5px;font-weight:600}
+.pt span{display:block;font-size:12.5px;color:var(--txt3);margin-top:2px;line-height:1.35}
 /* Fundador */
 .fontes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 .fontes a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--linha);background:rgba(255,255,255,.02);font-size:13.5px;font-weight:500;line-height:1.25;transition:border-color .22s,background .22s,transform .22s}
@@ -224,7 +234,7 @@ footer p+p{margin-top:8px}
 </header>
 
 <div class="card destaque pad rv">
-  <div class="foto-topo"><img src="assets/img/consultoria.jpg" alt="Daniel Ascen em conversa" width="960" height="600"><span class="tag"><b>Daniel Ascen</b> · economista e especialista CEAV</span></div>
+  <div class="foto-topo"><img src="assets/img/consultoria.jpg" alt="Daniel Ascen em conversa" width="960" height="600"><span class="tag"><b>Daniel Ascen</b> · economista e fundador da Ascen</span></div>
   <div class="olho" style="margin:0 0 12px">Consultoria gratuita</div>
   <h2>Uma conversa sobre o seu portfólio, <em>sem&nbsp;custo.</em></h2>
   <p class="p">Cerca de 45 minutos com a Ascen para entender seus objetivos, seu perfil de risco e o que pode ser melhor estruturado na sua carteira.</p>
@@ -319,19 +329,19 @@ footer p+p{margin-top:8px}
 <section class="rv">
   <div class="olho">Ferramentas gratuitas</div>
   <div class="lista">
-    <a class="linha" data-k="ferr-glossario" href="https://ascencripto.com.br/glossario-cripto?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="ico" data-ico="file-text"></span><span class="t"><b>Glossário cripto</b><span>Mais de 250 termos explicados</span></span><span class="seta">→</span></a>
+    <a class="linha" data-k="ferr-glossario" href="https://ascencripto.com.br/glossario-cripto?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><img class="thumb" src="assets/prod/glossario.jpg" alt="" width="48" height="48"><span class="t"><b>Glossário cripto</b><span>Mais de 250 termos explicados</span></span><span class="seta">→</span></a>
     <a class="linha" data-k="ferr-quiz" href="https://quiz.ascencripto.com.br/?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="ico" data-ico="target"></span><span class="t"><b>Cripto Quiz</b><span>Teste o seu conhecimento</span></span><span class="seta">→</span></a>
-    <a class="linha" data-k="ferr-comunidade" href="https://chat.whatsapp.com/H9ZSOXIqtsI3YuynpOT6Y2" target="_blank" rel="noopener"><span class="ico" data-ico="users"></span><span class="t"><b>Comunidade Ascen</b><span>Grupo no WhatsApp</span></span><span class="seta">→</span></a>
+    <a class="linha" data-k="ferr-comunidade" href="https://chat.whatsapp.com/H9ZSOXIqtsI3YuynpOT6Y2" target="_blank" rel="noopener"><span class="ico" data-ico="whatsapp"></span><span class="t"><b>Comunidade Ascen</b><span>Grupo no WhatsApp</span></span><span class="seta">→</span></a>
   </div>
 </section>
 
 <section class="rv">
   <div class="olho">Produtos e serviços</div>
-  <div class="lista">
-    <a class="linha" data-k="prod-strategy" href="https://ascencripto.com.br/produtos/strategy?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="ico" data-ico="shield-check"></span><span class="t"><b>Ascen Strategy</b><span>Consultoria individual em criptoativos</span></span><span class="seta">→</span></a>
-    <a class="linha" data-k="prod-research" href="https://ascencripto.com.br/research?utm_source=links&utm_medium=bio&utm_campaign=links-ascen&utm_content=produtos" target="_blank" rel="noopener"><span class="ico" data-ico="line-chart"></span><span class="t"><b>Ascen Research</b><span>Relatórios e leitura de mercado</span></span><span class="seta">→</span></a>
-    <a class="linha" data-k="prod-defi" href="https://ascencripto.com.br/produtos/defi?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="ico" data-ico="coins"></span><span class="t"><b>Ascen DeFi</b><span>Mentoria em finanças descentralizadas</span></span><span class="seta">→</span></a>
-    <a class="linha" data-k="prod-events" href="https://ascencripto.com.br/produtos/events?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="ico" data-ico="calendar"></span><span class="t"><b>Ascen Events</b><span>Eventos e imersões</span></span><span class="seta">→</span></a>
+  <div class="grade-prod">
+    <a class="prod" data-k="prod-strategy" href="https://ascencripto.com.br/produtos/strategy?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="pimg"><img src="assets/prod/strategy.jpg" alt="Ascen Strategy" loading="lazy"></span><span class="pt"><b>Ascen Strategy</b><span>Consultoria individual em criptoativos</span></span></a>
+    <a class="prod" data-k="prod-research" href="https://ascencripto.com.br/research?utm_source=links&utm_medium=bio&utm_campaign=links-ascen&utm_content=produtos" target="_blank" rel="noopener"><span class="pimg"><img src="assets/prod/research.jpg" alt="Ascen Research" loading="lazy"></span><span class="pt"><b>Ascen Research</b><span>Relatórios e leitura de mercado</span></span></a>
+    <a class="prod" data-k="prod-defi" href="https://ascencripto.com.br/produtos/defi?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="pimg"><img src="assets/prod/defi.jpg" alt="Ascen DeFi" loading="lazy"></span><span class="pt"><b>Ascen DeFi</b><span>Mentoria em finanças descentralizadas</span></span></a>
+    <a class="prod" data-k="prod-events" href="https://ascencripto.com.br/produtos/events?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="pimg"><img src="assets/prod/events.jpg" alt="Ascen Events" loading="lazy"></span><span class="pt"><b>Ascen Events</b><span>Eventos e imersões</span></span></a>
   </div>
 </section>
 
@@ -369,7 +379,7 @@ footer p+p{margin-top:8px}
   <div class="lista">
     <a class="linha" data-k="parc-tangem" href="https://shop.tangem.com/ASCEN" target="_blank" rel="noopener sponsored"><img class="thumb" src="assets/img/tangem.jpg" alt="Tangem Ring" width="48" height="48"><span class="t"><b>Tangem Ring</b><span>Carteira de autocustódia em formato de anel</span></span><span class="seta">→</span></a>
     <a class="linha" data-k="parc-etherfi" href="https://ether.fi/refer/ascen" target="_blank" rel="noopener sponsored"><img class="thumb" src="assets/img/etherfi.jpg" alt="ether.fi" width="48" height="48"><span class="t"><b>ether.fi</b><span>Cartão cripto</span></span><span class="seta">→</span></a>
-    <a class="linha" data-k="parc-satoshistyle" href="https://www.satoshistyle.com.br" target="_blank" rel="noopener sponsored"><img class="thumb" src="assets/img/satoshistyle.jpg" alt="Satoshi Style" width="48" height="48"><span class="t"><b>Satoshi Style</b><span>Vestuário cripto, cupom ASCEN15</span></span><span class="seta">→</span></a>
+    <a class="linha" data-k="parc-satoshistyle" href="https://www.satoshistyle.com.br" target="_blank" rel="noopener sponsored"><img class="thumb" src="assets/img/satoshistyle.jpg" alt="Satoshi Style" width="48" height="48"><span class="t"><b>Satoshi Style</b><span>Roupas com temática cripto, cupom ASCEN15</span></span><span class="seta">→</span></a>
   </div>
   <p class="nota" style="margin:10px 4px 0">Links de parceiros podem gerar comissão para a Ascen, sem custo adicional para você.</p>
 </section>
@@ -387,7 +397,7 @@ footer p+p{margin-top:8px}
 <p class="cit rv">Não controlamos o mercado. Controlamos a forma de nos expor a ele.</p>
 
 <footer>
-  <p>Conteúdo educacional. Não é recomendação de investimento. Criptoativos envolvem risco, inclusive de perda total. A Ascen não custodia fundos de clientes.</p>
+  <p>Conteúdo educacional. Não é recomendação de investimento. Criptoativos envolvem risco, inclusive de perda total. A Ascen não custodia fundos de clientes. A decisão é sempre sua.</p>
   <p>© <span id="ano">2026</span> Ascen Cripto</p>
   <p id="atualizado"></p>
 </footer>
@@ -410,7 +420,7 @@ const CONFIG = {
 const UTM = 'utm_source=links&utm_medium=bio&utm_campaign=links-ascen';
 const PLAYLIST_CAST = 'PLGFtzIPkYqnk';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const dataBR = iso => new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'America/Sao_Paulo' }).replace(/\./g, '');
+const dataBR = iso => new Date(iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' });
 const $ = id => document.getElementById(id);
 const IMG = u => (window.__IMAGENS || {})[u] || u;
 const temHover = matchMedia('(hover:hover) and (pointer:fine)').matches;
