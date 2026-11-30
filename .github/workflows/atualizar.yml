@@ -18,11 +18,13 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/atualizar.mjs
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
       - name: Salvar se mudou
         run: |
-          if git diff --quiet data.json; then echo "Sem novidades"; exit 0; fi
+          git add -A data.json assets/ig 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Sem novidades"; exit 0; fi
           git config user.name "Ascen Bot"
           git config user.email "contato@ascencripto.com.br"
-          git add data.json
           git commit -m "Atualiza conteúdo da página de links"
           git push

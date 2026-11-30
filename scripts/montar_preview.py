@@ -88,6 +88,10 @@ for v in ([dados.get("video")] if dados.get("video") else []) + dados.get("cast"
         u = f"https://i.ytimg.com/vi/{v['id']}/{q}.jpg"
         b = baixa(u)
         if b: remotas[u] = data_uri(b, "image/jpeg")
+for v in dados.get("shorts", []):
+    u = f"https://i.ytimg.com/vi/{v['id']}/oar2.jpg"
+    b = baixa(u, 360)
+    if b: remotas[u] = data_uri(b, "image/jpeg")
 if dados.get("research", {}).get("imagem"):
     b = baixa(dados["research"]["imagem"], 900)
     if b: remotas[dados["research"]["imagem"]] = data_uri(b, "image/jpeg")

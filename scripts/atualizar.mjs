@@ -2,11 +2,12 @@
 // Roda na GitHub Action diária (Node 20+). Uso local: node scripts/atualizar.mjs
 // Regra: se uma fonte falhar, mantém o valor anterior daquela seção.
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 
 const ARQ = new URL('../data.json', import.meta.url);
 const CANAL = 'UC9ht2vXJkPvEAn41qbaFVDA';            // @AscenCripto
 const VIDEOS_LONGOS = 'UULF' + CANAL.slice(2);        // só vídeos longos (sem Shorts)
+const SHORTS = 'UUSH' + CANAL.slice(2);               // só Shorts
 const PLAYLIST_CAST = 'PLGFtzIPkYqnk';                // Ascen Cast
 const FEED_NEWS = 'https://ascencriptonewsletter.substack.com/feed';
 const PAG_RESEARCH = 'https://ascencripto.com.br/research';
@@ -102,7 +103,32 @@ await passo('cast', async () => {
   if (!eps.length) throw new Error('playlist sem episódios');
   return eps.slice(0, 4).map(episodio);
 });
+await passo('shorts', async () => {
+  const vs = await videosYouTube(SHORTS);
+  if (!vs.length) throw new Error('feed de Shorts vazio');
+  return vs.slice(0, 6).map(v => ({ id: v.id, titulo: v.titulo.replace(/\s*#\S+/g, '').trim(), data: v.data }));
+});
 await passo('newsletter', newsletter);
+// Instagram: só roda quando existir o segredo IG_TOKEN (API oficial da Meta). As imagens são baixadas para o repositório,
+// porque os links de mídia do Instagram expiram.
+if (process.env.IG_TOKEN) await passo('instagram', async () => {
+  const url = `https://graph.instagram.com/me/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink,timestamp&limit=6&access_token=${process.env.IG_TOKEN}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`Instagram HTTP ${r.status}`);
+  const itens = (await r.json()).data || [];
+  const pasta = new URL('../assets/ig/', import.meta.url);
+  await mkdir(pasta, { recursive: true });
+  const posts = [];
+  for (const it of itens) {
+    const img = it.media_type === 'VIDEO' ? it.thumbnail_url : it.media_url;
+    if (!img) continue;
+    const bin = Buffer.from(await (await fetch(img)).arrayBuffer());
+    await writeFile(new URL(`${it.id}.jpg`, pasta), bin);
+    posts.push({ id: it.id, link: it.permalink, legenda: (it.caption || '').split('\n')[0].slice(0, 140), tipo: it.media_type, data: it.timestamp, imagem: `assets/ig/${it.id}.jpg` });
+  }
+  for (const f of await readdir(pasta)) if (!posts.some(p => f.startsWith(p.id))) await unlink(new URL(f, pasta));
+  return posts;
+});
 await passo('research', research);
 
 const mudou = JSON.stringify({ ...novo, atualizado: undefined }) !== JSON.stringify({ ...anterior, atualizado: undefined });
