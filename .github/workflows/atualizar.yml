@@ -2,8 +2,7 @@ name: Atualizar conteúdo
 
 on:
   schedule:
-    - cron: '17 10 * * *'   # 07h17 em São Paulo
-    - cron: '47 22 * * *'   # 19h47 em São Paulo (depois dos vídeos das 18h30)
+    - cron: '23 * * * *'    # de hora em hora (o GitHub costuma atrasar agendamentos; rodar sempre compensa)
   workflow_dispatch:
 
 permissions:

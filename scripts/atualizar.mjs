@@ -22,6 +22,9 @@ const ent = (s = '') => s
   .trim();
 const tag = (xml, t) => { const m = xml.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)); return m ? ent(m[1]) : ''; };
 
+// Capa da newsletter: pede ao CDN do Substack uma versão de 480 px (a original passa de 2 MB).
+const leve = u => { const m = u.match(/substackcdn\.com\/image\/fetch\/[^/]*\/(https?%3A.*)$/); return m ? `https://substackcdn.com/image/fetch/w_480,c_limit,f_auto,q_auto:good,fl_progressive:steep/${m[1]}` : u; };
+
 async function texto(url) {
   const r = await fetch(url, { headers: UA });
   if (!r.ok) throw new Error(`${url} -> HTTP ${r.status}`);
@@ -53,7 +56,7 @@ async function newsletter() {
     resumo: tag(i, 'description'),
     link: tag(i, 'link'),
     data: new Date(tag(i, 'pubDate')).toISOString(),
-    imagem: (i.match(/<enclosure[^>]+url="([^"]+)"/) || [])[1] || '',
+    imagem: leve((i.match(/<enclosure[^>]+url="([^"]+)"/) || [])[1] || ''),
   })).filter(i => i.link);
   itens.sort((a, b) => b.data.localeCompare(a.data));
   return itens[0];

@@ -277,6 +277,8 @@ footer p+p{margin-top:8px}
   <p class="sub">Inteligência em Ativos Digitais</p>
   <div class="fio"></div>
   <nav class="redes" aria-label="Redes sociais">
+    <a data-k="rede-site" href="https://ascencripto.com.br/?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener" aria-label="Site oficial ascencripto.com.br" data-ico="website"></a>
+    <a data-k="rede-email" href="mailto:contato@ascencripto.com.br" aria-label="E-mail contato@ascencripto.com.br" data-ico="email"></a>
     <a data-k="rede-instagram" href="https://www.instagram.com/ascen.cripto/" target="_blank" rel="noopener" aria-label="Instagram" data-ico="instagram"></a>
     <a data-k="rede-youtube" href="https://www.youtube.com/@AscenCripto?sub_confirmation=1" target="_blank" rel="noopener" aria-label="YouTube" data-ico="youtube"></a>
     <a data-k="rede-x" href="https://x.com/ascencripto" target="_blank" rel="noopener" aria-label="X" data-ico="x"></a>
@@ -284,8 +286,6 @@ footer p+p{margin-top:8px}
     <a data-k="rede-tiktok" href="https://www.tiktok.com/@ascen.cripto" target="_blank" rel="noopener" aria-label="TikTok" data-ico="tiktok"></a>
     <a data-k="rede-telegram" href="https://t.me/ascencripto" target="_blank" rel="noopener" aria-label="Telegram" data-ico="telegram"></a>
     <a data-k="rede-whatsapp" href="https://wa.me/message/5CR5RNL3K3BZD1" target="_blank" rel="noopener" aria-label="WhatsApp" data-ico="whatsapp"></a>
-    <a data-k="rede-site" href="https://ascencripto.com.br/?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener" aria-label="Site oficial ascencripto.com.br" data-ico="website"></a>
-    <a data-k="rede-email" href="mailto:contato@ascencripto.com.br" aria-label="E-mail contato@ascencripto.com.br" data-ico="email"></a>
   </nav>
 </header>
 
@@ -612,7 +612,7 @@ function renderiza(d) {
   });
 }
 if (window.__DADOS) renderiza(window.__DADOS);
-else fetch('data.json', { cache: 'no-cache' }).then(r => r.json()).then(renderiza).catch(() => ['sec-video', 'sec-cast'].forEach(id => $(id)?.remove()));
+else fetch('data.json', { cache: 'no-cache' }).then(r => r.json()).then(renderiza).catch(() => ['sec-video', 'sec-cast', 'sec-vt'].forEach(id => $(id)?.remove()));
 
 $('ano').textContent = new Date().getFullYear();
 
