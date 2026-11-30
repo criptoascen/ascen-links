@@ -22,7 +22,7 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
       - name: Salvar se mudou
         run: |
-          git add -A data.json assets/ig 2>/dev/null || true
+          git add -A data.json assets/ig assets/tt 2>/dev/null || true
           if git diff --cached --quiet; then echo "Sem novidades"; exit 0; fi
           git config user.name "Ascen Bot"
           git config user.email "contato@ascencripto.com.br"

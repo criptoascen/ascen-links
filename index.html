@@ -154,10 +154,6 @@ h2 em{font-style:normal;color:var(--laranja)}
 .setas button{width:30px;height:30px;border-radius:50%;border:1px solid var(--linha-forte);background:transparent;color:var(--txt2);cursor:pointer;font-size:14px;transition:border-color .2s,color .2s}
 .setas button:hover{border-color:var(--dourado);color:var(--dourado)}
 /* TikTok e Instagram */
-.caixa-vt{border-radius:var(--raio);overflow:hidden;background:#fff}
-.caixa-vt iframe{width:100%;height:470px;border:0;display:block}
-.tt-reserva{display:flex;align-items:center;gap:14px;padding:18px;background:var(--navy-up);border:1px solid var(--linha);border-radius:var(--raio)}
-.tt-reserva .ico{flex:0 0 48px;width:48px;height:48px}
 .ig-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .ig-grade a{position:relative;aspect-ratio:1;overflow:hidden;border-radius:10px;background:#0c1d31}
 .ig-grade img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
@@ -295,6 +291,17 @@ footer p+p{margin-top:8px}
     <svg class="seta-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
 
+<section class="rv">
+  <div class="olho">Produtos e serviços</div>
+  <div class="grade-prod">
+    <a class="prod prod-largo" data-k="prod-strategy" href="https://ascencripto.com.br/produtos/strategy?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="pimg"><img src="assets/prod/strategy.jpg" alt="Ascen Strategy" loading="lazy"></span><span class="pt"><b>Ascen Strategy</b><span>Consultoria individual em criptoativos</span></span></a>
+    <a class="prod" data-k="prod-prime" href="https://ascencripto.com.br/produtos/prime?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="pimg"><img src="assets/prod/prime.jpg" alt="Ascen Prime" loading="lazy"></span><span class="pt"><b>Ascen Prime</b><span>Educação cripto do básico ao avançado</span></span></a>
+    <a class="prod" data-k="prod-research" href="https://ascencripto.com.br/research?utm_source=links&utm_medium=bio&utm_campaign=links-ascen&utm_content=produtos" target="_blank" rel="noopener"><span class="pimg"><img src="assets/prod/research.jpg" alt="Ascen Research" loading="lazy"></span><span class="pt"><b>Ascen Research</b><span>Relatórios e leitura de mercado</span></span></a>
+    <a class="prod" data-k="prod-defi" href="https://ascencripto.com.br/produtos/defi?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="pimg"><img src="assets/prod/defi.jpg" alt="Ascen DeFi" loading="lazy"></span><span class="pt"><b>Ascen DeFi</b><span>Mentoria em finanças descentralizadas</span></span></a>
+    <a class="prod" data-k="prod-events" href="https://ascencripto.com.br/produtos/events?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="pimg"><img src="assets/prod/events.jpg" alt="Ascen Events" loading="lazy"></span><span class="pt"><b>Ascen Events</b><span>Eventos e imersões</span></span></a>
+  </div>
+</section>
+
 <section id="sec-news" class="rv">
   <div class="olho">Newsletter</div>
   <div class="card">
@@ -313,54 +320,6 @@ footer p+p{margin-top:8px}
   </div>
 </section>
 
-<section id="sec-cast" class="rv">
-  <div class="olho">Ascen Cast</div>
-  <div class="card">
-    <button class="video" id="cast-video" data-k="cast-play" aria-label="Assistir ao episódio"></button>
-    <div class="pad">
-      <p class="kicker" id="cast-n"></p>
-      <p class="tit-video" id="cast-tit" style="margin-top:4px"></p>
-      <p class="meta" id="cast-cv"></p>
-      <div id="cast-lista" style="margin-top:12px"></div>
-      <div class="duas">
-        <a class="btn btn-2" data-k="cast-youtube" href="https://www.youtube.com/playlist?list=PLGFtzIPkYqnk" target="_blank" rel="noopener"><svg class="marca" viewBox="0 0 24 24" fill="#FF0033" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Todos no YouTube</a>
-        <a class="btn btn-2" data-k="cast-spotify" href="https://open.spotify.com/show/1F58ZC9bOFwrc7Cmmhzk5W" target="_blank" rel="noopener"><svg class="marca" viewBox="0 0 24 24" fill="#1ED760" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>Ouvir no Spotify</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="sec-video" class="rv">
-  <div class="olho">Último vídeo</div>
-  <div class="card">
-    <button class="video" id="video" data-k="video-play" aria-label="Assistir ao vídeo"></button>
-    <div class="pad">
-      <p class="tit-video" id="video-tit"></p>
-      <p class="meta" id="video-data"></p>
-      <a class="btn btn-2" data-k="video-canal" href="https://www.youtube.com/@AscenCripto?sub_confirmation=1" target="_blank" rel="noopener" style="margin-top:14px"><svg class="marca" viewBox="0 0 24 24" fill="#FF0033" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Inscrever-se no canal</a>
-    </div>
-  </div>
-</section>
-
-
-
-<section id="sec-shorts" class="rv">
-  <div class="olho">Shorts<span class="setas"><button type="button" data-dir="-1" aria-label="Shorts anteriores">←</button><button type="button" data-dir="1" aria-label="Próximos Shorts">→</button></span></div>
-  <div class="trilho" id="shorts"></div>
-</section>
-
-<section id="sec-vt" class="rv">
-  <div class="olho">TikTok</div>
-  <div class="caixa-vt" id="vt-perfil"></div>
-  <a class="btn btn-2" data-k="tiktok-perfil" href="https://www.tiktok.com/@ascen.cripto" target="_blank" rel="noopener" style="margin-top:12px"><span data-ico="tiktok" style="width:16px;height:16px;display:grid"></span>Seguir no TikTok</a>
-</section>
-
-<section id="sec-instagram" class="rv oculto">
-  <div class="olho">Instagram</div>
-  <div class="ig-grade" id="instagram"></div>
-  <a class="btn btn-2" data-k="instagram-perfil" href="https://www.instagram.com/ascen.cripto/" target="_blank" rel="noopener" style="margin-top:12px"><span data-ico="instagram" style="width:16px;height:16px;display:grid"></span>Seguir no Instagram</a>
-</section>
-
 <section id="sec-research" class="rv">
   <div class="olho">Research gratuito</div>
   <div class="card">
@@ -370,6 +329,25 @@ footer p+p{margin-top:8px}
       <h3 id="res-tit" style="font-family:var(--serif);font-size:18px;line-height:1.25;margin-top:4px">Relatórios por ativo</h3>
       <a class="btn btn-1" data-k="research-todos" href="https://ascencripto.com.br/research?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener" style="margin-top:14px">Ver todos os relatórios</a>
     </div>
+  </div>
+</section>
+
+<section class="rv">
+  <div class="olho">Ferramentas gratuitas</div>
+  <div class="lista">
+    <a class="linha" data-k="ferr-glossario" href="https://ascencripto.com.br/glossario-cripto?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="ico" data-ico="file-text"></span><span class="t"><b>Glossário cripto</b><span>Mais de 250 termos explicados</span></span><span class="seta">→</span></a>
+    <a class="linha" data-k="ferr-quiz" href="https://quiz.ascencripto.com.br/?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="ico" data-ico="target"></span><span class="t"><b>Cripto Quiz</b><span>Teste o seu conhecimento</span></span><span class="seta">→</span></a>
+    <a class="linha" data-k="ferr-comunidade" href="https://chat.whatsapp.com/H9ZSOXIqtsI3YuynpOT6Y2" target="_blank" rel="noopener"><span class="ico" data-ico="whatsapp"></span><span class="t"><b>Comunidade Ascen</b><span>Grupo no WhatsApp</span></span><span class="seta">→</span></a>
+  </div>
+</section>
+
+<section class="rv">
+  <div class="olho">Fale com a Ascen</div>
+  <div class="lista">
+    <a class="linha" data-k="cont-whatsapp" href="https://wa.me/message/5CR5RNL3K3BZD1" target="_blank" rel="noopener"><span class="ico" data-ico="whatsapp"></span><span class="t"><b>WhatsApp</b><span>Atendimento da Ascen</span></span><span class="seta">→</span></a>
+    <a class="linha" data-k="cont-reuniao" href="https://calendly.com/daniel-ascen" target="_blank" rel="noopener"><span class="ico" data-ico="calendly"></span><span class="t"><b>Agendar uma reunião</b><span>Escolha um horário</span></span><span class="seta">→</span></a>
+    <a class="linha" data-k="cont-email" href="mailto:contato@ascencripto.com.br"><span class="ico" data-ico="email"></span><span class="t"><b>E-mail</b><span>contato@ascencripto.com.br</span></span><span class="seta">→</span></a>
+    <a class="linha" data-k="cont-site" href="https://ascencripto.com.br/?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="ico" data-ico="website"></span><span class="t"><b>Site oficial</b><span>ascencripto.com.br</span></span><span class="seta">→</span></a>
   </div>
 </section>
 
@@ -404,26 +382,6 @@ footer p+p{margin-top:8px}
         <div class="m-t"><b>Francisco Paulo</b><span>Analista quantitativo, doutor em Economia</span><div class="redes-mini"><a data-k="equipe-francisco-instagram" href="https://www.instagram.com/fcopaulofilho/" target="_blank" rel="noopener" aria-label="Instagram do Francisco" data-ico="instagram"></a><a data-k="equipe-francisco-linkedin" href="https://www.linkedin.com/in/francisco-paulo-alves-de-oliveira-filho-b9ba3b43a/" target="_blank" rel="noopener" aria-label="LinkedIn do Francisco" data-ico="linkedin"></a></div></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="rv">
-  <div class="olho">Ferramentas gratuitas</div>
-  <div class="lista">
-    <a class="linha" data-k="ferr-glossario" href="https://ascencripto.com.br/glossario-cripto?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="ico" data-ico="file-text"></span><span class="t"><b>Glossário cripto</b><span>Mais de 250 termos explicados</span></span><span class="seta">→</span></a>
-    <a class="linha" data-k="ferr-quiz" href="https://quiz.ascencripto.com.br/?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="ico" data-ico="target"></span><span class="t"><b>Cripto Quiz</b><span>Teste o seu conhecimento</span></span><span class="seta">→</span></a>
-    <a class="linha" data-k="ferr-comunidade" href="https://chat.whatsapp.com/H9ZSOXIqtsI3YuynpOT6Y2" target="_blank" rel="noopener"><span class="ico" data-ico="whatsapp"></span><span class="t"><b>Comunidade Ascen</b><span>Grupo no WhatsApp</span></span><span class="seta">→</span></a>
-  </div>
-</section>
-
-<section class="rv">
-  <div class="olho">Produtos e serviços</div>
-  <div class="grade-prod">
-    <a class="prod prod-largo" data-k="prod-strategy" href="https://ascencripto.com.br/produtos/strategy?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="pimg"><img src="assets/prod/strategy.jpg" alt="Ascen Strategy" loading="lazy"></span><span class="pt"><b>Ascen Strategy</b><span>Consultoria individual em criptoativos</span></span></a>
-    <a class="prod" data-k="prod-prime" href="https://ascencripto.com.br/produtos/prime?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="pimg"><img src="assets/prod/prime.jpg" alt="Ascen Prime" loading="lazy"></span><span class="pt"><b>Ascen Prime</b><span>Educação cripto do básico ao avançado</span></span></a>
-    <a class="prod" data-k="prod-research" href="https://ascencripto.com.br/research?utm_source=links&utm_medium=bio&utm_campaign=links-ascen&utm_content=produtos" target="_blank" rel="noopener"><span class="pimg"><img src="assets/prod/research.jpg" alt="Ascen Research" loading="lazy"></span><span class="pt"><b>Ascen Research</b><span>Relatórios e leitura de mercado</span></span></a>
-    <a class="prod" data-k="prod-defi" href="https://ascencripto.com.br/produtos/defi?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="pimg"><img src="assets/prod/defi.jpg" alt="Ascen DeFi" loading="lazy"></span><span class="pt"><b>Ascen DeFi</b><span>Mentoria em finanças descentralizadas</span></span></a>
-    <a class="prod" data-k="prod-events" href="https://ascencripto.com.br/produtos/events?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="pimg"><img src="assets/prod/events.jpg" alt="Ascen Events" loading="lazy"></span><span class="pt"><b>Ascen Events</b><span>Eventos e imersões</span></span></a>
   </div>
 </section>
 
@@ -465,22 +423,56 @@ footer p+p{margin-top:8px}
   <p class="nota" style="margin:10px 4px 0">Links de parceiros podem gerar comissão para a Ascen, sem custo adicional para você.</p>
 </section>
 
-<section class="rv">
-  <div class="olho">Fale com a Ascen</div>
-  <div class="lista">
-    <a class="linha" data-k="cont-whatsapp" href="https://wa.me/message/5CR5RNL3K3BZD1" target="_blank" rel="noopener"><span class="ico" data-ico="whatsapp"></span><span class="t"><b>WhatsApp</b><span>Atendimento da Ascen</span></span><span class="seta">→</span></a>
-    <a class="linha" data-k="cont-reuniao" href="https://calendly.com/daniel-ascen" target="_blank" rel="noopener"><span class="ico" data-ico="calendly"></span><span class="t"><b>Agendar uma reunião</b><span>Escolha um horário</span></span><span class="seta">→</span></a>
-    <a class="linha" data-k="cont-email" href="mailto:contato@ascencripto.com.br"><span class="ico" data-ico="email"></span><span class="t"><b>E-mail</b><span>contato@ascencripto.com.br</span></span><span class="seta">→</span></a>
-    <a class="linha" data-k="cont-site" href="https://ascencripto.com.br/?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><span class="ico" data-ico="website"></span><span class="t"><b>Site oficial</b><span>ascencripto.com.br</span></span><span class="seta">→</span></a>
+<section id="sec-video" class="rv">
+  <div class="olho">Último vídeo</div>
+  <div class="card">
+    <button class="video" id="video" data-k="video-play" aria-label="Assistir ao vídeo"></button>
+    <div class="pad">
+      <p class="tit-video" id="video-tit"></p>
+      <p class="meta" id="video-data"></p>
+      <a class="btn btn-2" data-k="video-canal" href="https://www.youtube.com/@AscenCripto?sub_confirmation=1" target="_blank" rel="noopener" style="margin-top:14px"><svg class="marca" viewBox="0 0 24 24" fill="#FF0033" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Inscrever-se no canal</a>
+    </div>
   </div>
 </section>
 
-<p class="cit rv">Não controlamos o mercado. Controlamos a forma de nos expor a ele.</p>
+<section id="sec-cast" class="rv">
+  <div class="olho">Ascen Cast</div>
+  <div class="card">
+    <button class="video" id="cast-video" data-k="cast-play" aria-label="Assistir ao episódio"></button>
+    <div class="pad">
+      <p class="kicker" id="cast-n"></p>
+      <p class="tit-video" id="cast-tit" style="margin-top:4px"></p>
+      <p class="meta" id="cast-cv"></p>
+      <div id="cast-lista" style="margin-top:12px"></div>
+      <div class="duas">
+        <a class="btn btn-2" data-k="cast-youtube" href="https://www.youtube.com/playlist?list=PLGFtzIPkYqnk" target="_blank" rel="noopener"><svg class="marca" viewBox="0 0 24 24" fill="#FF0033" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Todos no YouTube</a>
+        <a class="btn btn-2" data-k="cast-spotify" href="https://open.spotify.com/show/1F58ZC9bOFwrc7Cmmhzk5W" target="_blank" rel="noopener"><svg class="marca" viewBox="0 0 24 24" fill="#1ED760" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>Ouvir no Spotify</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sec-shorts" class="rv">
+  <div class="olho">Shorts<span class="setas" data-alvo="shorts"><button type="button" data-dir="-1" aria-label="Shorts anteriores">←</button><button type="button" data-dir="1" aria-label="Próximos Shorts">→</button></span></div>
+  <div class="trilho" id="shorts"></div>
+</section>
+
+<section id="sec-vt" class="rv">
+  <div class="olho">TikTok<span class="setas" data-alvo="vt-trilho"><button type="button" data-dir="-1" aria-label="Vídeos anteriores">←</button><button type="button" data-dir="1" aria-label="Próximos vídeos">→</button></span></div>
+  <div class="trilho" id="vt-trilho"></div>
+  <a class="btn btn-2" data-k="tiktok-perfil" href="https://www.tiktok.com/@ascen.cripto" target="_blank" rel="noopener" style="margin-top:12px"><span data-ico="tiktok" style="width:16px;height:16px;display:grid"></span>Seguir no TikTok</a>
+</section>
+
+<section id="sec-instagram" class="rv oculto">
+  <div class="olho">Instagram</div>
+  <div class="ig-grade" id="instagram"></div>
+  <a class="btn btn-2" data-k="instagram-perfil" href="https://www.instagram.com/ascen.cripto/" target="_blank" rel="noopener" style="margin-top:12px"><span data-ico="instagram" style="width:16px;height:16px;display:grid"></span>Seguir no Instagram</a>
+</section>
+
 
 <footer>
   <p>Conteúdo educacional. Não é recomendação de investimento. Criptoativos envolvem risco, inclusive de perda total. A Ascen não custodia fundos de clientes. A decisão é sempre sua.</p>
   <p>© <span id="ano">2026</span> Ascen Cripto</p>
-  <p id="atualizado"></p>
 </footer>
 </div>
 
@@ -525,14 +517,14 @@ document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay =
 function previaSrc(id, inicio) {
   return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=${id}&start=${inicio}&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1`;
 }
-function ligaPrevia(caixa, id, inicio) {
+function ligaPrevia(caixa, id, inicio, fonte) {
   let timer = null;
   const abre = () => {
     if (semMovimento || caixa.querySelector('iframe')) return;
     const f = document.createElement('iframe');
     f.className = 'previa'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
     f.allow = 'autoplay; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin';
-    f.src = previaSrc(id, inicio);
+    f.src = fonte ? fonte(id) : previaSrc(id, inicio);
     f.onload = () => setTimeout(() => f.classList.add('ok'), 700);
     caixa.appendChild(f); caixa.classList.add('previando');
   };
@@ -603,6 +595,16 @@ function renderiza(d) {
       if (!temHover) noCentro.forEach(f => f(a));
     });
   } else $('sec-shorts').remove();
+  if (d.tiktok && d.tiktok.length) {
+    $('vt-trilho').innerHTML = d.tiktok.map(v => `
+      <a class="short" data-k="tiktok-${esc(v.id)}" data-id="${esc(v.id)}" href="https://www.tiktok.com/@ascen.cripto/video/${esc(v.id)}" target="_blank" rel="noopener">
+        <img src="${IMG(v.imagem)}" alt="" loading="lazy"><span class="leg">${esc(v.titulo)}</span></a>`).join('');
+    const ttSrc = id => `https://www.tiktok.com/player/v1/${id}?autoplay=1&muted=1&loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0`;
+    document.querySelectorAll('#vt-trilho .short').forEach(a => {
+      ligaPrevia(a, a.dataset.id, 0, ttSrc);
+      if (!temHover) noCentro.forEach(f => f(a));
+    });
+  } else $('sec-vt').remove();
   if (d.instagram && d.instagram.length) {
     $('instagram').innerHTML = d.instagram.map(p => `<a data-k="ig-${esc(p.id)}" href="${esc(p.link)}" target="_blank" rel="noopener"><img src="${esc(p.imagem)}" alt="" loading="lazy"><span>${esc(p.legenda)}</span></a>`).join('');
     $('sec-instagram').classList.remove('oculto');
@@ -624,7 +626,6 @@ function renderiza(d) {
   [[d.cast && d.cast[0], 'cast-n'], [d.video, 'video-data'], [d.newsletter, 'news-data'], [d.research, 'res-data']].forEach(([x, id]) => {
     if (x && novo(x.data) && $(id)) $(id).insertAdjacentHTML('beforeend', '<span class="novo">NOVO</span>');
   });
-  if (d.atualizado) $('atualizado').textContent = 'Conteúdo atualizado em ' + dataBR(d.atualizado);
 }
 if (window.__DADOS) renderiza(window.__DADOS);
 else fetch('data.json', { cache: 'no-cache' }).then(r => r.json()).then(renderiza).catch(() => ['sec-video', 'sec-cast'].forEach(id => $(id)?.remove()));
@@ -633,24 +634,8 @@ $('ano').textContent = new Date().getFullYear();
 
 /* Setas do carrossel de Shorts */
 document.querySelectorAll('.setas button').forEach(b => b.addEventListener('click', () => {
-  const t = $('shorts'); if (t) t.scrollBy({ left: Number(b.dataset.dir) * (t.clientWidth * .8), behavior: 'smooth' });
+  const t = $(b.parentElement.dataset.alvo); if (t) t.scrollBy({ left: Number(b.dataset.dir) * (t.clientWidth * .8), behavior: 'smooth' });
 }));
-
-/* TikTok: perfil oficial embutido (iframe do próprio TikTok), carregado só quando o bloco chega perto da tela.
-   Nomes neutros de propósito: bloqueadores de anúncio escondem elementos chamados "tiktok". */
-const vt = $('vt-perfil');
-if (vt) {
-  const reserva = () => {
-    vt.className = '';
-    vt.innerHTML = '<a class="tt-reserva" data-k="tiktok-reserva" href="https://www.tiktok.com/@ascen.cripto" target="_blank" rel="noopener"><span class="ico">' + (document.querySelector('[data-ico=tiktok]')?.innerHTML || '') + '</span><span class="t"><b>@ascen.cripto</b><span style="display:block;color:var(--txt3);font-size:13px">Vídeos curtos sobre cripto, toda semana</span></span><span class="seta" style="margin-left:auto">→</span></a>';
-  };
-  const carrega = () => {
-    vt.innerHTML = '<iframe src="https://www.tiktok.com/embed/@ascen.cripto" title="Perfil da Ascen Cripto no TikTok" allow="encrypted-media; fullscreen" loading="lazy"></iframe>';
-    setTimeout(() => { if (!vt.offsetHeight) reserva(); }, 2500);
-  };
-  const obsVT = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { obsVT.disconnect(); carrega(); } }, { rootMargin: '400px' });
-  obsVT.observe(vt);
-}
 
 /* Contador de cliques interno */
 function registra(chave, destino) {

@@ -108,6 +108,32 @@ await passo('shorts', async () => {
   if (!vs.length) throw new Error('feed de Shorts vazio');
   return vs.slice(0, 6).map(v => ({ id: v.id, titulo: v.titulo.replace(/\s*#\S+/g, '').trim(), data: v.data }));
 });
+await passo('tiktok', async () => {
+  // A página pública de incorporação do perfil traz os vídeos em JSON. Fixados vêm primeiro, por isso ordena pelo id
+  // (os 32 bits altos do id do TikTok são o horário de publicação). Capas são baixadas porque os links expiram.
+  const r = await fetch('https://www.tiktok.com/embed/@ascen.cripto', { headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' } });
+  if (!r.ok) throw new Error(`TikTok HTTP ${r.status}`);
+  const h = await r.text();
+  const m = h.match(/id="__FRONTITY_CONNECT_STATE__"[^>]*>([\s\S]*?)<\/script>/);
+  if (!m) throw new Error('TikTok sem dados');
+  const acha = o => { if (o && typeof o === 'object') { if (Array.isArray(o.videoList)) return o.videoList; for (const v of Object.values(o)) { const x = acha(v); if (x) return x; } } return null; };
+  const lista = (acha(JSON.parse(m[1])) || []).filter(v => v.id && v.coverUrl && !v.privateItem);
+  if (!lista.length) throw new Error('TikTok sem vídeos');
+  lista.sort((a, b) => (BigInt(b.id) > BigInt(a.id) ? 1 : -1));
+  const pasta = new URL('../assets/tt/', import.meta.url);
+  await mkdir(pasta, { recursive: true });
+  const vids = [];
+  for (const v of lista.slice(0, 8)) {
+    const c = await fetch(v.coverUrl);
+    if (!c.ok) continue;
+    await writeFile(new URL(`${v.id}.jpg`, pasta), Buffer.from(await c.arrayBuffer()));
+    const titulo = (v.desc || '').replace(/#\S+/g, '').replace(/^[^\p{L}\p{N}]+/u, '').replace(/\s+-\s*$/, '').replace(/\s+/g, ' ').trim();
+    vids.push({ id: v.id, titulo, data: new Date(Number(BigInt(v.id) >> 32n) * 1000).toISOString(), imagem: `assets/tt/${v.id}.jpg` });
+  }
+  if (!vids.length) throw new Error('TikTok sem capas');
+  for (const f of await readdir(pasta)) if (!vids.some(v => f.startsWith(v.id))) await unlink(new URL(f, pasta));
+  return vids;
+});
 await passo('newsletter', newsletter);
 // Instagram: só roda quando existir o segredo IG_TOKEN (API oficial da Meta). As imagens são baixadas para o repositório,
 // porque os links de mídia do Instagram expiram.
