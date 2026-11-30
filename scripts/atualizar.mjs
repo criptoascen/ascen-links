@@ -49,17 +49,37 @@ function episodio(v) {
   return { id: v.id, numero: num, tema, convidado, data: v.data };
 }
 
+// O Substack bloqueia (HTTP 403) pedidos vindos dos servidores do GitHub. Por isso há caminhos de reserva:
+// 1) feed RSS direto; 2) API pública do arquivo do Substack; 3) leitor de RSS rss2json.com.
+const limpaTit = t => t.replace(/^[^\p{L}\p{N}]+/u, '').trim();
 async function newsletter() {
-  const xml = await texto(FEED_NEWS);
-  const itens = xml.split('<item>').slice(1).map(i => ({
-    titulo: tag(i, 'title').replace(/^[^\p{L}\p{N}]+/u, '').trim(),
-    resumo: tag(i, 'description'),
-    link: tag(i, 'link'),
-    data: new Date(tag(i, 'pubDate')).toISOString(),
-    imagem: leve((i.match(/<enclosure[^>]+url="([^"]+)"/) || [])[1] || ''),
-  })).filter(i => i.link);
-  itens.sort((a, b) => b.data.localeCompare(a.data));
-  return itens[0];
+  const erros = [];
+  try {
+    const xml = await texto(FEED_NEWS);
+    const itens = xml.split('<item>').slice(1).map(i => ({
+      titulo: limpaTit(tag(i, 'title')),
+      resumo: tag(i, 'description'),
+      link: tag(i, 'link'),
+      data: new Date(tag(i, 'pubDate')).toISOString(),
+      imagem: leve((i.match(/<enclosure[^>]+url="([^"]+)"/) || [])[1] || ''),
+    })).filter(i => i.link);
+    itens.sort((a, b) => b.data.localeCompare(a.data));
+    if (itens[0]) return itens[0];
+  } catch (e) { erros.push('rss: ' + e.message); }
+  try {
+    const r = await fetch('https://ascencriptonewsletter.substack.com/api/v1/archive?sort=new&limit=3', { headers: UA });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const p = (await r.json()).filter(x => x.canonical_url)[0];
+    if (p) return { titulo: limpaTit(p.title || ''), resumo: p.subtitle || p.description || '', link: p.canonical_url, data: new Date(p.post_date).toISOString(), imagem: leve(p.cover_image || '') };
+  } catch (e) { erros.push('api: ' + e.message); }
+  try {
+    const r = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(FEED_NEWS));
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    const p = (j.items || [])[0];
+    if (p) return { titulo: limpaTit(p.title || ''), resumo: (p.description || '').replace(/<[^>]+>/g, '').slice(0, 300), link: p.link, data: new Date(p.pubDate.replace(' ', 'T') + 'Z').toISOString(), imagem: leve((p.enclosure && p.enclosure.link) || p.thumbnail || '') };
+  } catch (e) { erros.push('rss2json: ' + e.message); }
+  throw new Error(erros.join(' | '));
 }
 
 const MESES = { jan: 0, fev: 1, mar: 2, abr: 3, mai: 4, jun: 5, jul: 6, ago: 7, set: 8, out: 9, nov: 10, dez: 11 };
