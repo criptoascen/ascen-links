@@ -113,8 +113,8 @@ h2 em{font-style:normal;color:var(--laranja)}
 .aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#0f2238;border:1px solid rgba(201,169,110,.5);color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;transition:opacity .25s,transform .25s;z-index:9;pointer-events:none}
 .aviso.on{opacity:1;transform:translate(-50%,0)}
 /* Research com capa */
-.capa-res{display:block;aspect-ratio:3/2;overflow:hidden;border-bottom:1px solid var(--linha);background:#0c1d31}
-.capa-res img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.capa-res{display:block;aspect-ratio:12/5;overflow:hidden;border-bottom:1px solid var(--linha);background:#0c1d31}
+.capa-res img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:transform .8s var(--ease)}
 .card:hover .capa-res img{transform:scale(1.04)}
 /* Produtos com as artes oficiais do site */
 .grade-prod{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -154,11 +154,10 @@ h2 em{font-style:normal;color:var(--laranja)}
 .setas button{width:30px;height:30px;border-radius:50%;border:1px solid var(--linha-forte);background:transparent;color:var(--txt2);cursor:pointer;font-size:14px;transition:border-color .2s,color .2s}
 .setas button:hover{border-color:var(--dourado);color:var(--dourado)}
 /* TikTok e Instagram */
-.tiktok-caixa{border-radius:var(--raio);overflow:hidden;min-height:120px}
-.tiktok-caixa.ok{background:#fff}
+.caixa-vt{border-radius:var(--raio);overflow:hidden;background:#fff}
+.caixa-vt iframe{width:100%;height:470px;border:0;display:block}
 .tt-reserva{display:flex;align-items:center;gap:14px;padding:18px;background:var(--navy-up);border:1px solid var(--linha);border-radius:var(--raio)}
 .tt-reserva .ico{flex:0 0 48px;width:48px;height:48px}
-.tiktok-caixa blockquote{margin:0!important}
 .ig-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .ig-grade a{position:relative;aspect-ratio:1;overflow:hidden;border-radius:10px;background:#0c1d31}
 .ig-grade img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
@@ -336,9 +335,9 @@ footer p+p{margin-top:8px}
   <div class="trilho" id="shorts"></div>
 </section>
 
-<section id="sec-tiktok" class="rv">
+<section id="sec-vt" class="rv">
   <div class="olho">TikTok</div>
-  <div class="tiktok-caixa" id="tiktok"></div>
+  <div class="caixa-vt" id="vt-perfil"></div>
   <a class="btn btn-2" data-k="tiktok-perfil" href="https://www.tiktok.com/@ascen.cripto" target="_blank" rel="noopener" style="margin-top:12px"><span data-ico="tiktok" style="width:16px;height:16px;display:grid"></span>Seguir no TikTok</a>
 </section>
 
@@ -352,14 +351,10 @@ footer p+p{margin-top:8px}
   <div class="olho">Research gratuito</div>
   <div class="card">
     <a class="capa-res" id="res-capa-link" data-k="research-capa" href="https://ascencripto.com.br/research?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener"><img id="res-capa" alt="Capa do relatório mais recente"></a>
-    <div class="pad">
+    <div class="pad" style="padding:16px 18px 18px">
       <p class="kicker" id="res-data">Relatório mais recente</p>
-      <h3 id="res-tit" style="font-family:var(--serif);font-size:20px;line-height:1.25;margin-top:4px">Relatórios por ativo</h3>
-      <p class="p">Fundamentos, tokenomics e riscos de cada ativo, com fonte em cada número.</p>
-      <div class="duas">
-        <a class="btn btn-1" id="res-link" data-k="research-ultimo" href="https://ascencripto.com.br/research?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener" style="margin-top:0">Ler o relatório</a>
-        <a class="btn btn-2" data-k="research-todos" href="https://ascencripto.com.br/research?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener">Ver todos</a>
-      </div>
+      <h3 id="res-tit" style="font-family:var(--serif);font-size:18px;line-height:1.25;margin-top:4px">Relatórios por ativo</h3>
+      <a class="btn btn-1" data-k="research-todos" href="https://ascencripto.com.br/research?utm_source=links&utm_medium=bio&utm_campaign=links-ascen" target="_blank" rel="noopener" style="margin-top:14px">Ver todos os relatórios</a>
     </div>
   </div>
 </section>
@@ -408,7 +403,7 @@ footer p+p{margin-top:8px}
   <div class="card pad">
     <h2>Fale com a gente sobre <em>parcerias.</em></h2>
     <p class="p">Patrocínio na newsletter, vídeo ou podcast, artigo na newsletter e parcerias de conteúdo. Conte o que você tem em mente e a equipe responde por e-mail.</p>
-    <button class="btn btn-2" id="abrir-contato" type="button" data-k="marcas-abrir" style="margin-top:16px">Quero propor uma parceria</button>
+    <button class="btn btn-1" id="abrir-contato" type="button" data-k="marcas-abrir" style="margin-top:16px">Quero propor uma parceria</button>
     <form class="contato oculto" id="form-contato" novalidate>
       <div class="dupla">
         <label>Nome<input name="nome" required autocomplete="name"></label>
@@ -428,7 +423,6 @@ footer p+p{margin-top:8px}
       <button class="btn btn-1" type="submit" style="margin-top:4px">Enviar proposta</button>
     </form>
     <div class="ok" id="contato-ok">Recebemos sua mensagem. A equipe da Ascen responde pelo e-mail informado.</div>
-    <p class="nota">Patrocínio não compra opinião: a linha editorial da Ascen é independente.</p>
   </div>
 </section>
 
@@ -594,8 +588,6 @@ function renderiza(d) {
   if (d.research) {
     $('res-data').textContent = 'Mais recente · ' + dataBR(d.research.data);
     $('res-tit').textContent = d.research.titulo;
-    $('res-link').href = d.research.link;
-    $('res-capa-link').href = d.research.link;
     if (d.research.imagem) $('res-capa').src = IMG(d.research.imagem); else $('res-capa-link').remove();
   } else $('res-capa-link').remove();
   /* Selo "novo" para o que saiu nos últimos 7 dias */
@@ -615,22 +607,20 @@ document.querySelectorAll('.setas button').forEach(b => b.addEventListener('clic
   const t = $('shorts'); if (t) t.scrollBy({ left: Number(b.dataset.dir) * (t.clientWidth * .8), behavior: 'smooth' });
 }));
 
-/* TikTok: cartão oficial do perfil, carregado só quando o bloco chega perto da tela */
-const tt = $('tiktok');
-if (tt) {
-  const carregaTikTok = () => {
-    tt.innerHTML = '<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ascen.cripto" data-unique-id="ascen.cripto" data-embed-type="creator" style="max-width:780px;min-width:288px;"><section><a target="_blank" href="https://www.tiktok.com/@ascen.cripto?refer=creator_embed">@ascen.cripto</a></section></blockquote>';
-    const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.tiktok.com/embed.js'; document.body.appendChild(sc);
-    // Se o TikTok não carregar (bloqueador, rede lenta), mostra um cartão da casa no lugar
-    setTimeout(() => {
-      if (tt.querySelector('iframe')) { tt.classList.add('ok'); return; }
-      tt.innerHTML = '<a class="tt-reserva" data-k="tiktok-reserva" href="https://www.tiktok.com/@ascen.cripto" target="_blank" rel="noopener"><span class="ico" data-ico-tt></span><span class="t"><b>@ascen.cripto</b><span style="display:block;color:var(--txt3);font-size:13px">Vídeos curtos sobre cripto, toda semana</span></span><span class="seta" style="margin-left:auto">→</span></a>';
-      const ic = tt.querySelector('[data-ico-tt]'); const src = document.querySelector('[data-ico=tiktok]'); if (ic && src) ic.innerHTML = src.innerHTML;
-    }, 9000);
-    const marca = setInterval(() => { if (tt.querySelector('iframe')) { tt.classList.add('ok'); clearInterval(marca); } }, 500);
+/* TikTok: perfil oficial embutido (iframe do próprio TikTok), carregado só quando o bloco chega perto da tela.
+   Nomes neutros de propósito: bloqueadores de anúncio escondem elementos chamados "tiktok". */
+const vt = $('vt-perfil');
+if (vt) {
+  const reserva = () => {
+    vt.className = '';
+    vt.innerHTML = '<a class="tt-reserva" data-k="tiktok-reserva" href="https://www.tiktok.com/@ascen.cripto" target="_blank" rel="noopener"><span class="ico">' + (document.querySelector('[data-ico=tiktok]')?.innerHTML || '') + '</span><span class="t"><b>@ascen.cripto</b><span style="display:block;color:var(--txt3);font-size:13px">Vídeos curtos sobre cripto, toda semana</span></span><span class="seta" style="margin-left:auto">→</span></a>';
   };
-  const obsTT = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { obsTT.disconnect(); carregaTikTok(); } }, { rootMargin: '400px' });
-  obsTT.observe(tt);
+  const carrega = () => {
+    vt.innerHTML = '<iframe src="https://www.tiktok.com/embed/@ascen.cripto" title="Perfil da Ascen Cripto no TikTok" allow="encrypted-media; fullscreen" loading="lazy"></iframe>';
+    setTimeout(() => { if (!vt.offsetHeight) reserva(); }, 2500);
+  };
+  const obsVT = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { obsVT.disconnect(); carrega(); } }, { rootMargin: '400px' });
+  obsVT.observe(vt);
 }
 
 /* Contador de cliques interno */
