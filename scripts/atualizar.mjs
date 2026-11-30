@@ -12,7 +12,7 @@ const PLAYLIST_CAST = 'PLGFtzIPkYqnk';                // Ascen Cast
 const FEED_NEWS = 'https://ascencriptonewsletter.substack.com/feed';
 const PAG_RESEARCH = 'https://ascencripto.com.br/research';
 
-const UA = { 'user-agent': 'Mozilla/5.0 (links.ascencripto.com.br; atualizacao diaria)' };
+const UA = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'accept': 'application/rss+xml, application/xml;q=0.9, text/html;q=0.8, */*;q=0.5', 'accept-language': 'pt-BR,pt;q=0.9' };
 
 const ent = (s = '') => s
   .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
