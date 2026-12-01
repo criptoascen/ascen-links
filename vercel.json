@@ -56,6 +56,10 @@
         }
       ],
       "destination": "/p/otacilio/index.html"
+    },
+    {
+      "source": "/",
+      "destination": "/ascen.html"
     }
   ]
 }

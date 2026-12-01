@@ -2,7 +2,7 @@
 reaproveita o CSS e o script (contador, ícones, vídeos) e troca o conteúdo e as cores."""
 import re, json, pathlib, sys
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-base = (RAIZ / 'index.html').read_text()
+base = (RAIZ / 'ascen.html').read_text()
 css = re.search(r'<style>(.*?)</style>', base, re.S).group(1)
 js = re.search(r'<script>\n\{(.*)\}\n</script>', base, re.S).group(1)
 
