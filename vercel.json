@@ -59,6 +59,16 @@
     },
     {
       "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "marcos.ascencripto.com.br"
+        }
+      ],
+      "destination": "/p/marcos"
+    },
+    {
+      "source": "/",
       "destination": "/ascen"
     }
   ]

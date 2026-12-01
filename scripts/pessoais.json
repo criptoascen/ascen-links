@@ -1,109 +1,181 @@
 [
-  {
-    "slug": "otacilio",
-    "nome": "Otacílio Lobo",
-    "url": "https://otacilio.ascencripto.com.br/",
-    "sub": "Analista de operações em criptoativos e especialista em DeFi na Ascen Cripto",
-    "descricao": "Links oficiais de Otacílio Lobo, analista de operações em criptoativos e especialista em DeFi na Ascen Cripto.",
-    "tema": {},
-    "redes": [
-      [
-        "instagram",
-        "https://www.instagram.com/otaciliolobo/",
-        "Instagram do Otacílio"
-      ],
-      [
-        "x",
-        "https://x.com/Otaciliok",
-        "X do Otacílio"
-      ],
-      [
-        "linkedin",
-        "https://www.linkedin.com/in/otacilio-lobo-9641ab74/",
-        "LinkedIn do Otacílio"
-      ],
-      [
-        "email",
-        "mailto:otacilio.lobo@ascencripto.com.br",
-        "E-mail otacilio.lobo@ascencripto.com.br"
-      ]
+ {
+  "slug": "otacilio",
+  "nome": "Otacílio Lobo",
+  "url": "https://otacilio.ascencripto.com.br/",
+  "sub": "Analista de operações em criptoativos e especialista em DeFi na Ascen Cripto",
+  "descricao": "Links oficiais de Otacílio Lobo, analista de operações em criptoativos e especialista em DeFi na Ascen Cripto.",
+  "tema": {},
+  "redes": [
+   [
+    "instagram",
+    "https://www.instagram.com/otaciliolobo/",
+    "Instagram do Otacílio"
+   ],
+   [
+    "x",
+    "https://x.com/Otaciliok",
+    "X do Otacílio"
+   ],
+   [
+    "linkedin",
+    "https://www.linkedin.com/in/otacilio-lobo-9641ab74/",
+    "LinkedIn do Otacílio"
+   ],
+   [
+    "email",
+    "mailto:otacilio.lobo@ascencripto.com.br",
+    "E-mail otacilio.lobo@ascencripto.com.br"
+   ]
+  ],
+  "blocos": [
+   {
+    "tipo": "consultoria",
+    "foto": "consultoria-otacilio.jpg",
+    "legenda": "analista de criptoativos da Ascen"
+   },
+   {
+    "tipo": "instagram",
+    "usuario": "otaciliolobo",
+    "avatar": "otacilio-avatar.jpg",
+    "nome_ig": "Otacilio Lobo | Bitcoin &amp; Criptoativos",
+    "posts": "289",
+    "seguidores": "1.672",
+    "seguindo": "2.052",
+    "categoria": "Criador de conteúdo digital",
+    "bio": [
+     "⚡ Bitcoin • DeFi • Criptoativos",
+     "Digital Assets Strategy &amp; Operations",
+     "<span style=\"color:#8AB4F8\">@ascen.cripto</span>",
+     "⬇️ Comece sua Jornada"
     ],
-    "blocos": [
-      {
-        "tipo": "consultoria",
-        "foto": "consultoria-otacilio.jpg",
-        "legenda": "analista de criptoativos da Ascen"
-      },
-      {
-        "tipo": "instagram",
-        "usuario": "otaciliolobo",
-        "avatar": "otacilio-avatar.jpg",
-        "nome_ig": "Otacilio Lobo | Bitcoin &amp; Criptoativos",
-        "posts": "289",
-        "seguidores": "1.672",
-        "seguindo": "2.052",
-        "categoria": "Criador de conteúdo digital",
-        "bio": [
-          "⚡ Bitcoin • DeFi • Criptoativos",
-          "Digital Assets Strategy &amp; Operations",
-          "<span style=\"color:#8AB4F8\">@ascen.cripto</span>",
-          "⬇️ Comece sua Jornada"
-        ],
-        "destaques": [
-          [
-            "otacilio-d1.jpg",
-            "Dolar"
-          ],
-          [
-            "otacilio-d2.jpg",
-            "BlockchainRio"
-          ],
-          [
-            "otacilio-d3.jpg",
-            "Cartão Cripto"
-          ],
-          [
-            "otacilio-d4.jpg",
-            "Corridas"
-          ],
-          [
-            "otacilio-d5.jpg",
-            "Pague em Cripto"
-          ],
-          [
-            "otacilio-d6.jpg",
-            "Bitcoin"
-          ]
-        ],
-        "numeros": false
-      },
-      {
-        "tipo": "produtos"
-      },
-      {
-        "tipo": "episodio",
-        "id": "923psgYGqtU",
-        "numero": "12",
-        "data": "4 de novembro de 2026",
-        "titulo": "Cripto é para todo mundo?",
-        "com": "Com Otacílio Lobo e Francisco Paulo",
-        "inicio": 60
-      },
-      {
-        "tipo": "ultimo-video"
-      },
-      {
-        "tipo": "newsletter"
-      },
-      {
-        "tipo": "parceria"
-      },
-      {
-        "tipo": "ascen"
-      }
+    "destaques": [
+     [
+      "otacilio-d1.jpg",
+      "Dolar"
+     ],
+     [
+      "otacilio-d2.jpg",
+      "BlockchainRio"
+     ],
+     [
+      "otacilio-d3.jpg",
+      "Cartão Cripto"
+     ],
+     [
+      "otacilio-d4.jpg",
+      "Corridas"
+     ],
+     [
+      "otacilio-d5.jpg",
+      "Pague em Cripto"
+     ],
+     [
+      "otacilio-d6.jpg",
+      "Bitcoin"
+     ]
     ],
-    "whatsapp": "558287196034",
-    "msg_consultoria": "Olá, Otacílio! Vim pela sua página de links e quero minha consultoria gratuita.",
-    "og": "og-otacilio.jpg"
-  }
+    "numeros": false
+   },
+   {
+    "tipo": "produtos"
+   },
+   {
+    "tipo": "episodio",
+    "id": "923psgYGqtU",
+    "numero": "12",
+    "data": "4 de novembro de 2026",
+    "titulo": "Cripto é para todo mundo?",
+    "com": "Com Otacílio Lobo e Francisco Paulo",
+    "inicio": 60
+   },
+   {
+    "tipo": "ultimo-video"
+   },
+   {
+    "tipo": "newsletter"
+   },
+   {
+    "tipo": "parceria"
+   },
+   {
+    "tipo": "ascen"
+   }
+  ],
+  "whatsapp": "558287196034",
+  "msg_consultoria": "Olá, Otacílio! Vim pela sua página de links e quero minha consultoria gratuita.",
+  "og": "og-otacilio.jpg"
+ },
+ {
+  "slug": "marcos",
+  "nome": "Marcos Cappelletti",
+  "url": "https://marcos.ascencripto.com.br/",
+  "sub": "Operações internas, DeFi, marketing e análise on-chain na Ascen Cripto",
+  "descricao": "Links oficiais de Marcos Cappelletti, de operações internas, DeFi, marketing e análise on-chain na Ascen Cripto.",
+  "tema": {},
+  "redes": [
+   [
+    "instagram",
+    "https://www.instagram.com/marcoscapella_/",
+    "Instagram do Marcos"
+   ],
+   [
+    "x",
+    "https://x.com/marcoscapellaAC",
+    "X do Marcos"
+   ],
+   [
+    "linkedin",
+    "https://www.linkedin.com/in/marcos-cappelletti-a445513ab/",
+    "LinkedIn do Marcos"
+   ],
+   [
+    "email",
+    "mailto:marcos.cappelletti@ascencripto.com.br",
+    "E-mail marcos.cappelletti@ascencripto.com.br"
+   ]
+  ],
+  "blocos": [
+   {
+    "tipo": "consultoria",
+    "foto": "consultoria-marcos.jpg",
+    "legenda": "operações e análise on-chain da Ascen"
+   },
+   {
+    "tipo": "instagram",
+    "usuario": "marcoscapella_",
+    "avatar": "marcos-avatar.jpg",
+    "nome_ig": "Marcos Cappelletti | Cripto",
+    "posts": "48",
+    "seguidores": "1.674",
+    "seguindo": "510",
+    "categoria": "",
+    "bio": [
+     "🟠 <span style=\"color:#8AB4F8\">@ascen.cripto</span>",
+     "⚙️ Crypto Operations Intern",
+     "📊 Blockchain | Criptoativos | Web3"
+    ],
+    "destaques": [],
+    "numeros": false
+   },
+   {
+    "tipo": "produtos"
+   },
+   {
+    "tipo": "ultimo-video"
+   },
+   {
+    "tipo": "newsletter"
+   },
+   {
+    "tipo": "parceria"
+   },
+   {
+    "tipo": "ascen"
+   }
+  ],
+  "whatsapp": "5511949411878",
+  "msg_consultoria": "Olá, Marcos! Vim pela sua página de links e quero minha consultoria gratuita.",
+  "og": "og-marcos.jpg"
+ }
 ]
