@@ -1,5 +1,13 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "news.ascencripto.com.br" }],
+      "destination": "https://ascencriptonewsletter.substack.com/?utm_source=instagram&utm_medium=bio&utm_campaign=bio-instagram",
+      "permanent": false
+    }
+  ],
   "headers": [
     { "source": "/data.json", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
