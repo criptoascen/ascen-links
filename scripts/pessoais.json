@@ -83,13 +83,13 @@
     "avatar": "otacilio-li-avatar.jpg",
     "nome": "Otacilio Lobo",
     "titulo": "Digital Assets Strategy &amp; Operations | Ascen Cripto",
-    "local": "Fortaleza, Ceará, Brasil",
+    "local": "Fortaleza, Ceará - Brasil",
     "secoes": [
      {
       "titulo": "Experiência",
       "itens": [
        {
-        "logo": "/assets/badge-256.png",
+        "logo": "li-ascen.png",
         "nome": "Ascen Cripto",
         "sub": "Digital Assets Strategy &amp; Operations"
        }

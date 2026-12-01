@@ -140,7 +140,8 @@ def pagina(p):
                         f'<span class="igp-top"><img class="igp-av" src="/assets/ig-perfil/{av}" alt="" width="32" height="32" loading="lazy">'
                         f'<span class="igp-who"><b>{i["autores"]}</b><span>{i["local"]}</span></span><span class="igp-dots" aria-hidden="true">•••</span></span>'
                         f'<span class="igp-capa"><img src="/assets/ig-posts/{i["capa"]}" alt="" loading="lazy">{play}{multi}</span>'
-                        f'<span class="igp-acoes"><span>{ICS["cur"]}{ICS["com"]}{ICS["env"]}</span>{ICS["sal"]}</span>'
+                        f'<span class="igp-acoes"><span>{ICS["cur"]}{ICS["com"]}{ICS["env"]}</span>{ICS["sal"]}</span>' +
+                        (f'<span class="igp-curt">{i["curtidas"]} curtidas</span>' if i.get('curtidas') else '') +
                         f'<span class="igp-leg"><b>{b["usuario"]}</b> {i["legenda"]}</span>'
                         f'<span class="igp-mais">Ver publicação completa</span></a>')
             posts = ''.join(_post(i, n + 1) for n, i in enumerate(b['posts']) if i.get('url'))
@@ -257,6 +258,7 @@ h1{color:var(--laranja)}
 .igp-acoes{display:flex;justify-content:space-between;align-items:center;padding:10px 10px 4px}
 .igp-acoes span{display:flex;gap:13px}
 .igp-acoes svg{width:21px;height:21px;fill:none;stroke:#f5f5f5;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.igp-curt{display:block;font-size:13px;font-weight:600;padding:2px 10px 0}
 .igp-leg{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45;padding:4px 10px 0}
 .igp-leg b{font-weight:600}
 .igp-leg i{font-style:normal;color:#8AB4F8}
@@ -273,7 +275,7 @@ h1{color:var(--laranja)}
 .li-corpo{display:block;position:relative;padding:0 20px 20px;margin-top:-46px}
 .li-anel{display:block;width:92px;height:92px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#0A66C2,#5aa3e6)}
 .li-anel img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--navy-up)}
-.li-nome{display:block;font-family:var(--serif);font-size:21px;font-weight:700;margin-top:12px}
+.li-nome{display:block;font-family:var(--serif);font-size:21px;font-weight:700;margin-top:12px;color:var(--laranja)}
 .li-titulo{display:block;font-size:14px;color:#dfe6ee;margin-top:4px;line-height:1.45}
 .li-local{display:block;font-size:12.5px;color:var(--txt2);margin-top:4px}
 .li-itens{display:grid;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--linha)}
