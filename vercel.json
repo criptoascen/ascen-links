@@ -55,11 +55,11 @@
           "value": "otacilio.ascencripto.com.br"
         }
       ],
-      "destination": "/p/otacilio/index.html"
+      "destination": "/p/otacilio"
     },
     {
       "source": "/",
-      "destination": "/ascen.html"
+      "destination": "/ascen"
     }
   ]
 }
