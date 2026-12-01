@@ -107,6 +107,22 @@ def pagina(p):
             blocos.append(PRODUTOS.replace('utm_source=links&utm_medium=bio&utm_campaign=links-ascen', utm).replace('src="assets/', 'src="/assets/'))
         elif t == 'cast-auto':
             blocos.append(CAST_AUTO)
+        elif t == 'video-fixo':
+            blocos.append(f'''<section id="sec-vfixo" class="rv">
+  <div class="olho">{b['olho']}</div>
+  <div class="card">
+    <button class="video" id="vfixo-video" data-k="video-fixo-play" aria-label="Assistir ao vídeo"></button>
+    <div class="pad">
+      <p class="kicker">{b['kicker']}</p>
+      <p class="tit-video" style="margin-top:4px">{b['titulo']}</p>
+      <p class="meta">{b['com']}</p>
+      <div class="duas">
+        <a class="btn btn-2" data-k="video-fixo-youtube" href="https://www.youtube.com/watch?v={b['id']}" target="_blank" rel="noopener">{YT}YouTube</a>
+        <a class="btn btn-2" data-k="video-canal" href="https://www.youtube.com/@AscenCripto?sub_confirmation=1" target="_blank" rel="noopener">Inscrever-se</a>
+      </div>
+    </div>
+  </div>
+</section>''')
         elif t == 'episodio':
             blocos.append(f'''<section id="sec-ep" class="rv">
   <div class="olho">Ascen Cast</div>
@@ -209,6 +225,9 @@ h1{color:var(--laranja)}
     ep = next((b for b in p['blocos'] if b['tipo'] == 'episodio'), None)
     if ep:
         ep_js = f"montaVideo($('ep-video'), '{ep['id']}', {json.dumps(ep['titulo'], ensure_ascii=False)}, {ep.get('inicio', 60)});\n"
+    vf = next((b for b in p['blocos'] if b['tipo'] == 'video-fixo'), None)
+    if vf:
+        ep_js += f"montaVideo($('vfixo-video'), '{vf['id']}', {json.dumps(vf['titulo'], ensure_ascii=False)}, {vf.get('inicio', 0)});\n"
     js_p = js.replace("fetch('data.json'", "fetch('/data.json'").replace("fetch(`assets/icons/", "fetch(`/assets/icons/")
     html = f'''<!DOCTYPE html>
 <html lang="pt-BR">

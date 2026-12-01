@@ -1,26 +1,26 @@
 [
  {
   "slug": "otacilio",
-  "nome": "Otacílio Lobo",
+  "nome": "Otacilio Lobo",
   "url": "https://otacilio.ascencripto.com.br/",
   "sub": "Analista de operações em criptoativos e especialista em DeFi na Ascen Cripto",
-  "descricao": "Links oficiais de Otacílio Lobo, analista de operações em criptoativos e especialista em DeFi na Ascen Cripto.",
+  "descricao": "Links oficiais de Otacilio Lobo, analista de operações em criptoativos e especialista em DeFi na Ascen Cripto.",
   "tema": {},
   "redes": [
    [
     "instagram",
     "https://www.instagram.com/otaciliolobo/",
-    "Instagram do Otacílio"
+    "Instagram do Otacilio"
    ],
    [
     "x",
     "https://x.com/Otaciliok",
-    "X do Otacílio"
+    "X do Otacilio"
    ],
    [
     "linkedin",
     "https://www.linkedin.com/in/otacilio-lobo-9641ab74/",
-    "LinkedIn do Otacílio"
+    "LinkedIn do Otacilio"
    ],
    [
     "email",
@@ -86,7 +86,7 @@
     "numero": "12",
     "data": "4 de novembro de 2026",
     "titulo": "Cripto é para todo mundo?",
-    "com": "Com Otacílio Lobo e Francisco Paulo",
+    "com": "Com Otacilio Lobo e Francisco Paulo",
     "inicio": 60
    },
    {
@@ -103,8 +103,8 @@
    }
   ],
   "whatsapp": "558287196034",
-  "msg_consultoria": "Olá, Otacílio! Vim pela sua página de links e quero minha consultoria gratuita.",
-  "og": "og-otacilio.jpg"
+  "msg_consultoria": "Olá, Otacilio! Vim pela sua página de links e quero minha consultoria gratuita.",
+  "og": "og-otacilio-v2.jpg"
  },
  {
   "slug": "marcos",
@@ -165,7 +165,13 @@
     "tipo": "cast-auto"
    },
    {
-    "tipo": "ultimo-video"
+    "tipo": "video-fixo",
+    "id": "6soBuCINMZQ",
+    "olho": "Ascen Responde",
+    "kicker": "Episódio #08 · 23 de novembro de 2026",
+    "titulo": "Já aconteceu de uma blockchain simplesmente parar de funcionar?",
+    "com": "Com Marcos Cappelletti",
+    "inicio": 0
    },
    {
     "tipo": "newsletter"

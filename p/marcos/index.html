@@ -362,14 +362,18 @@ h1{color:var(--laranja)}
     </div>
   </div>
 </section>
-<section id="sec-video" class="rv">
-  <div class="olho">Último vídeo da Ascen</div>
+<section id="sec-vfixo" class="rv">
+  <div class="olho">Ascen Responde</div>
   <div class="card">
-    <button class="video" id="video" data-k="video-play" aria-label="Assistir ao vídeo"></button>
+    <button class="video" id="vfixo-video" data-k="video-fixo-play" aria-label="Assistir ao vídeo"></button>
     <div class="pad">
-      <p class="tit-video" id="video-tit"></p>
-      <p class="meta" id="video-data"></p>
-      <a class="btn btn-2" data-k="video-canal" href="https://www.youtube.com/@AscenCripto?sub_confirmation=1" target="_blank" rel="noopener" style="margin-top:14px"><svg class="marca" viewBox="0 0 24 24" fill="#FF0033" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Inscrever-se no canal</a>
+      <p class="kicker">Episódio #08 · 23 de novembro de 2026</p>
+      <p class="tit-video" style="margin-top:4px">Já aconteceu de uma blockchain simplesmente parar de funcionar?</p>
+      <p class="meta">Com Marcos Cappelletti</p>
+      <div class="duas">
+        <a class="btn btn-2" data-k="video-fixo-youtube" href="https://www.youtube.com/watch?v=6soBuCINMZQ" target="_blank" rel="noopener"><svg class="marca" viewBox="0 0 24 24" fill="#FF0033" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
+        <a class="btn btn-2" data-k="video-canal" href="https://www.youtube.com/@AscenCripto?sub_confirmation=1" target="_blank" rel="noopener">Inscrever-se</a>
+      </div>
     </div>
   </div>
 </section>
@@ -632,6 +636,7 @@ $('form-contato')?.addEventListener('submit', async e => {
   }
 });
 
+montaVideo($('vfixo-video'), '6soBuCINMZQ', "Já aconteceu de uma blockchain simplesmente parar de funcionar?", 0);
 }
 </script>
 </body>
