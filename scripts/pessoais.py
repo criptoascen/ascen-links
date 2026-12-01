@@ -33,7 +33,7 @@ for a, b in trocas:
     js = js.replace(a, b)
 
 MARCAS = re.search(r'(<section id="marcas" class="rv">.*?</section>)', base, re.S).group(1)
-CAST_AUTO = re.search(r'(<section id="sec-cast" class="rv">.*?</section>)', base, re.S).group(1).replace('<div id="cast-lista" style="margin-top:12px"></div>', '<div id="cast-lista" hidden></div>')
+CAST_AUTO = re.search(r'(<section id="sec-cast" class="rv">.*?</section>)', base, re.S).group(1).replace('<div id="cast-lista" style="margin-top:12px"></div>', '<div id="cast-lista" hidden></div>').replace('Todos no YouTube', 'YouTube').replace('Ouvir no Spotify', 'Spotify')
 PRODUTOS = re.search(r'(<section class="rv">\s*<div class="olho">Produtos e serviços</div>.*?</section>)', base, re.S).group(1)
 
 def ico_link(k, href, rotulo, ico):
