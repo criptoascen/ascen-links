@@ -125,6 +125,18 @@ def pagina(p):
     </span>
   </a>
 </section>''')
+        elif t == 'ig-posts':
+            def _post(i, n):
+                return (f'<a class="igp" data-k="ig-post-{n}" href="{i["url"]}" target="_blank" rel="noopener">'
+                        f'<span class="igp-capa"><img src="/assets/ig-posts/{i["capa"]}" alt="" loading="lazy">'
+                        f'<span class="igp-tipo" data-ico="instagram"></span>{'<span class="igp-play" aria-hidden="true"></span>' if i.get('video', True) else ''}</span>'
+                        f'<span class="igp-txt"><span class="igp-kick">{i["kicker"]}</span><b>{i["titulo"]}</b><span class="igp-desc">{i["desc"]}</span>'
+                        f'<span class="igp-ver">Ver no Instagram {SETA}</span></span></a>')
+            posts = ''.join(_post(i, n + 1) for n, i in enumerate(b['posts']) if i.get('url'))
+            blocos.append(f'''<section class="rv">
+  <div class="olho">{b.get('olho', 'Publicações')}</div>
+  <div class="igp-faixa">{posts}</div>
+</section>''')
         elif t == 'parceria':
             blocos.append(MARCAS)
         elif t == 'produtos':
@@ -214,6 +226,27 @@ def pagina(p):
 h1{color:var(--laranja)}
 .foto-topo{aspect-ratio:20/8;max-height:190px}
 [data-k="destaque-consultoria-whatsapp"]{white-space:nowrap;font-size:clamp(13px,4vw,15px);padding-left:16px;padding-right:16px;gap:8px}
+.igp-faixa{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.igp-faixa::-webkit-scrollbar{display:none}
+@media (max-width:560px){.igp-faixa{grid-auto-columns:72%;margin-right:-20px;padding-right:20px}}
+.igp{display:flex;flex-direction:column;min-width:0;scroll-snap-align:start;background:var(--navy-up);border:1px solid var(--linha);border-radius:18px;overflow:hidden;transition:transform .25s,border-color .25s}
+.igp:hover{transform:translateY(-2px);border-color:var(--linha-forte)}
+.igp-capa{display:block;position:relative;aspect-ratio:4/5;overflow:hidden}
+.igp-capa img{width:100%;height:100%;object-fit:cover;display:block}
+.igp-capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,22,.25),transparent 30%,transparent 60%,rgba(5,12,22,.55))}
+.igp-tipo{position:absolute;top:10px;right:10px;width:20px;height:20px;z-index:1;display:grid}
+.igp-tipo svg{width:20px;height:20px}
+.igp-tipo svg path,.igp-tipo svg rect,.igp-tipo svg circle{stroke:#fff}
+.igp-tipo svg circle[fill]{fill:#fff}
+.igp-play{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(10,26,46,.55);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.25);z-index:1}
+.igp-play::before{content:"";position:absolute;left:17px;top:13px;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.igp-txt{display:flex;flex-direction:column;flex:1;padding:14px 14px 16px}
+.igp-kick{color:var(--dourado);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.igp-txt b{font-family:var(--serif);font-size:17px;line-height:1.25;margin-top:6px;color:#fff}
+.igp-desc{font-size:13px;line-height:1.5;color:var(--txt2);margin-top:6px;flex:1}
+.igp-ver{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:600;color:var(--laranja)}
+.igp-ver svg{width:14px;height:14px}
+@media (min-width:561px){.igp-txt{padding:12px 12px 14px}.igp-txt b{font-size:15px}.igp-desc{font-size:12px}.igp-kick{font-size:9.5px;letter-spacing:.1em}.igp-ver{font-size:12px}}
 .li-card{display:block;position:relative;padding:0;overflow:hidden;transition:border-color .25s,transform .25s}
 .li-card:hover{border-color:var(--linha-forte);transform:translateY(-2px)}
 .li-capa{display:block;position:relative;height:84px;background:radial-gradient(ellipse 70% 120% at 85% 0%,rgba(10,102,194,.55),transparent 70%),linear-gradient(120deg,#0b1c31,#123a63);border-bottom:1px solid var(--linha)}

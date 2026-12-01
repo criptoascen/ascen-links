@@ -118,6 +118,34 @@
     ]
    },
    {
+    "tipo": "ig-posts",
+    "olho": "Publicações",
+    "posts": [
+     {
+      "url": "https://www.instagram.com/otaciliolobo/reel/DX692IiB6fC/",
+      "capa": "otacilio-1.jpg",
+      "kicker": "Imersão Ascen Cripto",
+      "titulo": "O mundo DeFi",
+      "desc": "Otacilio no módulo de DeFi da imersão Bitcoin e Criptoativos na Prática, a 1ª edição do evento da Ascen em Fortaleza."
+     },
+     {
+      "url": "https://www.instagram.com/p/DYvIoPCBCiO/",
+      "capa": "otacilio-2.jpg",
+      "kicker": "Bitcoin Pizza Day",
+      "titulo": "Palestra em Fortaleza",
+      "desc": "Otacilio palestrou na 2ª edição do Bitcoin Pizza Day em Fortaleza, evento que reúne quem estuda e constrói no ecossistema no Nordeste."
+     },
+     {
+      "url": "https://www.instagram.com/p/DgFKQZBFZA-/",
+      "capa": "otacilio-3.jpg",
+      "kicker": "Avante Day · UFC Quixadá",
+      "titulo": "Blockchain e o futuro do mercado financeiro",
+      "desc": "Palestra no Avante Day, evento da Avante Tech Jr. na UFC Campus Quixadá, sobre como a blockchain está mudando a infraestrutura do mercado financeiro.",
+      "video": false
+     }
+    ]
+   },
+   {
     "tipo": "produtos"
    },
    {

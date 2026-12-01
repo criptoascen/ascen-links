@@ -276,6 +276,27 @@ footer p+p{margin-top:8px}
 h1{color:var(--laranja)}
 .foto-topo{aspect-ratio:20/8;max-height:190px}
 [data-k="destaque-consultoria-whatsapp"]{white-space:nowrap;font-size:clamp(13px,4vw,15px);padding-left:16px;padding-right:16px;gap:8px}
+.igp-faixa{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.igp-faixa::-webkit-scrollbar{display:none}
+@media (max-width:560px){.igp-faixa{grid-auto-columns:72%;margin-right:-20px;padding-right:20px}}
+.igp{display:flex;flex-direction:column;min-width:0;scroll-snap-align:start;background:var(--navy-up);border:1px solid var(--linha);border-radius:18px;overflow:hidden;transition:transform .25s,border-color .25s}
+.igp:hover{transform:translateY(-2px);border-color:var(--linha-forte)}
+.igp-capa{display:block;position:relative;aspect-ratio:4/5;overflow:hidden}
+.igp-capa img{width:100%;height:100%;object-fit:cover;display:block}
+.igp-capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,22,.25),transparent 30%,transparent 60%,rgba(5,12,22,.55))}
+.igp-tipo{position:absolute;top:10px;right:10px;width:20px;height:20px;z-index:1;display:grid}
+.igp-tipo svg{width:20px;height:20px}
+.igp-tipo svg path,.igp-tipo svg rect,.igp-tipo svg circle{stroke:#fff}
+.igp-tipo svg circle[fill]{fill:#fff}
+.igp-play{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(10,26,46,.55);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.25);z-index:1}
+.igp-play::before{content:"";position:absolute;left:17px;top:13px;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.igp-txt{display:flex;flex-direction:column;flex:1;padding:14px 14px 16px}
+.igp-kick{color:var(--dourado);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.igp-txt b{font-family:var(--serif);font-size:17px;line-height:1.25;margin-top:6px;color:#fff}
+.igp-desc{font-size:13px;line-height:1.5;color:var(--txt2);margin-top:6px;flex:1}
+.igp-ver{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:600;color:var(--laranja)}
+.igp-ver svg{width:14px;height:14px}
+@media (min-width:561px){.igp-txt{padding:12px 12px 14px}.igp-txt b{font-size:15px}.igp-desc{font-size:12px}.igp-kick{font-size:9.5px;letter-spacing:.1em}.igp-ver{font-size:12px}}
 .li-card{display:block;position:relative;padding:0;overflow:hidden;transition:border-color .25s,transform .25s}
 .li-card:hover{border-color:var(--linha-forte);transform:translateY(-2px)}
 .li-capa{display:block;position:relative;height:84px;background:radial-gradient(ellipse 70% 120% at 85% 0%,rgba(10,102,194,.55),transparent 70%),linear-gradient(120deg,#0b1c31,#123a63);border-bottom:1px solid var(--linha)}
@@ -372,6 +393,10 @@ h1{color:var(--laranja)}
       <span class="btn btn-1 ig-btn"><span data-ico="linkedin" class="ig-ico"></span>Conectar no LinkedIn</span>
     </span>
   </a>
+</section>
+<section class="rv">
+  <div class="olho">Publicações</div>
+  <div class="igp-faixa"><a class="igp" data-k="ig-post-1" href="https://www.instagram.com/otaciliolobo/reel/DX692IiB6fC/" target="_blank" rel="noopener"><span class="igp-capa"><img src="/assets/ig-posts/otacilio-1.jpg" alt="" loading="lazy"><span class="igp-tipo" data-ico="instagram"></span><span class="igp-play" aria-hidden="true"></span></span><span class="igp-txt"><span class="igp-kick">Imersão Ascen Cripto</span><b>O mundo DeFi</b><span class="igp-desc">Otacilio no módulo de DeFi da imersão Bitcoin e Criptoativos na Prática, a 1ª edição do evento da Ascen em Fortaleza.</span><span class="igp-ver">Ver no Instagram <svg class="seta-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a><a class="igp" data-k="ig-post-2" href="https://www.instagram.com/p/DYvIoPCBCiO/" target="_blank" rel="noopener"><span class="igp-capa"><img src="/assets/ig-posts/otacilio-2.jpg" alt="" loading="lazy"><span class="igp-tipo" data-ico="instagram"></span><span class="igp-play" aria-hidden="true"></span></span><span class="igp-txt"><span class="igp-kick">Bitcoin Pizza Day</span><b>Palestra em Fortaleza</b><span class="igp-desc">Otacilio palestrou na 2ª edição do Bitcoin Pizza Day em Fortaleza, evento que reúne quem estuda e constrói no ecossistema no Nordeste.</span><span class="igp-ver">Ver no Instagram <svg class="seta-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a><a class="igp" data-k="ig-post-3" href="https://www.instagram.com/p/DgFKQZBFZA-/" target="_blank" rel="noopener"><span class="igp-capa"><img src="/assets/ig-posts/otacilio-3.jpg" alt="" loading="lazy"><span class="igp-tipo" data-ico="instagram"></span></span><span class="igp-txt"><span class="igp-kick">Avante Day · UFC Quixadá</span><b>Blockchain e o futuro do mercado financeiro</b><span class="igp-desc">Palestra no Avante Day, evento da Avante Tech Jr. na UFC Campus Quixadá, sobre como a blockchain está mudando a infraestrutura do mercado financeiro.</span><span class="igp-ver">Ver no Instagram <svg class="seta-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></div>
 </section>
 <section class="rv">
   <div class="olho">Produtos e serviços</div>
