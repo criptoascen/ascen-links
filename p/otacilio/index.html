@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otacílio Lobo · Links</title>
+<meta name="description" content="Links oficiais de Otacílio Lobo, analista de operações em criptoativos e especialista em DeFi na Ascen Cripto.">
+<meta name="theme-color" content="#0A1A2E">
+<link rel="canonical" href="https://otacilio.ascencripto.com.br/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Otacílio Lobo · Ascen Cripto">
+<meta property="og:description" content="Links oficiais de Otacílio Lobo, analista de operações em criptoativos e especialista em DeFi na Ascen Cripto.">
+<meta property="og:url" content="https://otacilio.ascencripto.com.br/">
+<meta property="og:image" content="https://links.ascencripto.com.br/assets/og-v2.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,500;0,700;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Design system Ascen Cripto (superfície escura): navy + dourado, laranja só para ação. Palatino nos títulos, Hanken Grotesk no resto. */
+:root{
+  --navy:#0A1A2E; --navy-deep:#061320; --navy-up:#122439; --petroleo:#2E5B76;
+  --laranja:#FF6600; --laranja-hover:#E65C00; --dourado:#C9A96E; --branco:#FFFFFF;
+  --txt2:rgba(255,255,255,.74); --txt3:rgba(255,255,255,.54);
+  --linha:rgba(255,255,255,.09); --linha-forte:rgba(255,255,255,.18);
+  --serif:"Palatino Linotype",Palatino,"Book Antiqua",Gelasio,Georgia,serif;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --raio:18px; --sombra:0 12px 34px rgba(0,0,0,.38);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);color:var(--branco);line-height:1.5;min-height:100vh;overflow-x:clip;
+  background:radial-gradient(900px 600px at 0% 0%,rgba(46,91,118,.30),transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 100%) fixed;
+  background-color:var(--navy-deep);-webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;right:-90px;bottom:-60px;width:440px;height:440px;background:url(/assets/marca-dagua.png) center/contain no-repeat;opacity:.05;pointer-events:none;filter:grayscale(1) brightness(1.6)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:560px;margin:0 auto;padding:44px 18px 56px;position:relative}
+
+/* Entrada: sobe e aparece uma vez */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* Cabeçalho */
+header{text-align:center;margin-bottom:24px}
+.badge{width:96px;height:96px;border-radius:50%;margin:0 auto 16px;box-shadow:0 0 0 1px rgba(201,169,110,.4),0 0 0 7px rgba(201,169,110,.06),0 14px 40px rgba(0,0,0,.45);transition:transform .5s var(--ease)}
+.badge:hover{transform:rotate(-6deg) scale(1.03)}
+h1{color:var(--laranja);font-family:var(--serif);font-weight:700;font-size:30px;letter-spacing:-.01em;line-height:1.1}
+.sub{color:var(--txt2);font-size:15px;margin:8px auto 0;max-width:34ch}
+.fio{width:56px;height:1px;background:var(--dourado);margin:16px auto 0;opacity:.8}
+.redes{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:18px}
+.redes a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--linha);transition:border-color .22s var(--ease),transform .22s var(--ease),background .22s}
+.redes a:hover{border-color:rgba(201,169,110,.65);transform:translateY(-3px);background:rgba(201,169,110,.08)}
+.redes svg{width:18px;height:18px}
+@media (max-width:440px){.redes{gap:4px}.redes a{width:35px;height:35px}.redes svg{width:16px;height:16px}}
+@media (max-width:379px){.redes{gap:3px}.redes a{width:32px;height:32px}.redes svg{width:15px;height:15px}}
+
+/* Blocos */
+section{margin-top:28px}
+.olho{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--dourado);margin:0 4px 12px;display:flex;align-items:center;gap:10px}
+.olho::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,169,110,.35),transparent)}
+.card{background:var(--navy-up);border:1px solid var(--linha);border-radius:var(--raio);box-shadow:var(--sombra);overflow:hidden;position:relative;transition:border-color .25s var(--ease),box-shadow .25s}
+.card:hover{border-color:rgba(201,169,110,.32);box-shadow:0 16px 40px rgba(0,0,0,.45),0 0 0 1px rgba(201,169,110,.08)}
+.pad{padding:20px}
+h2{font-family:var(--serif);font-weight:700;font-size:23px;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+h2 em{font-style:normal;color:var(--laranja)}
+.p{color:var(--txt2);font-size:14.5px;margin-top:8px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.meta{color:var(--txt3);font-size:12.5px;margin-top:6px}
+.kicker{font-size:11.5px;color:var(--dourado);font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+
+/* Destaque */
+.foto-topo{position:relative;aspect-ratio:20/9;max-height:220px;width:calc(100% + 40px);overflow:hidden;margin:-20px -20px 18px}
+.foto-topo img{width:100%;height:100%;object-fit:cover;object-position:64% 20%;transition:transform 1.2s var(--ease)}
+.destaque:hover .foto-topo img{transform:scale(1.03)}
+.foto-topo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,36,57,0) 45%,rgba(18,36,57,.96) 100%)}
+.foto-topo .tag{position:absolute;left:20px;bottom:14px;z-index:1;font-size:12px;color:var(--txt2)}
+.foto-topo .tag b{color:#fff;font-weight:600}
+.destaque{border-color:rgba(255,102,0,.55);background:linear-gradient(180deg,rgba(255,102,0,.08),rgba(255,102,0,0) 55%),var(--navy-up)}
+.destaque:hover{border-color:rgba(255,102,0,.85)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:12px 18px;border-radius:999px;font-weight:600;font-size:15px;transition:background .22s var(--ease),box-shadow .22s,transform .1s,border-color .22s;cursor:pointer;border:0;font-family:var(--sans);position:relative;overflow:hidden}
+.btn-1{background:var(--laranja);color:#fff;box-shadow:0 8px 26px rgba(255,102,0,.28);margin-top:18px}
+.btn-1:hover{background:var(--laranja-hover);box-shadow:0 10px 32px rgba(255,102,0,.42)}
+.btn-1:active{transform:translateY(1px) scale(.99)}
+.btn-1 .seta-b{transition:transform .22s var(--ease)}
+.btn-1:hover .seta-b{transform:translateX(4px)}
+.brilho::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:brilho 1.4s var(--ease) .9s 1 both}
+@keyframes brilho{to{left:130%}}
+.btn-2{background:transparent;color:#fff;border:1px solid var(--linha-forte)}
+.btn-2:hover{border-color:rgba(201,169,110,.65);background:rgba(201,169,110,.05)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.duas .btn{font-size:14px}
+
+/* Linhas de link */
+.thumb{flex:0 0 48px;width:48px;height:48px;border-radius:12px;object-fit:cover;border:1px solid var(--linha-forte);transition:transform .3s var(--ease)}
+.linha:hover .thumb{transform:scale(1.06)}
+/* Marcas nos botões */
+.marca{width:18px;height:18px;flex:0 0 auto}
+/* Selo "novo" */
+.novo{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:#0A1A2E;background:var(--dourado);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+/* Compartilhar */
+.compartilhar{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;border:1px solid var(--linha);background:rgba(255,255,255,.03);color:var(--txt2);display:grid;place-items:center;cursor:pointer;transition:border-color .22s,color .22s,transform .22s}
+.compartilhar:hover{border-color:rgba(201,169,110,.65);color:var(--dourado);transform:translateY(-2px)}
+.aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#0f2238;border:1px solid rgba(201,169,110,.5);color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;transition:opacity .25s,transform .25s;z-index:9;pointer-events:none}
+.aviso.on{opacity:1;transform:translate(-50%,0)}
+/* Research com capa */
+.capa-res{display:block;aspect-ratio:12/5;overflow:hidden;border-bottom:1px solid var(--linha);background:#0c1d31}
+.capa-res img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:transform .8s var(--ease)}
+.card:hover .capa-res img{transform:scale(1.04)}
+/* Produtos com as artes oficiais do site */
+.grade-prod{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prod{display:flex;flex-direction:column;background:var(--navy-up);border:1px solid var(--linha);border-radius:16px;overflow:hidden;transition:border-color .22s var(--ease),transform .22s var(--ease),box-shadow .22s}
+.prod:hover{border-color:rgba(201,169,110,.45);transform:translateY(-3px);box-shadow:var(--sombra)}
+.pimg{display:block;aspect-ratio:1200/466;overflow:hidden;background:#0c1d31}
+.pimg img{width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .6s var(--ease)}
+.prod:hover .pimg img{transform:scale(1.05)}
+.pt{padding:11px 13px 13px}
+.pt b{display:block;font-size:14.5px;font-weight:600}
+.pt span{display:block;font-size:12.5px;color:var(--txt3);margin-top:2px;line-height:1.35}
+.prod-largo{grid-column:1/-1}
+.prod-largo .pimg{aspect-ratio:1200/466}
+/* Destaque com borda animada */
+.destaque{isolation:isolate}
+.destaque::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--giro),rgba(255,102,0,0) 0deg,rgba(255,102,0,.95) 60deg,rgba(201,169,110,.9) 110deg,rgba(255,102,0,0) 170deg,rgba(255,102,0,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:giro 7s linear infinite;pointer-events:none;z-index:3}
+@property --giro{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes giro{to{--giro:360deg}}
+/* Fundo vivo: manchas de luz que se movem devagar */
+.fundo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.fundo i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38}
+.fundo i:nth-child(1){width:520px;height:520px;left:-160px;top:-120px;background:#2E5B76;animation:boia1 26s ease-in-out infinite alternate}
+.fundo i:nth-child(2){width:380px;height:380px;right:-140px;top:38%;background:#FF6600;opacity:.10;animation:boia2 32s ease-in-out infinite alternate}
+.fundo i:nth-child(3){width:460px;height:460px;left:20%;bottom:-220px;background:#C9A96E;opacity:.09;animation:boia1 38s ease-in-out infinite alternate-reverse}
+@keyframes boia1{to{transform:translate(120px,90px) scale(1.15)}}
+@keyframes boia2{to{transform:translate(-110px,-80px) scale(1.2)}}
+/* Shorts */
+.trilho{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:thin;scrollbar-color:rgba(201,169,110,.4) transparent}
+.short{flex:0 0 150px;scroll-snap-align:start;display:block;border-radius:14px;overflow:hidden;border:1px solid var(--linha);background:#000;position:relative;aspect-ratio:9/16;transition:transform .25s var(--ease),border-color .25s}
+.short:hover{transform:translateY(-3px);border-color:rgba(201,169,110,.5)}
+.short img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.short:hover img{transform:scale(1.05)}
+.short .previa{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .4s}
+.short .previa.ok{opacity:1}
+.short .leg{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 10px;font-size:12px;font-weight:600;line-height:1.3;background:linear-gradient(transparent,rgba(0,0,0,.85));z-index:2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.setas{display:flex;gap:6px;margin-left:auto}
+.setas button{width:30px;height:30px;border-radius:50%;border:1px solid var(--linha-forte);background:transparent;color:var(--txt2);cursor:pointer;font-size:14px;transition:border-color .2s,color .2s}
+.setas button:hover{border-color:var(--dourado);color:var(--dourado)}
+/* TikTok e Instagram */
+.ig-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ig-grade a{position:relative;aspect-ratio:1;overflow:hidden;border-radius:10px;background:#0c1d31}
+.ig-grade img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.ig-grade a:hover img{transform:scale(1.08)}
+.ig-grade a span{position:absolute;inset:0;display:flex;align-items:flex-end;padding:8px;font-size:11.5px;line-height:1.3;background:linear-gradient(transparent 40%,rgba(6,19,32,.9));opacity:0;transition:opacity .3s}
+.ig-grade a:hover span{opacity:1}
+/* Equipe */
+.btn-mini{width:auto;display:inline-flex;min-height:38px;padding:8px 18px;font-size:13.5px;margin:14px 0 0}
+.redes-mini{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.redes-mini a{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--linha);transition:border-color .22s,transform .22s,background .22s}
+.redes-mini a:hover{border-color:rgba(201,169,110,.65);background:rgba(201,169,110,.08);transform:translateY(-2px)}
+.redes-mini svg{width:14px;height:14px}
+.time{margin-top:18px;border-top:1px solid var(--linha)}
+.membro{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--linha)}
+.membro:last-child{border-bottom:0;padding-bottom:0}
+.membro img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:0 0 auto;box-shadow:0 0 0 1px rgba(201,169,110,.5),0 0 0 5px rgba(201,169,110,.07)}
+.m-t{flex:1}
+.m-t b{display:block;font-size:14.5px;font-weight:600}
+.m-t span{display:block;font-size:12.5px;color:var(--txt3);line-height:1.35;margin-top:1px}
+.membro .redes-mini{margin-top:8px}
+.membro .redes-mini a{width:30px;height:30px}
+/* Fundador */
+.fontes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.fontes a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--linha);background:rgba(255,255,255,.02);font-size:13.5px;font-weight:500;line-height:1.25;transition:border-color .22s,background .22s,transform .22s}
+.fontes a:hover{border-color:rgba(201,169,110,.55);background:rgba(201,169,110,.06);transform:translateY(-2px)}
+.fontes img{width:22px;height:22px;border-radius:6px;flex:0 0 auto;background:#fff;object-fit:contain;padding:2px}
+@media (max-width:380px){.fontes{grid-template-columns:1fr}}
+.fund{display:flex;gap:16px;align-items:center}
+.fund img{width:76px;height:76px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(201,169,110,.5),0 0 0 5px rgba(201,169,110,.07);flex:0 0 auto}
+.fund h3{font-family:var(--serif);font-size:20px;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips a{font-size:13.5px;padding:9px 14px;border-radius:999px;border:1px solid var(--linha-forte);transition:border-color .22s,background .22s,color .22s}
+.chips a:hover{border-color:rgba(201,169,110,.65);background:rgba(201,169,110,.07);color:var(--dourado)}
+.lista{display:flex;flex-direction:column;gap:10px}
+.linha{display:flex;align-items:center;gap:14px;padding:13px 16px;background:var(--navy-up);border:1px solid var(--linha);border-radius:16px;transition:border-color .22s var(--ease),transform .22s var(--ease),box-shadow .22s,background .22s}
+.linha:hover{border-color:rgba(201,169,110,.4);transform:translateY(-2px);box-shadow:var(--sombra);background:#152a42}
+.ico{flex:0 0 40px;width:40px;height:40px;border-radius:12px;border:1px solid rgba(46,91,118,.9);display:grid;place-items:center;color:var(--dourado);transition:border-color .22s,background .22s}
+.linha:hover .ico{border-color:rgba(201,169,110,.6);background:rgba(201,169,110,.08)}
+.ico svg{width:19px;height:19px;stroke-width:1.7}
+.compartilhar svg{width:18px;height:18px}
+.linha .t{flex:1}
+.linha .t b{display:block;font-weight:600;font-size:15px}
+.linha .t span{display:block;color:var(--txt3);font-size:13px;margin-top:1px}
+.seta{color:var(--txt3);flex:0 0 auto;transition:color .22s,transform .22s}
+.linha:hover .seta{color:var(--laranja);transform:translateX(3px)}
+
+/* Vídeo com prévia no hover */
+.video{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;border:0;width:100%;display:block;overflow:hidden}
+.video img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),opacity .3s}
+.video:hover img{transform:scale(1.04)}
+.video .previa{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .45s var(--ease);transform:scale(1.2)}
+.video .previa.ok{opacity:1}
+.video iframe.cheio{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(10,26,46,.7);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;backdrop-filter:blur(4px);transition:background .22s,transform .22s,opacity .3s;z-index:2}
+.video:hover .play{background:var(--laranja);transform:scale(1.06)}
+.video.previando .play{opacity:.0}
+.video .selo{position:absolute;right:12px;top:12px;z-index:2;font-size:11px;font-weight:600;letter-spacing:.08em;background:rgba(6,19,32,.78);border:1px solid rgba(255,255,255,.18);padding:5px 9px;border-radius:999px;display:flex;align-items:center;gap:6px;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
+.video.previando .selo{opacity:1;transform:none}
+.video .selo i{width:6px;height:6px;border-radius:50%;background:var(--laranja);display:block}
+.tit-video{font-size:14.5px;font-weight:600;line-height:1.4;letter-spacing:.01em}
+
+/* Cast */
+.ep{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--linha);transition:background .2s}
+.ep .mini{position:relative;width:104px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;flex:0 0 auto;background:#000}
+.ep .mini img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.ep:hover .mini img{transform:scale(1.08)}
+.ep .mini .previa{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .4s;transform:scale(1.35)}
+.ep .mini .previa.ok{opacity:1}
+.ep .tm{font-size:13.5px;font-weight:600;line-height:1.35;margin-top:2px;transition:color .2s}
+.ep:hover .tm{color:var(--dourado)}
+.ep .cv{font-size:12.5px;color:var(--txt3);margin-top:2px}
+
+/* Newsletter compacta */
+.news{display:flex;gap:14px;align-items:center;padding:14px;border-bottom:1px solid var(--linha);transition:background .2s}
+.news:hover{background:rgba(255,255,255,.025)}
+.news .capa{width:118px;aspect-ratio:2/1;object-fit:cover;border-radius:10px;flex:0 0 auto;background:#0c1d31}
+.news h3{font-size:14.5px;font-weight:600;line-height:1.35}
+.assinar{display:flex;gap:8px;margin-top:4px}
+.assinar input{flex:1;border-radius:999px;padding:12px 18px}
+.assinar .btn{width:auto;margin-top:0;white-space:nowrap}
+
+/* Research compacto */
+.res{display:flex;gap:14px;align-items:center}
+.res .doc{flex:0 0 52px;height:66px;border-radius:6px;border:1px solid rgba(201,169,110,.5);background:linear-gradient(160deg,#173052,#0c1d31);display:grid;place-items:center;color:var(--dourado);font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.04em;box-shadow:4px 4px 0 rgba(201,169,110,.12);transition:transform .3s var(--ease)}
+.card:hover .res .doc{transform:rotate(-4deg) translateY(-2px)}
+.res h3{font-family:var(--serif);font-size:18px;line-height:1.25}
+
+/* Formulário */
+form.contato{display:grid;gap:12px;margin-top:16px}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:12.5px;color:var(--txt2);display:grid;gap:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.04);border:1px solid var(--linha-forte);border-radius:12px;padding:11px 13px;outline:none;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--dourado)}
+:focus-visible{outline:2px solid var(--dourado);outline-offset:2px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--dourado) 50%),linear-gradient(135deg,var(--dourado) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+select option{color:#0A1A2E}
+textarea{min-height:96px;resize:vertical}
+.ok{display:none;padding:14px;border:1px solid rgba(63,190,130,.5);border-radius:12px;color:#BFF0D8;font-size:14px;margin-top:14px}
+.nota{font-size:12.5px;color:var(--txt3);margin-top:10px}
+
+.cit{font-family:var(--serif);font-style:italic;color:var(--dourado);text-align:center;font-size:17px;margin:36px auto 0;max-width:30ch;line-height:1.45}
+footer{margin-top:28px;text-align:center;color:var(--txt3);font-size:12px;line-height:1.6}
+footer p+p{margin-top:8px}
+.oculto{display:none!important}
+@media (max-width:420px){.dupla{grid-template-columns:1fr} h2{font-size:21px} .ep .mini{width:92px} .news .capa{width:96px} .assinar{flex-direction:column} .assinar .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.destaque::after{display:none}}
+
+:root{}
+
+.ascen-card{display:block;text-align:center;padding:22px 20px;transition:border-color .25s,transform .25s}
+.redes-ascen a{color:var(--dourado)}
+.redes-ascen{margin-top:16px;padding-top:16px;border-top:1px solid var(--linha);justify-content:center;flex-wrap:wrap}
+.ascen-card img{width:150px;height:auto;margin:0 auto 12px}
+.ascen-t b{display:block;font-family:var(--serif);font-size:18px}
+.ascen-t span{display:block;color:var(--txt2);font-size:13.5px;margin-top:4px}
+.badge.foto{object-fit:cover}
+h1{color:var(--laranja)}
+</style>
+</head>
+<body>
+<div class="fundo" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap">
+<header class="rv">
+  <button class="compartilhar" id="compartilhar" type="button" aria-label="Compartilhar esta página" data-k="compartilhar"><span data-ico="share-2" style="display:grid;place-items:center;width:18px;height:18px"></span></button>
+  <img class="badge foto" src="/assets/team/otacilio.jpg" alt="Otacílio Lobo" width="96" height="96">
+  <h1>Otacílio Lobo</h1>
+  <p class="sub">Analista de operações em criptoativos e especialista em DeFi na Ascen Cripto</p>
+  <div class="fio"></div>
+  <nav class="redes" aria-label="Redes sociais"><a data-k="rede-whatsapp" href="https://wa.me/message/5CR5RNL3K3BZD1" target="_blank" rel="noopener" aria-label="WhatsApp de Otacílio" data-ico="whatsapp"></a><a data-k="rede-email" href="mailto:otacilio.lobo@ascencripto.com.br" aria-label="E-mail otacilio.lobo@ascencripto.com.br" data-ico="email"></a><a data-k="rede-instagram" href="https://www.instagram.com/otaciliolobo/" target="_blank" rel="noopener" aria-label="Instagram do Otacílio" data-ico="instagram"></a><a data-k="rede-x" href="https://x.com/Otaciliok" target="_blank" rel="noopener" aria-label="X do Otacílio" data-ico="x"></a><a data-k="rede-linkedin" href="https://www.linkedin.com/in/otacilio-lobo-9641ab74/" target="_blank" rel="noopener" aria-label="LinkedIn do Otacílio" data-ico="linkedin"></a></nav>
+</header>
+
+<div class="card destaque pad rv">
+  <div class="foto-topo"><img src="/assets/img/consultoria-otacilio.jpg" alt="Otacílio Lobo" width="1200" height="540"><span class="tag"><b>Otacílio Lobo</b> · analista de criptoativos da Ascen</span></div>
+  <div class="olho" style="margin:0 0 12px">Consultoria gratuita</div>
+  <h2>Uma conversa sobre o seu portfólio, <em>sem&nbsp;custo.</em></h2>
+  <p class="p">Cerca de 45 minutos com a Ascen para entender seus objetivos, seu perfil de risco e o que pode ser melhor estruturado na sua carteira.</p>
+  <a class="btn btn-1 brilho" data-k="destaque-consultoria-whatsapp" href="https://wa.me/message/5CR5RNL3K3BZD1" target="_blank" rel="noopener">Quero minha consultoria gratuita <svg class="seta-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<section class="rv">
+  <div class="olho">Produtos e serviços</div>
+  <div class="grade-prod">
+    <a class="prod prod-largo" data-k="prod-strategy" href="https://ascencripto.com.br/produtos/strategy?utm_source=links-otacilio&utm_medium=bio&utm_campaign=links-otacilio" target="_blank" rel="noopener"><span class="pimg"><img src="/assets/prod/strategy.jpg" alt="Ascen Strategy" loading="lazy"></span><span class="pt"><b>Ascen Strategy</b><span>Consultoria individual em criptoativos</span></span></a>
+    <a class="prod" data-k="prod-prime" href="https://ascencripto.com.br/produtos/prime?utm_source=links-otacilio&utm_medium=bio&utm_campaign=links-otacilio" target="_blank" rel="noopener"><span class="pimg"><img src="/assets/prod/prime.jpg" alt="Ascen Prime" loading="lazy"></span><span class="pt"><b>Ascen Prime</b><span>Educação cripto do básico ao avançado</span></span></a>
+    <a class="prod" data-k="prod-research" href="https://ascencripto.com.br/research?utm_source=links-otacilio&utm_medium=bio&utm_campaign=links-otacilio&utm_content=produtos" target="_blank" rel="noopener"><span class="pimg"><img src="/assets/prod/research.jpg" alt="Ascen Research" loading="lazy"></span><span class="pt"><b>Ascen Research</b><span>Relatórios e leitura de mercado</span></span></a>
+    <a class="prod" data-k="prod-defi" href="https://ascencripto.com.br/produtos/defi?utm_source=links-otacilio&utm_medium=bio&utm_campaign=links-otacilio" target="_blank" rel="noopener"><span class="pimg"><img src="/assets/prod/defi.jpg" alt="Ascen DeFi" loading="lazy"></span><span class="pt"><b>Ascen DeFi</b><span>Mentoria em finanças descentralizadas</span></span></a>
+    <a class="prod" data-k="prod-events" href="https://ascencripto.com.br/produtos/events?utm_source=links-otacilio&utm_medium=bio&utm_campaign=links-otacilio" target="_blank" rel="noopener"><span class="pimg"><img src="/assets/prod/events.jpg" alt="Ascen Events" loading="lazy"></span><span class="pt"><b>Ascen Events</b><span>Eventos e imersões</span></span></a>
+  </div>
+</section>
+<section id="sec-ep" class="rv">
+  <div class="olho">Ascen Cast</div>
+  <div class="card">
+    <button class="video" id="ep-video" data-k="cast-ep-12" aria-label="Assistir ao episódio"></button>
+    <div class="pad">
+      <p class="kicker">Episódio #12 · 4 de novembro de 2026</p>
+      <p class="tit-video" style="margin-top:4px">Cripto é para todo mundo?</p>
+      <p class="meta">Com Otacílio Lobo e Francisco Paulo</p>
+      <div class="duas">
+        <a class="btn btn-2" data-k="cast-youtube" href="https://www.youtube.com/watch?v=923psgYGqtU" target="_blank" rel="noopener"><svg class="marca" viewBox="0 0 24 24" fill="#FF0033" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Ver no YouTube</a>
+        <a class="btn btn-2" data-k="cast-todos" href="https://www.youtube.com/playlist?list=PLGFtzIPkYqnk" target="_blank" rel="noopener">Todos os episódios</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="sec-video" class="rv">
+  <div class="olho">Último vídeo da Ascen</div>
+  <div class="card">
+    <button class="video" id="video" data-k="video-play" aria-label="Assistir ao vídeo"></button>
+    <div class="pad">
+      <p class="tit-video" id="video-tit"></p>
+      <p class="meta" id="video-data"></p>
+      <a class="btn btn-2" data-k="video-canal" href="https://www.youtube.com/@AscenCripto?sub_confirmation=1" target="_blank" rel="noopener" style="margin-top:14px"><svg class="marca" viewBox="0 0 24 24" fill="#FF0033" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Inscrever-se no canal</a>
+    </div>
+  </div>
+</section>
+<section id="sec-news" class="rv">
+  <div class="olho">Newsletter da Ascen</div>
+  <div class="card">
+    <a class="news" id="news-link" data-k="news-ultima" href="https://ascencriptonewsletter.substack.com/?utm_source=links-otacilio&utm_medium=bio&utm_campaign=links-otacilio" target="_blank" rel="noopener">
+      <img class="capa" id="news-capa" alt="">
+      <span><span class="kicker" id="news-data">Última edição</span><h3 id="news-tit" style="margin-top:3px">Ascen Cripto Newsletter</h3></span>
+    </a>
+    <div class="pad" style="padding-top:16px">
+      <p class="p" style="margin:0 0 12px">Notícias e análises do mercado cripto, toda segunda, quarta e sexta, para mais de 12 mil assinantes.</p>
+      <form class="assinar" id="form-news" action="https://ascencriptonewsletter.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+        <input type="email" name="email" required placeholder="Seu melhor e-mail" autocomplete="email" aria-label="Seu e-mail">
+        <button class="btn btn-1" type="submit">Assinar grátis</button>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="rv">
+  <div class="card ascen-card">
+    <a data-k="ascen-logo" href="https://links.ascencripto.com.br/?utm_source=links-otacilio&utm_medium=bio&utm_campaign=links-otacilio" target="_blank" rel="noopener"><img src="/assets/logo-horizontal.png" alt="Ascen Cripto" width="600" height="276"></a>
+    <span class="ascen-t"><span>Inteligência em Ativos Digitais. Consultoria, newsletter, research, Ascen Cast e produtos.</span></span>
+    <a class="btn btn-2" data-k="ascen-links" href="https://links.ascencripto.com.br/?utm_source=links-otacilio&utm_medium=bio&utm_campaign=links-otacilio" target="_blank" rel="noopener" style="margin-top:14px">Todos os links da Ascen</a>
+    <nav class="redes redes-ascen" aria-label="Redes da Ascen Cripto"><a data-k="ascen-site" href="https://ascencripto.com.br/?utm_source=links-otacilio&utm_medium=bio&utm_campaign=links-otacilio" target="_blank" rel="noopener" aria-label="Site da Ascen Cripto" data-ico="website"></a><a data-k="ascen-instagram" href="https://www.instagram.com/ascen.cripto/" target="_blank" rel="noopener" aria-label="Instagram da Ascen" data-ico="instagram"></a><a data-k="ascen-youtube" href="https://www.youtube.com/@AscenCripto?sub_confirmation=1" target="_blank" rel="noopener" aria-label="YouTube da Ascen" data-ico="youtube"></a><a data-k="ascen-x" href="https://x.com/ascencripto" target="_blank" rel="noopener" aria-label="X da Ascen" data-ico="x"></a><a data-k="ascen-linkedin" href="https://www.linkedin.com/company/ascen-cripto" target="_blank" rel="noopener" aria-label="LinkedIn da Ascen" data-ico="linkedin"></a><a data-k="ascen-tiktok" href="https://www.tiktok.com/@ascen.cripto" target="_blank" rel="noopener" aria-label="TikTok da Ascen" data-ico="tiktok"></a><a data-k="ascen-telegram" href="https://t.me/ascencripto" target="_blank" rel="noopener" aria-label="Telegram da Ascen" data-ico="telegram"></a><a data-k="ascen-comunidade" href="https://chat.whatsapp.com/H9ZSOXIqtsI3YuynpOT6Y2" target="_blank" rel="noopener" aria-label="Comunidade Ascen no WhatsApp" data-ico="users"></a></nav>
+  </div>
+</section>
+
+<footer>
+  <p>Conteúdo educacional. Não é recomendação de investimento. Criptoativos envolvem risco, inclusive de perda total. A Ascen não custodia fundos de clientes. A decisão é sempre sua.</p>
+  <p>© <span id="ano">2026</span> Ascen Cripto</p>
+</footer>
+</div>
+<script>
+{
+const PAGINA = {"url": "https://otacilio.ascencripto.com.br/", "titulo": "Otacílio Lobo", "prefixo": "otacilio:", "utm": "utm_source=links-otacilio&utm_medium=bio&utm_campaign=links-otacilio"};
+
+/* Contador de cliques e formulário de parcerias: Google Forms da Ascen (respostas só para o time).
+   Se os ids ficarem vazios, o contador desliga e o contato abre um e-mail. Na prévia local nada é enviado. */
+const CONFIG = {
+  // Form "Links Ascen - Cliques (interno)" (criptoascen) -> planilha de respostas do mesmo nome
+  cliques: { acao: 'https://docs.google.com/forms/d/e/1FAIpQLSc0dQcx4zpda6krmO7_yCyGSAgiYmyKIS1s7rb-ObSshbUO9w/formResponse',
+             campos: { chave: 'entry.834709198', destino: 'entry.1293897028', origem: 'entry.197912359' } },
+  // Form "Links Ascen - Propostas de parceria" (criptoascen), com aviso por e-mail a cada proposta
+  contato: { acao: 'https://docs.google.com/forms/d/e/1FAIpQLSekhTvvHhd-muhXXMbyquYk-8T6ujTnOysnInoRW1Dc7soBEA/formResponse',
+             campos: { nome: 'entry.1649465612', empresa: 'entry.1890071773', email: 'entry.684099781', whatsapp: 'entry.1285580937', tipo: 'entry.700607826', mensagem: 'entry.1733623457' } },
+  emailContato: 'contato@ascencripto.com.br'
+};
+const UTM = PAGINA.utm;
+const PLAYLIST_CAST = 'PLGFtzIPkYqnk';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const dataBR = iso => new Date(iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' });
+const $ = id => document.getElementById(id);
+const IMG = u => (window.__IMAGENS || {})[u] || u;
+const temHover = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Ícones: todos do acervo da casa (assets/icons) */
+const SOCIAIS = window.__ICONES || {};
+const cacheIco = {};
+document.querySelectorAll('[data-ico]').forEach(async el => {
+  const n = el.dataset.ico;
+  if (SOCIAIS[n]) { el.innerHTML = SOCIAIS[n]; return; }
+  cacheIco[n] = cacheIco[n] || fetch(`/assets/icons/${n}.svg`).then(r => r.text()).catch(() => '');
+  el.innerHTML = (await cacheIco[n]).replace(/<\?xml[^>]*>/, '');
+});
+
+/* Entrada suave dos blocos */
+const revelar = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revelar.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = Math.min(i, 3) * 70 + 'ms'; revelar.observe(el); });
+
+/* Vídeo: capa + prévia sem som no hover (desktop) ou quando o card está no centro da tela (celular). Clique toca com som. */
+function previaSrc(id, inicio) {
+  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=${id}&start=${inicio}&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1`;
+}
+function ligaPrevia(caixa, id, inicio, fonte) {
+  let timer = null;
+  const abre = () => {
+    if (semMovimento || caixa.querySelector('iframe')) return;
+    const f = document.createElement('iframe');
+    f.className = 'previa'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
+    f.allow = 'autoplay; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.src = fonte ? fonte(id) : previaSrc(id, inicio);
+    f.onload = () => setTimeout(() => f.classList.add('ok'), 700);
+    caixa.appendChild(f); caixa.classList.add('previando');
+  };
+  const fecha = () => {
+    clearTimeout(timer);
+    const f = caixa.querySelector('iframe.previa'); if (f) f.remove();
+    caixa.classList.remove('previando');
+  };
+  caixa._abre = () => { clearTimeout(timer); timer = setTimeout(abre, 280); };
+  caixa._fecha = fecha;
+  if (temHover) { caixa.addEventListener('mouseenter', caixa._abre); caixa.addEventListener('mouseleave', fecha); }
+  return caixa;
+}
+const noCentro = [];
+if (!temHover && !semMovimento) {
+  let ativo = null;
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.intersectionRatio >= .75) { if (ativo && ativo !== e.target) ativo._fecha(); ativo = e.target; e.target._abre(); }
+      else if (ativo === e.target) { e.target._fecha(); ativo = null; }
+    });
+  }, { threshold: [0, .75] });
+  noCentro.push(el => io.observe(el));
+}
+function montaVideo(btn, id, titulo, inicio) {
+  btn.innerHTML = `<img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt=""><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="selo"><i></i>PRÉVIA SEM SOM</span>`;
+  btn.setAttribute('aria-label', 'Assistir: ' + titulo);
+  ligaPrevia(btn, id, inicio);
+  noCentro.forEach(f => f(btn));
+  btn.addEventListener('click', () => {
+    if (btn.querySelector('iframe.cheio')) return;
+    btn._fecha();
+    btn.onmouseenter = null; btn.removeEventListener('mouseenter', btn._abre); btn._abre = () => {};
+    btn.innerHTML = `<iframe class="cheio" src="https://www.youtube-nocookie.com/embed/${esc(id)}?autoplay=1&rel=0&playsinline=1" title="${esc(titulo)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  });
+}
+
+function renderiza(d) {
+  if (d.video && $('video')) {
+    montaVideo($('video'), d.video.id, d.video.titulo, 20);
+    $('video-tit').textContent = d.video.titulo;
+    $('video-data').textContent = dataBR(d.video.data);
+  } else $('sec-video')?.remove();
+
+  if (d.cast && d.cast.length && $('cast-video')) {
+    const [ult, ...ant] = d.cast;
+    montaVideo($('cast-video'), ult.id, ult.tema, 90);
+    $('cast-n').textContent = `Episódio #${ult.numero} · ${dataBR(ult.data)}`;
+    $('cast-tit').textContent = ult.tema;
+    $('cast-cv').textContent = ult.convidado ? 'Com ' + ult.convidado : '';
+    $('cast-lista').innerHTML = ant.slice(0, 3).map(e => `
+      <a class="ep" data-k="cast-ep-${esc(e.numero)}" data-id="${esc(e.id)}" href="https://www.youtube.com/watch?v=${esc(e.id)}&list=${PLAYLIST_CAST}" target="_blank" rel="noopener">
+        <span class="mini"><img src="https://i.ytimg.com/vi/${esc(e.id)}/mqdefault.jpg" alt=""></span>
+        <span><span class="kicker">#${esc(e.numero)}</span><span class="tm" style="display:block">${esc(e.tema)}</span><span class="cv" style="display:block">${esc(e.convidado)}</span></span>
+      </a>`).join('');
+    if (temHover) document.querySelectorAll('#cast-lista .ep').forEach(a => {
+      const mini = ligaPrevia(a.querySelector('.mini'), a.dataset.id, 90);
+      a.addEventListener('mouseenter', mini._abre); a.addEventListener('mouseleave', mini._fecha);
+    });
+  } else $('sec-cast')?.remove();
+
+  if (d.tiktok && d.tiktok.length && $('vt-trilho')) {
+    $('vt-trilho').innerHTML = d.tiktok.map(v => `
+      <a class="short" data-k="tiktok-${esc(v.id)}" data-id="${esc(v.id)}" href="https://www.tiktok.com/@ascen.cripto/video/${esc(v.id)}" target="_blank" rel="noopener">
+        <img src="${IMG(v.imagem)}" alt="" loading="lazy"><span class="leg">${esc(v.titulo)}</span></a>`).join('');
+    const ttSrc = id => `https://www.tiktok.com/player/v1/${id}?autoplay=1&muted=1&loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0`;
+    document.querySelectorAll('#vt-trilho .short').forEach(a => {
+      ligaPrevia(a, a.dataset.id, 0, ttSrc);
+      if (!temHover) noCentro.forEach(f => f(a));
+    });
+  } else $('sec-vt')?.remove();
+  if (d.instagram && d.instagram.length && $('instagram')) {
+    $('instagram').innerHTML = d.instagram.map(p => `<a data-k="ig-${esc(p.id)}" href="${esc(p.link)}" target="_blank" rel="noopener"><img src="${esc(p.imagem)}" alt="" loading="lazy"><span>${esc(p.legenda)}</span></a>`).join('');
+    $('sec-instagram').classList.remove('oculto');
+  }
+  if (d.newsletter && $('news-link')) {
+    const n = d.newsletter, url = n.link + (n.link.includes('?') ? '&' : '?') + UTM + '&utm_content=ultima-edicao';
+    $('news-link').href = url;
+    $('news-tit').textContent = n.titulo;
+    $('news-data').textContent = 'Edição de ' + dataBR(n.data);
+    if (n.imagem) $('news-capa').src = n.imagem; else $('news-capa').remove();
+  }
+  if (d.research && $('res-data')) {
+    $('res-data').textContent = 'Mais recente · ' + dataBR(d.research.data);
+    $('res-tit').textContent = d.research.titulo;
+    if (d.research.imagem) $('res-capa').src = IMG(d.research.imagem); else $('res-capa-link').remove();
+  } else $('res-capa-link')?.remove();
+  /* Selo "novo" para o que saiu nos últimos 7 dias */
+  const novo = iso => iso && (Date.now() - new Date(iso)) < 7 * 864e5;
+  [[d.cast && d.cast[0], 'cast-n'], [d.video, 'video-data'], [d.newsletter, 'news-data'], [d.research, 'res-data']].forEach(([x, id]) => {
+    if (x && novo(x.data) && $(id)) $(id).insertAdjacentHTML('beforeend', '<span class="novo">NOVO</span>');
+  });
+}
+if (window.__DADOS) renderiza(window.__DADOS);
+else fetch('/data.json', { cache: 'no-cache' }).then(r => r.json()).then(renderiza).catch(() => ['sec-video', 'sec-cast', 'sec-vt'].forEach(id => $(id)?.remove()));
+
+if ($('ano')) $('ano').textContent = new Date().getFullYear();
+
+/* Setas do carrossel de Shorts */
+document.querySelectorAll('.setas button').forEach(b => b.addEventListener('click', () => {
+  const t = $(b.parentElement.dataset.alvo); if (t) t.scrollBy({ left: Number(b.dataset.dir) * (t.clientWidth * .8), behavior: 'smooth' });
+}));
+
+/* Contador de cliques interno */
+function registra(chave, destino) {
+  const c = CONFIG.cliques;
+  if (window.__PREVIA || !c.acao || !c.campos.chave) return;
+  const f = new URLSearchParams();
+  f.append(c.campos.chave, PAGINA.prefixo + chave);
+  if (c.campos.destino) f.append(c.campos.destino, destino || '');
+  if (c.campos.origem) f.append(c.campos.origem, new URLSearchParams(location.search).get('utm_source') || document.referrer || 'direto');
+  try { navigator.sendBeacon(c.acao, f) || fetch(c.acao, { method: 'POST', mode: 'no-cors', body: f, keepalive: true }); } catch (e) {}
+}
+document.addEventListener('click', e => { const a = e.target.closest('[data-k]'); if (a) registra(a.dataset.k, a.href || ''); }, true);
+
+/* Compartilhar a página */
+$('compartilhar').addEventListener('click', async () => {
+  const url = PAGINA.url;
+  try { if (navigator.share) { await navigator.share({ title: PAGINA.titulo, url }); return; } } catch (e) { return; }
+  try { await navigator.clipboard.writeText(url); avisa('Link copiado'); } catch (e) { avisa(url); }
+});
+function avisa(t) { let a = document.querySelector('.aviso'); if (!a) { a = document.createElement('div'); a.className = 'aviso'; document.body.appendChild(a); } a.textContent = t; a.classList.add('on'); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove('on'), 2200); }
+
+/* Newsletter e parcerias */
+$('form-news')?.addEventListener('submit', () => registra('news-assinar', 'substack'));
+$('abrir-contato')?.addEventListener('click', e => {
+  e.currentTarget.remove();
+  const f = $('form-contato'); f.classList.remove('oculto'); f.querySelector('input').focus();
+});
+const emailOk = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+$('form-contato')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.target, dados = Object.fromEntries(new FormData(form));
+  const faltando = ['nome', 'empresa', 'email', 'tipo', 'mensagem'].filter(k => !String(dados[k] || '').trim());
+  if (!emailOk(dados.email || '')) faltando.push('email');
+  form.querySelectorAll('input,select,textarea').forEach(el => el.style.borderColor = faltando.includes(el.name) ? '#E0566B' : '');
+  if (faltando.length) return;
+  const c = CONFIG.contato;
+  if (window.__PREVIA) { form.classList.add('oculto'); $('contato-ok').textContent = 'Prévia: o formulário funciona, mas nada foi enviado.'; $('contato-ok').style.display = 'block'; return; }
+  if (c.acao && c.campos.nome) {
+    const f = new URLSearchParams();
+    Object.entries(c.campos).forEach(([k, id]) => id && f.append(id, dados[k] || ''));
+    try { await fetch(c.acao, { method: 'POST', mode: 'no-cors', body: f }); } catch (err) {}
+    registra('marcas-enviado', dados.tipo);
+    form.classList.add('oculto'); $('contato-ok').style.display = 'block';
+  } else {
+    const corpo = `Nome: ${dados.nome}\nEmpresa: ${dados.empresa}\nE-mail: ${dados.email}\nWhatsApp: ${dados.whatsapp || '-'}\nTipo: ${dados.tipo}\n\n${dados.mensagem}`;
+    location.href = `mailto:${CONFIG.emailContato}?subject=${encodeURIComponent('Parceria: ' + dados.tipo + ' · ' + dados.empresa)}&body=${encodeURIComponent(corpo)}`;
+  }
+});
+
+montaVideo($('ep-video'), '923psgYGqtU', "Cripto é para todo mundo?", 60);
+}
+</script>
+</body>
+</html>

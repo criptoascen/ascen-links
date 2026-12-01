@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "otacilio",
+    "nome": "Otacílio Lobo",
+    "url": "https://otacilio.ascencripto.com.br/",
+    "sub": "Analista de operações em criptoativos e especialista em DeFi na Ascen Cripto",
+    "descricao": "Links oficiais de Otacílio Lobo, analista de operações em criptoativos e especialista em DeFi na Ascen Cripto.",
+    "tema": {},
+    "redes": [
+      [
+        "instagram",
+        "https://www.instagram.com/otaciliolobo/",
+        "Instagram do Otacílio"
+      ],
+      [
+        "x",
+        "https://x.com/Otaciliok",
+        "X do Otacílio"
+      ],
+      [
+        "linkedin",
+        "https://www.linkedin.com/in/otacilio-lobo-9641ab74/",
+        "LinkedIn do Otacílio"
+      ],
+      [
+        "email",
+        "mailto:otacilio.lobo@ascencripto.com.br",
+        "E-mail otacilio.lobo@ascencripto.com.br"
+      ]
+    ],
+    "blocos": [
+      {
+        "tipo": "consultoria",
+        "foto": "consultoria-otacilio.jpg",
+        "legenda": "analista de criptoativos da Ascen"
+      },
+      {
+        "tipo": "produtos"
+      },
+      {
+        "tipo": "episodio",
+        "id": "923psgYGqtU",
+        "numero": "12",
+        "data": "4 de novembro de 2026",
+        "titulo": "Cripto é para todo mundo?",
+        "com": "Com Otacílio Lobo e Francisco Paulo",
+        "inicio": 60
+      },
+      {
+        "tipo": "ultimo-video"
+      },
+      {
+        "tipo": "newsletter"
+      },
+      {
+        "tipo": "ascen"
+      }
+    ],
+    "whatsapp": "",
+    "msg_consultoria": "Olá, Otacílio! Vim pela sua página de links e quero minha consultoria gratuita."
+  }
+]

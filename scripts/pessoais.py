@@ -1,0 +1,217 @@
+"""Gera as páginas pessoais (p/<slug>/index.html) a partir do index.html da Ascen:
+reaproveita o CSS e o script (contador, ícones, vídeos) e troca o conteúdo e as cores."""
+import re, json, pathlib, sys
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+base = (RAIZ / 'index.html').read_text()
+css = re.search(r'<style>(.*?)</style>', base, re.S).group(1)
+js = re.search(r'<script>\n\{(.*)\}\n</script>', base, re.S).group(1)
+
+# Script tolerante a blocos ausentes (as páginas pessoais não têm todos)
+trocas = [
+  ("if (d.video) {", "if (d.video && $('video')) {"),
+  ("} else $('sec-video').remove();", "} else $('sec-video')?.remove();"),
+  ("if (d.cast && d.cast.length) {", "if (d.cast && d.cast.length && $('cast-video')) {"),
+  ("} else $('sec-cast').remove();", "} else $('sec-cast')?.remove();"),
+  ("if (d.tiktok && d.tiktok.length) {", "if (d.tiktok && d.tiktok.length && $('vt-trilho')) {"),
+  ("} else $('sec-vt').remove();", "} else $('sec-vt')?.remove();"),
+  ("if (d.instagram && d.instagram.length) {", "if (d.instagram && d.instagram.length && $('instagram')) {"),
+  ("if (d.newsletter) {", "if (d.newsletter && $('news-link')) {"),
+  ("if (d.research) {", "if (d.research && $('res-data')) {"),
+  ("} else $('res-capa-link').remove();", "} else $('res-capa-link')?.remove();"),
+  ("$('ano').textContent", "if ($('ano')) $('ano').textContent"),
+  ("$('form-news').addEventListener", "$('form-news')?.addEventListener"),
+  ("$('abrir-contato').addEventListener", "$('abrir-contato')?.addEventListener"),
+  ("$('form-contato').addEventListener", "$('form-contato')?.addEventListener"),
+  ("const url = 'https://links.ascencripto.com.br/';", "const url = PAGINA.url;"),
+  ("await navigator.share({ title: 'Ascen Cripto', url })", "await navigator.share({ title: PAGINA.titulo, url })"),
+  ("f.append(c.campos.chave, chave);", "f.append(c.campos.chave, PAGINA.prefixo + chave);"),
+  ("const UTM = 'utm_source=links&utm_medium=bio&utm_campaign=links-ascen';", "const UTM = PAGINA.utm;"),
+]
+for a, b in trocas:
+    assert a in js, a
+    js = js.replace(a, b)
+
+PRODUTOS = re.search(r'(<section class="rv">\s*<div class="olho">Produtos e serviços</div>.*?</section>)', base, re.S).group(1)
+
+def ico_link(k, href, rotulo, ico):
+    alvo = '' if href.startswith('mailto:') else ' target="_blank" rel="noopener"'
+    return f'<a data-k="{k}" href="{href}"{alvo} aria-label="{rotulo}" data-ico="{ico}"></a>'
+
+REDES_ASCEN = ''.join(ico_link('ascen-' + k, h, r, i) for k, h, r, i in [
+  ('site', 'https://ascencripto.com.br/?utm_source=links&utm_medium=bio&utm_campaign=links-ascen', 'Site da Ascen Cripto', 'website'),
+  ('instagram', 'https://www.instagram.com/ascen.cripto/', 'Instagram da Ascen', 'instagram'),
+  ('youtube', 'https://www.youtube.com/@AscenCripto?sub_confirmation=1', 'YouTube da Ascen', 'youtube'),
+  ('x', 'https://x.com/ascencripto', 'X da Ascen', 'x'),
+  ('linkedin', 'https://www.linkedin.com/company/ascen-cripto', 'LinkedIn da Ascen', 'linkedin'),
+  ('tiktok', 'https://www.tiktok.com/@ascen.cripto', 'TikTok da Ascen', 'tiktok'),
+  ('telegram', 'https://t.me/ascencripto', 'Telegram da Ascen', 'telegram'),
+  ('comunidade', 'https://chat.whatsapp.com/H9ZSOXIqtsI3YuynpOT6Y2', 'Comunidade Ascen no WhatsApp', 'users'),
+])
+
+YT = '<svg class="marca" viewBox="0 0 24 24" fill="#FF0033" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>'
+SETA = '<svg class="seta-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+
+def pagina(p):
+    utm = f"utm_source=links-{p['slug']}&utm_medium=bio&utm_campaign=links-{p['slug']}"
+    import urllib.parse
+    wa = f"https://wa.me/{p['whatsapp']}" if p.get('whatsapp') else 'https://wa.me/message/5CR5RNL3K3BZD1'
+    wa_consult = wa + ('?text=' + urllib.parse.quote(p['msg_consultoria']) if p.get('whatsapp') else '')
+    lista = list(p['redes'])
+    lista.insert(0, ['whatsapp', wa, f"WhatsApp de {p['nome'].split()[0]}"])
+    # e-mail logo depois do WhatsApp
+    lista.sort(key=lambda r: {'whatsapp': 0, 'email': 1}.get(r[0], 2))
+    redes = ''.join(ico_link(f"rede-{k}", h, r, k) for k, h, r in lista)
+    blocos = []
+    for b in p['blocos']:
+        t = b['tipo']
+        if t == 'consultoria':
+            blocos.append(f'''<div class="card destaque pad rv">
+  <div class="foto-topo"><img src="/assets/img/{b['foto']}" alt="{p['nome']}" width="1200" height="540"><span class="tag"><b>{p['nome']}</b> · {b['legenda']}</span></div>
+  <div class="olho" style="margin:0 0 12px">Consultoria gratuita</div>
+  <h2>Uma conversa sobre o seu portfólio, <em>sem&nbsp;custo.</em></h2>
+  <p class="p">Cerca de 45 minutos com a Ascen para entender seus objetivos, seu perfil de risco e o que pode ser melhor estruturado na sua carteira.</p>
+  <a class="btn btn-1 brilho" data-k="destaque-consultoria-whatsapp" href="{wa_consult}" target="_blank" rel="noopener">Quero minha consultoria gratuita {SETA}</a>
+</div>''')
+        elif t == 'produto':
+            blocos.append(f'''<section class="rv">
+  <div class="olho">{b['olho']}</div>
+  <div class="grade-prod">
+    <a class="prod prod-largo" data-k="prod-{b['k']}" href="{b['href']}?{utm}" target="_blank" rel="noopener"><span class="pimg"><img src="/assets/prod/{b['img']}" alt="{b['nome']}" loading="lazy"></span><span class="pt"><b>{b['nome']}</b><span>{b['desc']}</span></span></a>
+  </div>
+</section>''')
+        elif t == 'produtos':
+            blocos.append(PRODUTOS.replace('utm_source=links&utm_medium=bio&utm_campaign=links-ascen', utm).replace('src="assets/', 'src="/assets/'))
+        elif t == 'episodio':
+            blocos.append(f'''<section id="sec-ep" class="rv">
+  <div class="olho">Ascen Cast</div>
+  <div class="card">
+    <button class="video" id="ep-video" data-k="cast-ep-{b['numero']}" aria-label="Assistir ao episódio"></button>
+    <div class="pad">
+      <p class="kicker">Episódio #{b['numero']} · {b['data']}</p>
+      <p class="tit-video" style="margin-top:4px">{b['titulo']}</p>
+      <p class="meta">{b['com']}</p>
+      <div class="duas">
+        <a class="btn btn-2" data-k="cast-youtube" href="https://www.youtube.com/watch?v={b['id']}" target="_blank" rel="noopener">{YT}Ver no YouTube</a>
+        <a class="btn btn-2" data-k="cast-todos" href="https://www.youtube.com/playlist?list=PLGFtzIPkYqnk" target="_blank" rel="noopener">Todos os episódios</a>
+      </div>
+    </div>
+  </div>
+</section>''')
+        elif t == 'ultimo-video':
+            blocos.append(f'''<section id="sec-video" class="rv">
+  <div class="olho">Último vídeo da Ascen</div>
+  <div class="card">
+    <button class="video" id="video" data-k="video-play" aria-label="Assistir ao vídeo"></button>
+    <div class="pad">
+      <p class="tit-video" id="video-tit"></p>
+      <p class="meta" id="video-data"></p>
+      <a class="btn btn-2" data-k="video-canal" href="https://www.youtube.com/@AscenCripto?sub_confirmation=1" target="_blank" rel="noopener" style="margin-top:14px">{YT}Inscrever-se no canal</a>
+    </div>
+  </div>
+</section>''')
+        elif t == 'newsletter':
+            blocos.append(f'''<section id="sec-news" class="rv">
+  <div class="olho">Newsletter da Ascen</div>
+  <div class="card">
+    <a class="news" id="news-link" data-k="news-ultima" href="https://ascencriptonewsletter.substack.com/?{utm}" target="_blank" rel="noopener">
+      <img class="capa" id="news-capa" alt="">
+      <span><span class="kicker" id="news-data">Última edição</span><h3 id="news-tit" style="margin-top:3px">Ascen Cripto Newsletter</h3></span>
+    </a>
+    <div class="pad" style="padding-top:16px">
+      <p class="p" style="margin:0 0 12px">Notícias e análises do mercado cripto, toda segunda, quarta e sexta, para mais de 12 mil assinantes.</p>
+      <form class="assinar" id="form-news" action="https://ascencriptonewsletter.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+        <input type="email" name="email" required placeholder="Seu melhor e-mail" autocomplete="email" aria-label="Seu e-mail">
+        <button class="btn btn-1" type="submit">Assinar grátis</button>
+      </form>
+    </div>
+  </div>
+</section>''')
+        elif t == 'ascen':
+            blocos.append(f'''<section class="rv">
+  <div class="card ascen-card">
+    <a data-k="ascen-logo" href="https://links.ascencripto.com.br/?{utm}" target="_blank" rel="noopener"><img src="/assets/logo-horizontal.png" alt="Ascen Cripto" width="600" height="276"></a>
+    <span class="ascen-t"><span>Inteligência em Ativos Digitais. Consultoria, newsletter, research, Ascen Cast e produtos.</span></span>
+    <a class="btn btn-2" data-k="ascen-links" href="https://links.ascencripto.com.br/?{utm}" target="_blank" rel="noopener" style="margin-top:14px">Todos os links da Ascen</a>
+    <nav class="redes redes-ascen" aria-label="Redes da Ascen Cripto">{REDES_ASCEN.replace('utm_source=links&utm_medium=bio&utm_campaign=links-ascen', utm)}</nav>
+  </div>
+</section>''')
+    tema = ':root{' + ';'.join(f'--{k}:{v}' for k, v in p['tema'].items()) + '}'
+    extra = '''
+.ascen-card{display:block;text-align:center;padding:22px 20px;transition:border-color .25s,transform .25s}
+.redes-ascen a{color:var(--dourado)}
+.redes-ascen{margin-top:16px;padding-top:16px;border-top:1px solid var(--linha);justify-content:center;flex-wrap:wrap}
+.ascen-card img{width:150px;height:auto;margin:0 auto 12px}
+.ascen-t b{display:block;font-family:var(--serif);font-size:18px}
+.ascen-t span{display:block;color:var(--txt2);font-size:13.5px;margin-top:4px}
+.badge.foto{object-fit:cover}
+h1{color:var(--laranja)}
+'''
+    css_p = css.replace('url(assets/marca-dagua.png)', 'url(/assets/marca-dagua.png)')
+    dados_pagina = json.dumps({'url': p['url'], 'titulo': p['nome'], 'prefixo': p['slug'] + ':', 'utm': utm}, ensure_ascii=False)
+    ep_js = ''
+    ep = next((b for b in p['blocos'] if b['tipo'] == 'episodio'), None)
+    if ep:
+        ep_js = f"montaVideo($('ep-video'), '{ep['id']}', {json.dumps(ep['titulo'], ensure_ascii=False)}, {ep.get('inicio', 60)});\n"
+    js_p = js.replace("fetch('data.json'", "fetch('/data.json'").replace("fetch(`assets/icons/", "fetch(`/assets/icons/")
+    html = f'''<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{p['nome']} · Links</title>
+<meta name="description" content="{p['descricao']}">
+<meta name="theme-color" content="{p['tema'].get('navy', '#0A1A2E')}">
+<link rel="canonical" href="{p['url']}">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{p['nome']} · Ascen Cripto">
+<meta property="og:description" content="{p['descricao']}">
+<meta property="og:url" content="{p['url']}">
+<meta property="og:image" content="https://links.ascencripto.com.br/assets/og-v2.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,500;0,700;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>{css_p}
+{tema}
+{extra}</style>
+</head>
+<body>
+<div class="fundo" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap">
+<header class="rv">
+  <button class="compartilhar" id="compartilhar" type="button" aria-label="Compartilhar esta página" data-k="compartilhar"><span data-ico="share-2" style="display:grid;place-items:center;width:18px;height:18px"></span></button>
+  <img class="badge foto" src="/assets/team/{p['slug']}.jpg" alt="{p['nome']}" width="96" height="96">
+  <h1>{p['nome']}</h1>
+  <p class="sub">{p['sub']}</p>
+  <div class="fio"></div>
+  <nav class="redes" aria-label="Redes sociais">{redes}</nav>
+</header>
+
+{chr(10).join(blocos)}
+
+<footer>
+  <p>Conteúdo educacional. Não é recomendação de investimento. Criptoativos envolvem risco, inclusive de perda total. A Ascen não custodia fundos de clientes. A decisão é sempre sua.</p>
+  <p>© <span id="ano">2026</span> Ascen Cripto</p>
+</footer>
+</div>
+<script>
+{{
+const PAGINA = {dados_pagina};
+{js_p}
+{ep_js}}}
+</script>
+</body>
+</html>
+'''
+    destino = RAIZ / 'p' / p['slug'] / 'index.html'
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(html)
+    print('gerado', destino.relative_to(RAIZ))
+
+PESSOAS = json.loads((RAIZ / 'scripts' / 'pessoais.json').read_text())
+for p in PESSOAS:
+    if len(sys.argv) == 1 or p['slug'] in sys.argv[1:]:
+        pagina(p)
