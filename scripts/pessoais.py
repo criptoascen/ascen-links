@@ -140,8 +140,7 @@ def pagina(p):
                         f'<span class="igp-top"><img class="igp-av" src="/assets/ig-perfil/{av}" alt="" width="32" height="32" loading="lazy">'
                         f'<span class="igp-who"><b>{i["autores"]}</b><span>{i["local"]}</span></span><span class="igp-dots" aria-hidden="true">•••</span></span>'
                         f'<span class="igp-capa"><img src="/assets/ig-posts/{i["capa"]}" alt="" loading="lazy">{play}{multi}</span>'
-                        f'<span class="igp-acoes"><span>{ICS["cur"]}{ICS["com"]}{ICS["env"]}</span>{ICS["sal"]}</span>' +
-                        (f'<span class="igp-curt">{i["curtidas"]} curtidas</span>' if i.get('curtidas') else '') +
+                        f'<span class="igp-acoes"><span>' + ''.join(f'<span class="igp-a">{ICS[k]}{"<em>" + str(i[c]) + "</em>" if i.get(c) else ""}</span>' for k, c in (('cur', 'curtidas'), ('com', 'comentarios'), ('env', 'envios'))) + f'</span>{ICS["sal"]}</span>' +
                         f'<span class="igp-leg"><b>{b["usuario"]}</b> {i["legenda"]}</span>'
                         f'<span class="igp-mais">Ver publicação completa</span></a>')
             posts = ''.join(_post(i, n + 1) for n, i in enumerate(b['posts']) if i.get('url'))
@@ -258,12 +257,13 @@ h1{color:var(--laranja)}
 .igp-acoes{display:flex;justify-content:space-between;align-items:center;padding:10px 10px 4px}
 .igp-acoes span{display:flex;gap:13px}
 .igp-acoes svg{width:21px;height:21px;fill:none;stroke:#f5f5f5;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-.igp-curt{display:block;font-size:13px;font-weight:600;padding:2px 10px 0}
+.igp-a{display:inline-flex!important;align-items:center;gap:4px!important}
+.igp-a em{font-style:normal;font-size:12.5px;font-weight:600;color:#f5f5f5}
 .igp-leg{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45;padding:4px 10px 0}
 .igp-leg b{font-weight:600}
 .igp-leg i{font-style:normal;color:#8AB4F8}
 .igp-mais{display:block;font-size:12px;color:#a8b0ba;padding:6px 10px 12px;margin-top:auto}
-@media (min-width:561px){.igp-leg{font-size:12px}.igp-acoes svg{width:19px;height:19px}.igp-acoes span{gap:11px}}
+@media (min-width:561px){.igp-leg{font-size:12px}.igp-acoes svg{width:17px;height:17px}.igp-acoes>span{gap:9px}.igp-a{gap:3px!important}.igp-a em{font-size:11px}.igp-acoes{padding:10px 9px 4px}}
 .li-card{display:block;position:relative;padding:0;overflow:hidden;transition:border-color .25s,transform .25s}
 .li-card:hover{border-color:var(--linha-forte);transform:translateY(-2px)}
 .li-capa{display:block;position:relative;height:84px;background:radial-gradient(ellipse 70% 120% at 85% 0%,rgba(10,102,194,.55),transparent 70%),linear-gradient(120deg,#0b1c31,#123a63);border-bottom:1px solid var(--linha)}
