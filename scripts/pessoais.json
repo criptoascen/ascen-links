@@ -75,7 +75,7 @@
             "Bitcoin"
           ]
         ],
-        "numeros": true
+        "numeros": false
       },
       {
         "tipo": "produtos"
