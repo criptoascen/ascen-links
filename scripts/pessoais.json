@@ -37,8 +37,44 @@
       {
         "tipo": "instagram",
         "usuario": "otaciliolobo",
-        "bio": "Analista de criptoativos e especialista em DeFi na Ascen Cripto",
-        "chamada": "Bastidores, DeFi e o dia a dia no mercado cripto. Me acompanhe por lá."
+        "avatar": "otacilio-avatar.jpg",
+        "nome_ig": "Otacilio Lobo | Bitcoin &amp; Criptoativos",
+        "posts": "289",
+        "seguidores": "1.672",
+        "seguindo": "2.052",
+        "categoria": "Criador de conteúdo digital",
+        "bio": [
+          "⚡ Bitcoin • DeFi • Criptoativos",
+          "Digital Assets Strategy &amp; Operations",
+          "<span style=\"color:#8AB4F8\">@ascen.cripto</span>",
+          "⬇️ Comece sua Jornada"
+        ],
+        "destaques": [
+          [
+            "otacilio-d1.jpg",
+            "Dolar"
+          ],
+          [
+            "otacilio-d2.jpg",
+            "BlockchainRio"
+          ],
+          [
+            "otacilio-d3.jpg",
+            "Cartão Cripto"
+          ],
+          [
+            "otacilio-d4.jpg",
+            "Corridas"
+          ],
+          [
+            "otacilio-d5.jpg",
+            "Pague em Cripto"
+          ],
+          [
+            "otacilio-d6.jpg",
+            "Bitcoin"
+          ]
+        ]
       },
       {
         "tipo": "produtos"

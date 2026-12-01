@@ -81,16 +81,19 @@ def pagina(p):
 </section>''')
         elif t == 'instagram':
             ig = f"https://www.instagram.com/{b['usuario']}/"
+            dest = ''.join(f'<span class="ig-dest"><img src="/assets/ig-perfil/{d[0]}" alt="" loading="lazy"><span>{d[1]}</span></span>' for d in b.get('destaques', []))
+            bio = '<br>'.join(b['bio'])
             blocos.append(f'''<section class="rv">
   <div class="olho">Instagram</div>
   <a class="card ig-card" data-k="ig-perfil" href="{ig}" target="_blank" rel="noopener">
-    <span class="ig-topo"><span data-ico="instagram" class="ig-logo"></span><b>{b['usuario']}</b></span>
     <span class="ig-perfil">
-      <span class="ig-anel"><img src="/assets/team/{p['slug']}.jpg" alt="{p['nome']}" width="76" height="76"></span>
-      <span class="ig-dados"><b>{p['nome']}</b><span>{b['bio']}</span></span>
+      <span class="ig-anel"><img src="/assets/ig-perfil/{b['avatar']}" alt="{p['nome']}" width="86" height="86"></span>
+      <span class="ig-dados"><b class="ig-user">{b['usuario']}</b><span class="ig-nome">{b['nome_ig']}</span>
+        <span class="ig-num"><span><b>{b['posts']}</b> posts</span><span><b>{b['seguidores']}</b> seguidores</span><span><b>{b['seguindo']}</b> seguindo</span></span></span>
     </span>
-    <span class="ig-chamada">{b['chamada']}</span>
-    <span class="btn ig-btn">Seguir no Instagram</span>
+    <span class="ig-bio"><span class="ig-cat">{b['categoria']}</span>{bio}</span>
+    <span class="ig-botoes"><span class="btn ig-btn">Seguir</span><span class="btn ig-btn2">Mensagem</span></span>
+    <span class="ig-dests">{dest}</span>
   </a>
 </section>''')
         elif t == 'produtos':
@@ -160,19 +163,27 @@ def pagina(p):
 .badge.foto{object-fit:cover}
 h1{color:var(--laranja)}
 .foto-topo{aspect-ratio:20/8;max-height:190px}
-.ig-card{display:block;padding:18px 20px 20px;transition:border-color .25s,transform .25s}
+.ig-card{display:block;padding:20px;transition:border-color .25s,transform .25s}
 .ig-card:hover{border-color:var(--linha-forte);transform:translateY(-2px)}
-.ig-topo{display:flex;align-items:center;gap:8px;font-size:14px;padding-bottom:14px;border-bottom:1px solid var(--linha)}
-.ig-logo{width:18px;height:18px;display:grid;color:var(--dourado)}
-.ig-logo svg{width:18px;height:18px}
-.ig-perfil{display:flex;align-items:center;gap:16px;margin-top:16px}
-.ig-anel{flex:0 0 auto;width:82px;height:82px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5,#FEDA75)}
+.ig-perfil{display:flex;align-items:center;gap:16px}
+.ig-anel{flex:0 0 auto;width:86px;height:86px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#D62976,#FA7E1E,#FEDA75)}
 .ig-anel img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--navy-up)}
-.ig-dados b{display:block;font-size:16px}
-.ig-dados span{display:block;color:var(--txt2);font-size:13.5px;line-height:1.4;margin-top:3px}
-.ig-chamada{display:block;color:var(--txt2);font-size:14px;margin-top:14px}
-.ig-btn{display:flex;margin-top:16px;color:#fff;background:linear-gradient(90deg,#962FBF,#D62976 45%,#FA7E1E);box-shadow:0 8px 24px rgba(214,41,118,.28)}
-.ig-card:hover .ig-btn{filter:brightness(1.08)}
+.ig-user{display:block;font-size:17px;font-weight:700}
+.ig-nome{display:block;font-size:13px;color:var(--txt2);margin-top:2px}
+.ig-num{display:flex;gap:18px;margin-top:10px;font-size:12px;color:var(--txt2);line-height:1.25}
+.ig-num b{display:block;color:#fff;font-weight:700;font-size:15px}
+.ig-bio{display:block;font-size:13.5px;line-height:1.5;margin-top:14px;color:rgba(255,255,255,.9)}
+.ig-cat{display:block;color:var(--txt3);font-size:12.5px;margin-bottom:2px}
+.ig-botoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.ig-botoes .btn{margin:0;min-height:38px;padding:8px 10px;font-size:13.5px}
+.ig-btn{color:#fff;background:#0095F6;box-shadow:none}
+.ig-btn2{color:#fff;background:rgba(255,255,255,.1)}
+.ig-card:hover .ig-btn{background:#1877F2}
+.ig-dests{display:flex;gap:12px;margin-top:18px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.ig-dests::-webkit-scrollbar{display:none}
+.ig-dest{flex:0 0 auto;width:62px;text-align:center}
+.ig-dest img{width:58px;height:58px;border-radius:50%;object-fit:cover;margin:0 auto;box-shadow:0 0 0 2px var(--navy-up),0 0 0 3px rgba(255,255,255,.22)}
+.ig-dest span{display:block;font-size:11px;color:var(--txt2);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 '''
     css_p = css.replace('url(assets/marca-dagua.png)', 'url(/assets/marca-dagua.png)')
     dados_pagina = json.dumps({'url': p['url'], 'titulo': p['nome'], 'prefixo': p['slug'] + ':', 'utm': utm}, ensure_ascii=False)
