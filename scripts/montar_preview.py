@@ -9,7 +9,7 @@ import json
 import pathlib
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-html = (RAIZ / "index.html").read_text(encoding="utf-8")
+html = (RAIZ / "ascen.html").read_text(encoding="utf-8")
 dados = json.loads((RAIZ / "data.json").read_text(encoding="utf-8"))
 icones = {p.stem: p.read_text(encoding="utf-8") for p in (RAIZ / "assets" / "icons").glob("*.svg")}
 
