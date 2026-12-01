@@ -57,7 +57,7 @@ def pagina(p):
     wa = f"https://wa.me/{p['whatsapp']}" if p.get('whatsapp') else 'https://wa.me/message/5CR5RNL3K3BZD1'
     wa_consult = wa + ('?text=' + urllib.parse.quote(p['msg_consultoria']) if p.get('whatsapp') else '')
     lista = list(p['redes'])
-    lista.insert(0, ['whatsapp', wa_consult, f"WhatsApp de {p['nome'].split()[0]}"])
+    lista.insert(0, ['whatsapp', wa, f"WhatsApp de {p['nome'].split()[0]}"])
     # e-mail logo depois do WhatsApp
     lista.sort(key=lambda r: {'whatsapp': 0, 'email': 1}.get(r[0], 2))
     redes = ''.join(ico_link(f"rede-{k}", h, r, k) for k, h, r in lista)
@@ -87,14 +87,15 @@ def pagina(p):
             blocos.append(f'''<section class="rv">
   <div class="olho">Instagram</div>
   <a class="card ig-card" data-k="ig-perfil" href="{ig}" target="_blank" rel="noopener">
+    <span class="ig-glifo" aria-hidden="true"></span>
     <span class="ig-perfil">
       <span class="ig-anel"><img src="/assets/ig-perfil/{b['avatar']}" alt="{p['nome']}" width="86" height="86"></span>
-      <span class="ig-dados"><b class="ig-user">{b['usuario']}</b><span class="ig-nome">{b['nome_ig']}</span>
+      <span class="ig-dados"><b class="ig-user">@{b['usuario']}</b><span class="ig-nome">{b['nome_ig']}</span>
         {num}</span>
     </span>
     <span class="ig-bio"><span class="ig-cat">{b['categoria']}</span>{bio}</span>
-    <span class="ig-botoes"><span class="btn ig-btn">Seguir</span><span class="btn ig-btn2">Mensagem</span></span>
     <span class="ig-dests">{dest}</span>
+    <span class="btn btn-1 ig-btn"><span data-ico="instagram" class="ig-ico"></span>Seguir no Instagram</span>
   </a>
 </section>''')
         elif t == 'produtos':
@@ -164,26 +165,30 @@ def pagina(p):
 .badge.foto{object-fit:cover}
 h1{color:var(--laranja)}
 .foto-topo{aspect-ratio:20/8;max-height:190px}
-.ig-card{display:block;padding:20px;transition:border-color .25s,transform .25s}
+.ig-card{display:block;position:relative;padding:22px 20px 20px;overflow:hidden;transition:border-color .25s,transform .25s}
+.ig-card::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(214,41,118,.22),rgba(150,47,191,.10) 45%,transparent 70%);pointer-events:none}
 .ig-card:hover{border-color:var(--linha-forte);transform:translateY(-2px)}
-.ig-perfil{display:flex;align-items:center;gap:16px}
+.ig-glifo{position:absolute;top:18px;right:18px;width:28px;height:28px;background:linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 55%,#962FBF 80%,#4F5BD5);-webkit-mask:url(/assets/icons/instagram.svg) center/contain no-repeat;mask:url(/assets/icons/instagram.svg) center/contain no-repeat}
+.ig-perfil{display:flex;align-items:center;gap:16px;position:relative;padding-right:30px}
 .ig-anel{flex:0 0 auto;width:86px;height:86px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#D62976,#FA7E1E,#FEDA75)}
 .ig-anel img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--navy-up)}
-.ig-user{display:block;font-size:17px;font-weight:700}
+.ig-dados{flex:1}
+.ig-user{display:block;font-family:var(--serif);font-size:19px;font-weight:700}
 .ig-nome{display:block;font-size:13px;color:var(--txt2);margin-top:2px}
 .ig-num{display:flex;gap:18px;margin-top:10px;font-size:12px;color:var(--txt2);line-height:1.25}
 .ig-num b{display:block;color:#fff;font-weight:700;font-size:15px}
-.ig-bio{display:block;font-size:13.5px;line-height:1.5;margin-top:14px;color:rgba(255,255,255,.9)}
-.ig-cat{display:block;color:var(--txt3);font-size:12.5px;margin-bottom:2px}
-.ig-botoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
-.ig-botoes .btn{margin:0;min-height:38px;padding:8px 10px;font-size:13.5px}
-.ig-btn{color:#fff;background:#0095F6;box-shadow:none}
-.ig-btn2{color:#fff;background:rgba(255,255,255,.1)}
-.ig-card:hover .ig-btn{background:#1877F2}
-.ig-dests{display:flex;gap:12px;margin-top:18px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.ig-bio{display:block;position:relative;font-size:14px;line-height:1.55;margin-top:16px;padding-top:14px;border-top:1px solid var(--linha);color:var(--txt2)}
+.ig-cat{display:block;color:var(--dourado);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:6px}
+.ig-dests{display:flex;gap:12px;margin-top:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .ig-dests::-webkit-scrollbar{display:none}
+@media (min-width:520px){.ig-dests{justify-content:space-between}}
 .ig-dest{flex:0 0 auto;width:62px;text-align:center}
-.ig-dest img{width:58px;height:58px;border-radius:50%;object-fit:cover;margin:0 auto;box-shadow:0 0 0 2px var(--navy-up),0 0 0 3px rgba(255,255,255,.22)}
+.ig-dest img{width:58px;height:58px;border-radius:50%;object-fit:cover;margin:0 auto;box-shadow:0 0 0 2px var(--navy-up),0 0 0 3.5px rgba(201,169,110,.55)}
+.ig-btn{margin-top:18px;white-space:nowrap}
+.ig-ico{width:17px;height:17px;display:grid}
+.ig-ico svg{width:17px;height:17px}
+.ig-ico svg path,.ig-ico svg rect,.ig-ico svg circle{stroke:#fff}
+.ig-ico svg circle[fill]{fill:#fff}
 .ig-dest span{display:block;font-size:11px;color:var(--txt2);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 '''
     css_p = css.replace('url(assets/marca-dagua.png)', 'url(/assets/marca-dagua.png)')

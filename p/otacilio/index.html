@@ -268,26 +268,30 @@ footer p+p{margin-top:8px}
 .badge.foto{object-fit:cover}
 h1{color:var(--laranja)}
 .foto-topo{aspect-ratio:20/8;max-height:190px}
-.ig-card{display:block;padding:20px;transition:border-color .25s,transform .25s}
+.ig-card{display:block;position:relative;padding:22px 20px 20px;overflow:hidden;transition:border-color .25s,transform .25s}
+.ig-card::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(214,41,118,.22),rgba(150,47,191,.10) 45%,transparent 70%);pointer-events:none}
 .ig-card:hover{border-color:var(--linha-forte);transform:translateY(-2px)}
-.ig-perfil{display:flex;align-items:center;gap:16px}
+.ig-glifo{position:absolute;top:18px;right:18px;width:28px;height:28px;background:linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 55%,#962FBF 80%,#4F5BD5);-webkit-mask:url(/assets/icons/instagram.svg) center/contain no-repeat;mask:url(/assets/icons/instagram.svg) center/contain no-repeat}
+.ig-perfil{display:flex;align-items:center;gap:16px;position:relative;padding-right:30px}
 .ig-anel{flex:0 0 auto;width:86px;height:86px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#D62976,#FA7E1E,#FEDA75)}
 .ig-anel img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--navy-up)}
-.ig-user{display:block;font-size:17px;font-weight:700}
+.ig-dados{flex:1}
+.ig-user{display:block;font-family:var(--serif);font-size:19px;font-weight:700}
 .ig-nome{display:block;font-size:13px;color:var(--txt2);margin-top:2px}
 .ig-num{display:flex;gap:18px;margin-top:10px;font-size:12px;color:var(--txt2);line-height:1.25}
 .ig-num b{display:block;color:#fff;font-weight:700;font-size:15px}
-.ig-bio{display:block;font-size:13.5px;line-height:1.5;margin-top:14px;color:rgba(255,255,255,.9)}
-.ig-cat{display:block;color:var(--txt3);font-size:12.5px;margin-bottom:2px}
-.ig-botoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
-.ig-botoes .btn{margin:0;min-height:38px;padding:8px 10px;font-size:13.5px}
-.ig-btn{color:#fff;background:#0095F6;box-shadow:none}
-.ig-btn2{color:#fff;background:rgba(255,255,255,.1)}
-.ig-card:hover .ig-btn{background:#1877F2}
-.ig-dests{display:flex;gap:12px;margin-top:18px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.ig-bio{display:block;position:relative;font-size:14px;line-height:1.55;margin-top:16px;padding-top:14px;border-top:1px solid var(--linha);color:var(--txt2)}
+.ig-cat{display:block;color:var(--dourado);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:6px}
+.ig-dests{display:flex;gap:12px;margin-top:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .ig-dests::-webkit-scrollbar{display:none}
+@media (min-width:520px){.ig-dests{justify-content:space-between}}
 .ig-dest{flex:0 0 auto;width:62px;text-align:center}
-.ig-dest img{width:58px;height:58px;border-radius:50%;object-fit:cover;margin:0 auto;box-shadow:0 0 0 2px var(--navy-up),0 0 0 3px rgba(255,255,255,.22)}
+.ig-dest img{width:58px;height:58px;border-radius:50%;object-fit:cover;margin:0 auto;box-shadow:0 0 0 2px var(--navy-up),0 0 0 3.5px rgba(201,169,110,.55)}
+.ig-btn{margin-top:18px;white-space:nowrap}
+.ig-ico{width:17px;height:17px;display:grid}
+.ig-ico svg{width:17px;height:17px}
+.ig-ico svg path,.ig-ico svg rect,.ig-ico svg circle{stroke:#fff}
+.ig-ico svg circle[fill]{fill:#fff}
 .ig-dest span{display:block;font-size:11px;color:var(--txt2);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
@@ -300,7 +304,7 @@ h1{color:var(--laranja)}
   <h1>Otacílio Lobo</h1>
   <p class="sub">Analista de operações em criptoativos e especialista em DeFi na Ascen Cripto</p>
   <div class="fio"></div>
-  <nav class="redes" aria-label="Redes sociais"><a data-k="rede-whatsapp" href="https://wa.me/558287196034?text=Ol%C3%A1%2C%20Otac%C3%ADlio%21%20Vim%20pela%20sua%20p%C3%A1gina%20de%20links%20e%20quero%20minha%20consultoria%20gratuita." target="_blank" rel="noopener" aria-label="WhatsApp de Otacílio" data-ico="whatsapp"></a><a data-k="rede-email" href="mailto:otacilio.lobo@ascencripto.com.br" aria-label="E-mail otacilio.lobo@ascencripto.com.br" data-ico="email"></a><a data-k="rede-instagram" href="https://www.instagram.com/otaciliolobo/" target="_blank" rel="noopener" aria-label="Instagram do Otacílio" data-ico="instagram"></a><a data-k="rede-x" href="https://x.com/Otaciliok" target="_blank" rel="noopener" aria-label="X do Otacílio" data-ico="x"></a><a data-k="rede-linkedin" href="https://www.linkedin.com/in/otacilio-lobo-9641ab74/" target="_blank" rel="noopener" aria-label="LinkedIn do Otacílio" data-ico="linkedin"></a></nav>
+  <nav class="redes" aria-label="Redes sociais"><a data-k="rede-whatsapp" href="https://wa.me/558287196034" target="_blank" rel="noopener" aria-label="WhatsApp de Otacílio" data-ico="whatsapp"></a><a data-k="rede-email" href="mailto:otacilio.lobo@ascencripto.com.br" aria-label="E-mail otacilio.lobo@ascencripto.com.br" data-ico="email"></a><a data-k="rede-instagram" href="https://www.instagram.com/otaciliolobo/" target="_blank" rel="noopener" aria-label="Instagram do Otacílio" data-ico="instagram"></a><a data-k="rede-x" href="https://x.com/Otaciliok" target="_blank" rel="noopener" aria-label="X do Otacílio" data-ico="x"></a><a data-k="rede-linkedin" href="https://www.linkedin.com/in/otacilio-lobo-9641ab74/" target="_blank" rel="noopener" aria-label="LinkedIn do Otacílio" data-ico="linkedin"></a></nav>
 </header>
 
 <div class="card destaque pad rv">
@@ -313,14 +317,15 @@ h1{color:var(--laranja)}
 <section class="rv">
   <div class="olho">Instagram</div>
   <a class="card ig-card" data-k="ig-perfil" href="https://www.instagram.com/otaciliolobo/" target="_blank" rel="noopener">
+    <span class="ig-glifo" aria-hidden="true"></span>
     <span class="ig-perfil">
       <span class="ig-anel"><img src="/assets/ig-perfil/otacilio-avatar.jpg" alt="Otacílio Lobo" width="86" height="86"></span>
-      <span class="ig-dados"><b class="ig-user">otaciliolobo</b><span class="ig-nome">Otacilio Lobo | Bitcoin &amp; Criptoativos</span>
+      <span class="ig-dados"><b class="ig-user">@otaciliolobo</b><span class="ig-nome">Otacilio Lobo | Bitcoin &amp; Criptoativos</span>
         <span class="ig-num"><span><b>289</b> posts</span><span><b>1.672</b> seguidores</span><span><b>2.052</b> seguindo</span></span></span>
     </span>
     <span class="ig-bio"><span class="ig-cat">Criador de conteúdo digital</span>⚡ Bitcoin • DeFi • Criptoativos<br>Digital Assets Strategy &amp; Operations<br><span style="color:#8AB4F8">@ascen.cripto</span><br>⬇️ Comece sua Jornada</span>
-    <span class="ig-botoes"><span class="btn ig-btn">Seguir</span><span class="btn ig-btn2">Mensagem</span></span>
     <span class="ig-dests"><span class="ig-dest"><img src="/assets/ig-perfil/otacilio-d1.jpg" alt="" loading="lazy"><span>Dolar</span></span><span class="ig-dest"><img src="/assets/ig-perfil/otacilio-d2.jpg" alt="" loading="lazy"><span>BlockchainRio</span></span><span class="ig-dest"><img src="/assets/ig-perfil/otacilio-d3.jpg" alt="" loading="lazy"><span>Cartão Cripto</span></span><span class="ig-dest"><img src="/assets/ig-perfil/otacilio-d4.jpg" alt="" loading="lazy"><span>Corridas</span></span><span class="ig-dest"><img src="/assets/ig-perfil/otacilio-d5.jpg" alt="" loading="lazy"><span>Pague em Cripto</span></span><span class="ig-dest"><img src="/assets/ig-perfil/otacilio-d6.jpg" alt="" loading="lazy"><span>Bitcoin</span></span></span>
+    <span class="btn btn-1 ig-btn"><span data-ico="instagram" class="ig-ico"></span>Seguir no Instagram</span>
   </a>
 </section>
 <section class="rv">
