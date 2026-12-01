@@ -132,10 +132,7 @@ def pagina(p):
       <p class="kicker">Episódio #{b['numero']} · {b['data']}</p>
       <p class="tit-video" style="margin-top:4px">{b['titulo']}</p>
       <p class="meta">{b['com']}</p>
-      <div class="duas">
-        <a class="btn btn-2" data-k="cast-youtube" href="https://www.youtube.com/watch?v={b['id']}" target="_blank" rel="noopener">{YT}YouTube</a>
-        <a class="btn btn-2" data-k="cast-todos" href="https://www.youtube.com/playlist?list=PLGFtzIPkYqnk" target="_blank" rel="noopener">Episódios</a>
-      </div>
+      <a class="btn btn-1 brilho" data-k="cast-todos" href="https://www.youtube.com/playlist?list=PLGFtzIPkYqnk" target="_blank" rel="noopener" style="margin-top:14px">Todos os episódios {SETA}</a>
     </div>
   </div>
 </section>''')
