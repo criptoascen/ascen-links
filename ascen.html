@@ -185,7 +185,12 @@ h2 em{font-style:normal;color:var(--laranja)}
 .fontes a:hover{border-color:rgba(201,169,110,.55);background:rgba(201,169,110,.06);transform:translateY(-2px)}
 .fontes img{width:22px;height:22px;border-radius:6px;flex:0 0 auto;background:#fff;object-fit:contain;padding:2px}
 @media (max-width:380px){.fontes{grid-template-columns:1fr}}
-.fund{display:flex;gap:16px;align-items:center}
+.fund{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.m-btn{flex:0 0 100%;text-align:center}
+.fund>div:not(.m-btn){flex:1;min-width:0}
+.m-t{min-width:0}
+.m-btn .btn-mini{margin:2px 0 0}
+.membro{flex-wrap:wrap}
 .fund img{width:76px;height:76px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(201,169,110,.5),0 0 0 5px rgba(201,169,110,.07);flex:0 0 auto}
 .fund h3{font-family:var(--serif);font-size:20px;line-height:1.2}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -364,16 +369,19 @@ footer p+p{margin-top:8px}
       <img src="assets/team/daniel.jpg" alt="Daniel Ascen" width="76" height="76">
       <div><h3>Daniel Ascen</h3><p class="p" style="margin-top:2px;text-align:left">Fundador. Economista e especialista em ativos virtuais (CEAV).</p>
       <div class="redes-mini"><a data-k="equipe-daniel-instagram" href="https://www.instagram.com/daniel.ascen/" target="_blank" rel="noopener" aria-label="Instagram do Daniel" data-ico="instagram"></a><a data-k="equipe-daniel-x" href="https://x.com/ascendani" target="_blank" rel="noopener" aria-label="X do Daniel" data-ico="x"></a><a data-k="equipe-daniel-linkedin" href="https://www.linkedin.com/in/daniel-ascen/" target="_blank" rel="noopener" aria-label="LinkedIn do Daniel" data-ico="linkedin"></a><a data-k="equipe-daniel-telegram" href="https://t.me/ascendaniel" target="_blank" rel="noopener" aria-label="Telegram do Daniel" data-ico="telegram"></a><a data-k="equipe-daniel-email" href="mailto:daniel.ascen@ascencripto.com.br"  aria-label="E-mail do Daniel" data-ico="email"></a></div>
-      <a class="btn btn-1 btn-mini" data-k="fund-perfil" href="https://daniel.ascencripto.com.br/" target="_blank" rel="noopener">Todos os links do Daniel</a></div>
+      </div>
+      <div class="m-btn"><a class="btn btn-1 btn-mini" data-k="fund-perfil" href="https://daniel.ascencripto.com.br/" target="_blank" rel="noopener">Todos os links do Daniel</a></div>
     </div>
     <div class="time">
       <div class="membro">
         <img src="assets/team/otacilio.jpg" alt="Otacilio Lobo" width="76" height="76" loading="lazy">
         <div class="m-t"><b>Otacilio Lobo</b><span>Analista de operações em criptoativos, especialista em DeFi</span><div class="redes-mini"><a data-k="equipe-otacilio-instagram" href="https://www.instagram.com/otaciliolobo/" target="_blank" rel="noopener" aria-label="Instagram do Otacilio" data-ico="instagram"></a><a data-k="equipe-otacilio-x" href="https://x.com/Otaciliok" target="_blank" rel="noopener" aria-label="X do Otacilio" data-ico="x"></a><a data-k="equipe-otacilio-linkedin" href="https://www.linkedin.com/in/otacilio-lobo-9641ab74/" target="_blank" rel="noopener" aria-label="LinkedIn do Otacilio" data-ico="linkedin"></a><a data-k="equipe-otacilio-email" href="mailto:otacilio.lobo@ascencripto.com.br" aria-label="E-mail do Otacilio" data-ico="email"></a></div></div>
+        <div class="m-btn"><a class="btn btn-1 btn-mini" data-k="equipe-otacilio-perfil" href="https://otacilio.ascencripto.com.br/" target="_blank" rel="noopener">Todos os links do Otacilio</a></div>
       </div>
       <div class="membro">
         <img src="assets/team/marcos.jpg" alt="Marcos Cappelletti" width="76" height="76" loading="lazy">
         <div class="m-t"><b>Marcos Cappelletti</b><span>Operações internas, DeFi, marketing e análise on-chain</span><div class="redes-mini"><a data-k="equipe-marcos-instagram" href="https://www.instagram.com/marcoscapella_" target="_blank" rel="noopener" aria-label="Instagram do Marcos" data-ico="instagram"></a><a data-k="equipe-marcos-x" href="https://x.com/marcoscapellaAC" target="_blank" rel="noopener" aria-label="X do Marcos" data-ico="x"></a><a data-k="equipe-marcos-linkedin" href="https://www.linkedin.com/in/marcos-cappelletti-a445513ab/" target="_blank" rel="noopener" aria-label="LinkedIn do Marcos" data-ico="linkedin"></a><a data-k="equipe-marcos-email" href="mailto:marcos.cappelletti@ascencripto.com.br" aria-label="E-mail do Marcos" data-ico="email"></a></div></div>
+        <div class="m-btn"><a class="btn btn-1 btn-mini" data-k="equipe-marcos-perfil" href="https://marcos.ascencripto.com.br/" target="_blank" rel="noopener">Todos os links do Marcos</a></div>
       </div>
       <div class="membro">
         <img src="assets/team/francisco.jpg" alt="Francisco Paulo" width="76" height="76" loading="lazy">
