@@ -124,26 +124,31 @@
      {
       "url": "https://www.instagram.com/otaciliolobo/reel/DX692IiB6fC/",
       "capa": "otacilio-1.jpg",
-      "kicker": "Imersão Ascen Cripto",
-      "titulo": "O mundo DeFi",
-      "desc": "Otacilio no módulo de DeFi da imersão Bitcoin e Criptoativos na Prática, a 1ª edição do evento da Ascen em Fortaleza."
+      "autores": "otaciliolobo e ascen.cripto",
+      "local": "Imersão Bitcoin e Criptoativos na Prática",
+      "legenda": "Cripto não é só tecnologia... é movimento. Um movimento que está crescendo, conectando pessoas e mudando a forma como enxergamos dinheiro, liberdade e oportunidade.",
+      "video": true
      },
      {
       "url": "https://www.instagram.com/p/DYvIoPCBCiO/",
       "capa": "otacilio-2.jpg",
-      "kicker": "Bitcoin Pizza Day",
-      "titulo": "Palestra em Fortaleza",
-      "desc": "Otacilio palestrou na 2ª edição do Bitcoin Pizza Day em Fortaleza, evento que reúne quem estuda e constrói no ecossistema no Nordeste."
+      "autores": "otaciliolobo",
+      "local": "Bitcoin Pizza Day · Fortaleza",
+      "legenda": "Um resumo da minha participação na segunda edição do evento Bitcoin Pizza Day, em Fortaleza. Aqui no Nordeste tem gente estudando, construindo, empreendendo, educando e movimentando esse ecossistema todos os dias.",
+      "video": true
      },
      {
       "url": "https://www.instagram.com/p/DgFKQZBFZA-/",
       "capa": "otacilio-3.jpg",
-      "kicker": "Avante Day · UFC Quixadá",
-      "titulo": "Blockchain e o futuro do mercado financeiro",
-      "desc": "Palestra no Avante Day, evento da Avante Tech Jr. na UFC Campus Quixadá, sobre como a blockchain está mudando a infraestrutura do mercado financeiro.",
-      "video": false
+      "autores": "otaciliolobo e avantetechjr",
+      "local": "Avante Day · UFC Quixadá",
+      "legenda": "Blockchain e o Futuro do Mercado Financeiro. Tive a oportunidade de participar do Avante Day, evento realizado pela <i>@avantetechjr</i>, na Universidade Federal do Ceará (UFC), Campus Quixadá.",
+      "video": false,
+      "carrossel": true
      }
-    ]
+    ],
+    "usuario": "otaciliolobo",
+    "avatar": "otacilio-avatar.jpg"
    },
    {
     "tipo": "produtos"
