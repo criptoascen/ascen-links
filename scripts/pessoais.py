@@ -219,7 +219,11 @@ h1{color:var(--laranja)}
 <meta property="og:title" content="{p['nome']} · Ascen Cripto">
 <meta property="og:description" content="{p['descricao']}">
 <meta property="og:url" content="{p['url']}">
-<meta property="og:image" content="https://links.ascencripto.com.br/assets/og-v2.jpg">
+<meta property="og:image" content="https://links.ascencripto.com.br/assets/{p.get('og', 'og-v2.jpg')}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{p['nome']}">
+<meta name="twitter:image" content="https://links.ascencripto.com.br/assets/{p.get('og', 'og-v2.jpg')}">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
