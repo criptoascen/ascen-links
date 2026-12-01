@@ -84,15 +84,40 @@
     "nome": "Otacilio Lobo",
     "titulo": "Digital Assets Strategy &amp; Operations | Ascen Cripto",
     "local": "Fortaleza, Ceará, Brasil",
-    "itens": [
-     [
-      "ascen",
-      "Ascen Cripto"
-     ],
-     [
-      "formacao",
-      "Faculdade Pitágoras"
-     ]
+    "secoes": [
+     {
+      "titulo": "Experiência",
+      "itens": [
+       {
+        "logo": "/assets/badge-256.png",
+        "nome": "Ascen Cripto",
+        "sub": "Digital Assets Strategy &amp; Operations"
+       }
+      ]
+     },
+     {
+      "titulo": "Formação",
+      "itens": [
+       {
+        "logo": "li-enap.png",
+        "nome": "Enap · Escola Nacional de Administração Pública",
+        "sub": "Ativos Virtuais em Investigação Criminal, Investments and Securities",
+        "data": "out. de 2026"
+       },
+       {
+        "logo": "li-pitagoras.png",
+        "nome": "Faculdade Pitágoras",
+        "sub": "Gestão de Marketing",
+        "data": "2013 a 2015"
+       },
+       {
+        "logo": "li-nassau.png",
+        "nome": "Faculdade Maurício de Nassau",
+        "sub": "Analista de sistemas, Information Technology",
+        "data": "jan. de 2010 a ago. de 2014"
+       }
+      ]
+     }
     ]
    },
    {

@@ -106,7 +106,11 @@ def pagina(p):
   </a>
 </section>''')
         elif t == 'linkedin':
-            itens = ''.join(f'<span class="li-item"><span class="li-ico">{ICO_LI.get(i[0], "")}</span><span>{i[1]}</span></span>' for i in b.get('itens', []))
+            def _li_item(i):
+                logo = i['logo'] if i['logo'].startswith('/') else '/assets/ig-perfil/' + i['logo']
+                data = f'<span class="li-data">{i["data"]}</span>' if i.get('data') else ''
+                return f'<span class="li-item"><img class="li-logo" src="{logo}" alt="" width="40" height="40" loading="lazy"><span class="li-txt"><b>{i["nome"]}</b><span>{i["sub"]}</span>{data}</span></span>'
+            itens = ''.join(f'<span class="li-sec"><span class="li-sec-t">{sec["titulo"]}</span>' + ''.join(_li_item(i) for i in sec['itens']) + '</span>' for sec in b.get('secoes', []))
             blocos.append(f'''<section class="rv">
   <div class="olho">LinkedIn</div>
   <a class="card li-card" data-k="li-perfil" href="{b['url']}" target="_blank" rel="noopener">
@@ -224,11 +228,15 @@ h1{color:var(--laranja)}
 .li-nome{display:block;font-family:var(--serif);font-size:21px;font-weight:700;margin-top:12px}
 .li-titulo{display:block;font-size:14px;color:#dfe6ee;margin-top:4px;line-height:1.45}
 .li-local{display:block;font-size:12.5px;color:var(--txt2);margin-top:4px}
-.li-itens{display:grid;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--linha)}
-.li-item{display:flex;align-items:center;gap:12px;font-size:14px;color:#fff;font-weight:600}
-.li-ico{flex:0 0 auto;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--dourado);overflow:hidden}
-.li-ico img{width:34px;height:34px;object-fit:cover}
-.li-ico svg{width:19px;height:19px}
+.li-itens{display:grid;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--linha)}
+.li-sec{display:grid;gap:12px}
+.li-sec-t{display:block;color:var(--dourado);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.li-item{display:flex;align-items:flex-start;gap:12px}
+.li-logo{flex:0 0 auto;width:40px;height:40px;border-radius:8px;object-fit:cover;background:#fff}
+.li-txt{display:block;font-size:13px;line-height:1.4;color:var(--txt2)}
+.li-txt b{display:block;color:#fff;font-size:14px;font-weight:600}
+.li-txt span{display:block}
+.li-data{font-size:12px;opacity:.8;margin-top:1px}
 .ig-card{display:block;position:relative;padding:22px 20px 20px;overflow:hidden;transition:border-color .25s,transform .25s}
 .ig-card::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(214,41,118,.22),rgba(150,47,191,.10) 45%,transparent 70%);pointer-events:none}
 .ig-card:hover{border-color:var(--linha-forte);transform:translateY(-2px)}
