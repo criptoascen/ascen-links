@@ -183,6 +183,8 @@ h2 em{font-style:normal;color:var(--laranja)}
 @media (max-width:380px){.fontes{grid-template-columns:1fr}}
 .fund{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .m-btn{flex:0 0 100%;text-align:center}
+.fund>div:not(.m-btn){flex:1;min-width:0}
+.m-t{min-width:0}
 .m-btn .btn-mini{margin:2px 0 0}
 .membro{flex-wrap:wrap}
 .fund img{width:76px;height:76px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(201,169,110,.5),0 0 0 5px rgba(201,169,110,.07);flex:0 0 auto}
@@ -311,6 +313,16 @@ h1{color:var(--laranja)}
 .igp-mais{display:flex!important;align-items:center;gap:7px;font-size:12.5px!important;font-weight:600;color:#f5f5f5!important;padding:10px 10px 12px!important;margin-top:auto;border-top:1px solid var(--linha)}
 .igp-mais svg{width:13px;height:13px;margin-left:auto;opacity:.8}
 .igp-leg{padding-top:0!important;padding-bottom:0!important;margin:10px 0}
+.sh-h{font-family:var(--serif);font-size:22px;margin:4px 0 6px}
+.sh-card .p{text-align:left}
+.sh-faixa{display:grid;grid-auto-flow:column;grid-auto-columns:132px;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:16px 0 0;padding:0 0 4px}
+.sh-faixa::-webkit-scrollbar{display:none}
+.sh{display:block;scroll-snap-align:start;min-width:0}
+.sh-capa{display:block;position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;border:1px solid var(--linha);transition:transform .25s,border-color .25s}
+.sh:hover .sh-capa{transform:translateY(-2px);border-color:var(--linha-forte)}
+.sh-capa img{width:100%;height:100%;object-fit:cover;display:block}
+.sh-ep{position:absolute;left:8px;top:8px;z-index:1;font-size:10.5px;font-weight:700;letter-spacing:.06em;background:rgba(10,26,46,.75);color:var(--dourado);padding:3px 7px;border-radius:999px}
+.sh-tit{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.35;color:#e6ebf1;margin-top:7px;font-weight:500}
 .li-card{display:block;position:relative;padding:0;overflow:hidden;transition:border-color .25s,transform .25s}
 .li-card:hover{border-color:var(--linha-forte);transform:translateY(-2px)}
 .li-capa{display:block;position:relative;height:84px;background:radial-gradient(ellipse 70% 120% at 85% 0%,rgba(10,102,194,.55),transparent 70%),linear-gradient(120deg,#0b1c31,#123a63);border-bottom:1px solid var(--linha)}
@@ -433,6 +445,16 @@ h1{color:var(--laranja)}
         <a class="btn btn-2" data-k="video-canal" href="https://www.youtube.com/@AscenCripto?sub_confirmation=1" target="_blank" rel="noopener">Inscrever-se</a>
       </div>
     </div>
+  </div>
+</section>
+<section class="rv">
+  <div class="olho">Shorts educacionais</div>
+  <div class="card pad sh-card">
+    <p class="kicker">Série no YouTube</p>
+    <h2 class="sh-h">Cripto do Zero</h2>
+    <p class="p">Vídeos curtos em que o Marcos explica, em poucos minutos, o essencial do mercado de criptoativos.</p>
+    <div class="sh-faixa"><a class="sh" data-k="short-NigTPcyG4F8" href="https://www.youtube.com/shorts/NigTPcyG4F8" target="_blank" rel="noopener"><span class="sh-capa"><img src="/assets/shorts/NigTPcyG4F8.jpg" alt="" loading="lazy"><span class="sh-ep">EP. 15</span><span class="igp-play" aria-hidden="true"></span></span><span class="sh-tit">Staking: como fazer seus criptoativos trabalharem por você</span></a><a class="sh" data-k="short-JS6CKHrhGiY" href="https://www.youtube.com/shorts/JS6CKHrhGiY" target="_blank" rel="noopener"><span class="sh-capa"><img src="/assets/shorts/JS6CKHrhGiY.jpg" alt="" loading="lazy"><span class="sh-ep">EP. 14</span><span class="igp-play" aria-hidden="true"></span></span><span class="sh-tit">CEX vs DEX: a diferença que todo investidor precisa saber</span></a><a class="sh" data-k="short-oZKD9cC7K7s" href="https://www.youtube.com/shorts/oZKD9cC7K7s" target="_blank" rel="noopener"><span class="sh-capa"><img src="/assets/shorts/oZKD9cC7K7s.jpg" alt="" loading="lazy"><span class="sh-ep">EP. 13</span><span class="igp-play" aria-hidden="true"></span></span><span class="sh-tit">O que são stablecoins?</span></a><a class="sh" data-k="short-CLFi-65TwKw" href="https://www.youtube.com/shorts/CLFi-65TwKw" target="_blank" rel="noopener"><span class="sh-capa"><img src="/assets/shorts/CLFi-65TwKw.jpg" alt="" loading="lazy"><span class="sh-ep">EP. 12</span><span class="igp-play" aria-hidden="true"></span></span><span class="sh-tit">Como comprar cripto com segurança</span></a><a class="sh" data-k="short-UP_Dv0luJHc" href="https://www.youtube.com/shorts/UP_Dv0luJHc" target="_blank" rel="noopener"><span class="sh-capa"><img src="/assets/shorts/UP_Dv0luJHc.jpg" alt="" loading="lazy"><span class="sh-ep">EP. 11</span><span class="igp-play" aria-hidden="true"></span></span><span class="sh-tit">O que é Layer 2?</span></a><a class="sh" data-k="short-7B0anqF7XIM" href="https://www.youtube.com/shorts/7B0anqF7XIM" target="_blank" rel="noopener"><span class="sh-capa"><img src="/assets/shorts/7B0anqF7XIM.jpg" alt="" loading="lazy"><span class="sh-ep">EP. 09</span><span class="igp-play" aria-hidden="true"></span></span><span class="sh-tit">Carteiras digitais: custodial vs autocustódia</span></a><a class="sh" data-k="short-7CtdOjLZi-0" href="https://www.youtube.com/shorts/7CtdOjLZi-0" target="_blank" rel="noopener"><span class="sh-capa"><img src="/assets/shorts/7CtdOjLZi-0.jpg" alt="" loading="lazy"><span class="sh-ep">EP. 08</span><span class="igp-play" aria-hidden="true"></span></span><span class="sh-tit">NFTs: por que um arquivo digital pode valer milhões</span></a><a class="sh" data-k="short-tDHojUoIIGo" href="https://www.youtube.com/shorts/tDHojUoIIGo" target="_blank" rel="noopener"><span class="sh-capa"><img src="/assets/shorts/tDHojUoIIGo.jpg" alt="" loading="lazy"><span class="sh-ep">EP. 07</span><span class="igp-play" aria-hidden="true"></span></span><span class="sh-tit">DeFi: o sistema financeiro sem intermediários</span></a></div>
+    <a class="btn btn-1 brilho" data-k="shorts-playlist" href="https://www.youtube.com/playlist?list=PLle-VFZa9t5qquXmElQcoLlSJ6GZ8yGja" target="_blank" rel="noopener" style="margin-top:16px">Ver a playlist completa <svg class="seta-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 <section id="sec-news" class="rv">

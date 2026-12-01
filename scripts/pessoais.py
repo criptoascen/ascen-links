@@ -147,6 +147,18 @@ def pagina(p):
   <div class="olho">{b.get('olho', 'Publicações no Instagram')}</div>
   <div class="igp-faixa">{posts}</div>
 </section>''')
+        elif t == 'shorts':
+            itens = ''.join(f'<a class="sh" data-k="short-{v["id"]}" href="https://www.youtube.com/shorts/{v["id"]}" target="_blank" rel="noopener"><span class="sh-capa"><img src="/assets/shorts/{v["id"]}.jpg" alt="" loading="lazy"><span class="sh-ep">{v["ep"]}</span><span class="igp-play" aria-hidden="true"></span></span><span class="sh-tit">{v["titulo"]}</span></a>' for v in b['videos'])
+            blocos.append(f'''<section class="rv">
+  <div class="olho">{b['olho']}</div>
+  <div class="card pad sh-card">
+    <p class="kicker">{b['kicker']}</p>
+    <h2 class="sh-h">{b['titulo']}</h2>
+    <p class="p">{b['desc']}</p>
+    <div class="sh-faixa">{itens}</div>
+    <a class="btn btn-1 brilho" data-k="shorts-playlist" href="{b['playlist']}" target="_blank" rel="noopener" style="margin-top:16px">Ver a playlist completa {SETA}</a>
+  </div>
+</section>''')
         elif t == 'parceria':
             blocos.append(MARCAS)
         elif t == 'produtos':
@@ -268,6 +280,16 @@ h1{color:var(--laranja)}
 .igp-mais{display:flex!important;align-items:center;gap:7px;font-size:12.5px!important;font-weight:600;color:#f5f5f5!important;padding:10px 10px 12px!important;margin-top:auto;border-top:1px solid var(--linha)}
 .igp-mais svg{width:13px;height:13px;margin-left:auto;opacity:.8}
 .igp-leg{padding-top:0!important;padding-bottom:0!important;margin:10px 0}
+.sh-h{font-family:var(--serif);font-size:22px;margin:4px 0 6px}
+.sh-card .p{text-align:left}
+.sh-faixa{display:grid;grid-auto-flow:column;grid-auto-columns:132px;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:16px 0 0;padding:0 0 4px}
+.sh-faixa::-webkit-scrollbar{display:none}
+.sh{display:block;scroll-snap-align:start;min-width:0}
+.sh-capa{display:block;position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;border:1px solid var(--linha);transition:transform .25s,border-color .25s}
+.sh:hover .sh-capa{transform:translateY(-2px);border-color:var(--linha-forte)}
+.sh-capa img{width:100%;height:100%;object-fit:cover;display:block}
+.sh-ep{position:absolute;left:8px;top:8px;z-index:1;font-size:10.5px;font-weight:700;letter-spacing:.06em;background:rgba(10,26,46,.75);color:var(--dourado);padding:3px 7px;border-radius:999px}
+.sh-tit{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.35;color:#e6ebf1;margin-top:7px;font-weight:500}
 .li-card{display:block;position:relative;padding:0;overflow:hidden;transition:border-color .25s,transform .25s}
 .li-card:hover{border-color:var(--linha-forte);transform:translateY(-2px)}
 .li-capa{display:block;position:relative;height:84px;background:radial-gradient(ellipse 70% 120% at 85% 0%,rgba(10,102,194,.55),transparent 70%),linear-gradient(120deg,#0b1c31,#123a63);border-bottom:1px solid var(--linha)}

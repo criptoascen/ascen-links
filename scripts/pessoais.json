@@ -247,6 +247,56 @@
     "inicio": 0
    },
    {
+    "tipo": "shorts",
+    "olho": "Shorts educacionais",
+    "kicker": "Série no YouTube",
+    "titulo": "Cripto do Zero",
+    "desc": "Vídeos curtos em que o Marcos explica, em poucos minutos, o essencial do mercado de criptoativos.",
+    "playlist": "https://www.youtube.com/playlist?list=PLle-VFZa9t5qquXmElQcoLlSJ6GZ8yGja",
+    "videos": [
+     {
+      "id": "NigTPcyG4F8",
+      "ep": "EP. 15",
+      "titulo": "Staking: como fazer seus criptoativos trabalharem por você"
+     },
+     {
+      "id": "JS6CKHrhGiY",
+      "ep": "EP. 14",
+      "titulo": "CEX vs DEX: a diferença que todo investidor precisa saber"
+     },
+     {
+      "id": "oZKD9cC7K7s",
+      "ep": "EP. 13",
+      "titulo": "O que são stablecoins?"
+     },
+     {
+      "id": "CLFi-65TwKw",
+      "ep": "EP. 12",
+      "titulo": "Como comprar cripto com segurança"
+     },
+     {
+      "id": "UP_Dv0luJHc",
+      "ep": "EP. 11",
+      "titulo": "O que é Layer 2?"
+     },
+     {
+      "id": "7B0anqF7XIM",
+      "ep": "EP. 09",
+      "titulo": "Carteiras digitais: custodial vs autocustódia"
+     },
+     {
+      "id": "7CtdOjLZi-0",
+      "ep": "EP. 08",
+      "titulo": "NFTs: por que um arquivo digital pode valer milhões"
+     },
+     {
+      "id": "tDHojUoIIGo",
+      "ep": "EP. 07",
+      "titulo": "DeFi: o sistema financeiro sem intermediários"
+     }
+    ]
+   },
+   {
     "tipo": "newsletter"
    },
    {
