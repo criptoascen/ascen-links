@@ -250,9 +250,10 @@
     "tipo": "shorts",
     "olho": "Shorts educacionais",
     "titulo": "Cripto do Zero",
-    "desc": "Série de vídeos curtos em que o Marcos explica, em poucos minutos, o essencial do mercado de criptoativos: blockchain, bitcoin, stablecoins, DeFi, carteiras e muito mais.",
+    "desc": "Vídeos curtos em que o Marcos explica o essencial do mercado cripto: blockchain, bitcoin, stablecoins, DeFi e carteiras.",
     "playlist": "https://www.youtube.com/playlist?list=PLle-VFZa9t5qquXmElQcoLlSJ6GZ8yGja",
-    "capa": "capa-cripto-do-zero.jpg"
+    "capa": "thumb-cripto-do-zero.jpg",
+    "qtd": "15 vídeos"
    },
    {
     "tipo": "newsletter"
