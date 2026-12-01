@@ -22,6 +22,7 @@ trocas = [
   ("$('form-news').addEventListener", "$('form-news')?.addEventListener"),
   ("$('abrir-contato').addEventListener", "$('abrir-contato')?.addEventListener"),
   ("$('form-contato').addEventListener", "$('form-contato')?.addEventListener"),
+  ("const form = e.target, dados = Object.fromEntries(new FormData(form));", "const form = e.target, dados = Object.fromEntries(new FormData(form)); dados.mensagem = '[via página de ' + PAGINA.titulo + '] ' + (dados.mensagem || '');"),
   ("const url = 'https://links.ascencripto.com.br/';", "const url = PAGINA.url;"),
   ("await navigator.share({ title: 'Ascen Cripto', url })", "await navigator.share({ title: PAGINA.titulo, url })"),
   ("f.append(c.campos.chave, chave);", "f.append(c.campos.chave, PAGINA.prefixo + chave);"),
@@ -31,6 +32,7 @@ for a, b in trocas:
     assert a in js, a
     js = js.replace(a, b)
 
+MARCAS = re.search(r'(<section id="marcas" class="rv">.*?</section>)', base, re.S).group(1)
 PRODUTOS = re.search(r'(<section class="rv">\s*<div class="olho">Produtos e serviços</div>.*?</section>)', base, re.S).group(1)
 
 def ico_link(k, href, rotulo, ico):
@@ -98,6 +100,8 @@ def pagina(p):
     <span class="btn btn-1 ig-btn"><span data-ico="instagram" class="ig-ico"></span>Seguir no Instagram</span>
   </a>
 </section>''')
+        elif t == 'parceria':
+            blocos.append(MARCAS)
         elif t == 'produtos':
             blocos.append(PRODUTOS.replace('utm_source=links&utm_medium=bio&utm_campaign=links-ascen', utm).replace('src="assets/', 'src="/assets/'))
         elif t == 'episodio':
@@ -148,20 +152,24 @@ def pagina(p):
         elif t == 'ascen':
             blocos.append(f'''<section class="rv">
   <div class="card ascen-card">
-    <a data-k="ascen-logo" href="https://links.ascencripto.com.br/?{utm}" target="_blank" rel="noopener"><img src="/assets/logo-horizontal.png" alt="Ascen Cripto" width="600" height="276"></a>
-    <span class="ascen-t"><span>Inteligência em Ativos Digitais. Consultoria, newsletter, research, Ascen Cast e produtos.</span></span>
-    <a class="btn btn-2" data-k="ascen-links" href="https://links.ascencripto.com.br/?{utm}" target="_blank" rel="noopener" style="margin-top:14px">Todos os links da Ascen</a>
+    <a class="ascen-logo" data-k="ascen-logo" href="https://links.ascencripto.com.br/?{utm}" target="_blank" rel="noopener"><img src="/assets/logo-horizontal.png" alt="Ascen Cripto" width="600" height="276"></a>
+    <p class="ascen-tag">Inteligência em Ativos Digitais</p>
+    <p class="ascen-t">Consultoria, newsletter, research, Ascen Cast e produtos. Tudo da Ascen em um só lugar.</p>
     <nav class="redes redes-ascen" aria-label="Redes da Ascen Cripto">{REDES_ASCEN.replace('utm_source=links&utm_medium=bio&utm_campaign=links-ascen', utm)}</nav>
+    <a class="btn btn-1 brilho" data-k="ascen-links" href="https://links.ascencripto.com.br/?{utm}" target="_blank" rel="noopener">Todos os links da Ascen {SETA}</a>
   </div>
 </section>''')
     tema = ':root{' + ';'.join(f'--{k}:{v}' for k, v in p['tema'].items()) + '}'
     extra = '''
-.ascen-card{display:block;text-align:center;padding:22px 20px;transition:border-color .25s,transform .25s}
+.ascen-card{position:relative;overflow:hidden;text-align:center;padding:26px 20px 22px;border-color:rgba(255,102,0,.35);background:radial-gradient(420px 220px at 50% 0%,rgba(255,102,0,.16),transparent 70%),linear-gradient(180deg,rgba(201,169,110,.06),transparent 60%),var(--navy-up)}
+.ascen-card::before{content:"";position:absolute;right:-60px;bottom:-60px;width:230px;height:230px;background:url(/assets/marca-dagua.png) center/contain no-repeat;opacity:.07;pointer-events:none}
+.ascen-card>*{position:relative}
+.ascen-logo img{width:170px;height:auto;margin:0 auto;filter:drop-shadow(0 8px 24px rgba(255,102,0,.25))}
+.ascen-tag{font-family:var(--serif);font-size:19px;margin-top:12px}
+.ascen-t{color:var(--txt2);font-size:13.5px;margin-top:4px}
+.redes-ascen{margin-top:18px;justify-content:center;flex-wrap:wrap}
 .redes-ascen a{color:var(--dourado)}
-.redes-ascen{margin-top:16px;padding-top:16px;border-top:1px solid var(--linha);justify-content:center;flex-wrap:wrap}
-.ascen-card img{width:150px;height:auto;margin:0 auto 12px}
-.ascen-t b{display:block;font-family:var(--serif);font-size:18px}
-.ascen-t span{display:block;color:var(--txt2);font-size:13.5px;margin-top:4px}
+.ascen-card .btn{margin-top:18px}
 .badge.foto{object-fit:cover}
 h1{color:var(--laranja)}
 .foto-topo{aspect-ratio:20/8;max-height:190px}

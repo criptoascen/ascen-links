@@ -259,12 +259,15 @@ footer p+p{margin-top:8px}
 
 :root{}
 
-.ascen-card{display:block;text-align:center;padding:22px 20px;transition:border-color .25s,transform .25s}
+.ascen-card{position:relative;overflow:hidden;text-align:center;padding:26px 20px 22px;border-color:rgba(255,102,0,.35);background:radial-gradient(420px 220px at 50% 0%,rgba(255,102,0,.16),transparent 70%),linear-gradient(180deg,rgba(201,169,110,.06),transparent 60%),var(--navy-up)}
+.ascen-card::before{content:"";position:absolute;right:-60px;bottom:-60px;width:230px;height:230px;background:url(/assets/marca-dagua.png) center/contain no-repeat;opacity:.07;pointer-events:none}
+.ascen-card>*{position:relative}
+.ascen-logo img{width:170px;height:auto;margin:0 auto;filter:drop-shadow(0 8px 24px rgba(255,102,0,.25))}
+.ascen-tag{font-family:var(--serif);font-size:19px;margin-top:12px}
+.ascen-t{color:var(--txt2);font-size:13.5px;margin-top:4px}
+.redes-ascen{margin-top:18px;justify-content:center;flex-wrap:wrap}
 .redes-ascen a{color:var(--dourado)}
-.redes-ascen{margin-top:16px;padding-top:16px;border-top:1px solid var(--linha);justify-content:center;flex-wrap:wrap}
-.ascen-card img{width:150px;height:auto;margin:0 auto 12px}
-.ascen-t b{display:block;font-family:var(--serif);font-size:18px}
-.ascen-t span{display:block;color:var(--txt2);font-size:13.5px;margin-top:4px}
+.ascen-card .btn{margin-top:18px}
 .badge.foto{object-fit:cover}
 h1{color:var(--laranja)}
 .foto-topo{aspect-ratio:20/8;max-height:190px}
@@ -380,12 +383,40 @@ h1{color:var(--laranja)}
     </div>
   </div>
 </section>
+<section id="marcas" class="rv">
+  <div class="olho">Para marcas e parceiros</div>
+  <div class="card pad">
+    <h2>Fale com a gente sobre <em>parcerias.</em></h2>
+    <p class="p">Patrocínio na newsletter, vídeo ou podcast, artigo na newsletter e parcerias de conteúdo. Conte o que você tem em mente e a equipe responde por e-mail.</p>
+    <button class="btn btn-1" id="abrir-contato" type="button" data-k="marcas-abrir" style="margin-top:16px">Quero propor uma parceria</button>
+    <form class="contato oculto" id="form-contato" novalidate>
+      <div class="dupla">
+        <label>Nome<input name="nome" required autocomplete="name"></label>
+        <label>Empresa<input name="empresa" required autocomplete="organization"></label>
+      </div>
+      <div class="dupla">
+        <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+        <label>WhatsApp (opcional)<input name="whatsapp" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>Tipo de parceria
+        <select name="tipo" required>
+          <option value="" disabled selected>Escolha uma opção</option>
+          <option>Patrocínio na newsletter</option><option>Vídeo ou podcast</option><option>Artigo na newsletter</option><option>Parceria de conteúdo</option><option>Outro</option>
+        </select>
+      </label>
+      <label>Mensagem<textarea name="mensagem" required placeholder="Objetivo, público e prazo"></textarea></label>
+      <button class="btn btn-1" type="submit" style="margin-top:4px">Enviar proposta</button>
+    </form>
+    <div class="ok" id="contato-ok">Recebemos sua mensagem. A equipe da Ascen responde pelo e-mail informado.</div>
+  </div>
+</section>
 <section class="rv">
   <div class="card ascen-card">
-    <a data-k="ascen-logo" href="https://links.ascencripto.com.br/?utm_source=links-otacilio&utm_medium=bio&utm_campaign=links-otacilio" target="_blank" rel="noopener"><img src="/assets/logo-horizontal.png" alt="Ascen Cripto" width="600" height="276"></a>
-    <span class="ascen-t"><span>Inteligência em Ativos Digitais. Consultoria, newsletter, research, Ascen Cast e produtos.</span></span>
-    <a class="btn btn-2" data-k="ascen-links" href="https://links.ascencripto.com.br/?utm_source=links-otacilio&utm_medium=bio&utm_campaign=links-otacilio" target="_blank" rel="noopener" style="margin-top:14px">Todos os links da Ascen</a>
+    <a class="ascen-logo" data-k="ascen-logo" href="https://links.ascencripto.com.br/?utm_source=links-otacilio&utm_medium=bio&utm_campaign=links-otacilio" target="_blank" rel="noopener"><img src="/assets/logo-horizontal.png" alt="Ascen Cripto" width="600" height="276"></a>
+    <p class="ascen-tag">Inteligência em Ativos Digitais</p>
+    <p class="ascen-t">Consultoria, newsletter, research, Ascen Cast e produtos. Tudo da Ascen em um só lugar.</p>
     <nav class="redes redes-ascen" aria-label="Redes da Ascen Cripto"><a data-k="ascen-site" href="https://ascencripto.com.br/?utm_source=links-otacilio&utm_medium=bio&utm_campaign=links-otacilio" target="_blank" rel="noopener" aria-label="Site da Ascen Cripto" data-ico="website"></a><a data-k="ascen-instagram" href="https://www.instagram.com/ascen.cripto/" target="_blank" rel="noopener" aria-label="Instagram da Ascen" data-ico="instagram"></a><a data-k="ascen-youtube" href="https://www.youtube.com/@AscenCripto?sub_confirmation=1" target="_blank" rel="noopener" aria-label="YouTube da Ascen" data-ico="youtube"></a><a data-k="ascen-x" href="https://x.com/ascencripto" target="_blank" rel="noopener" aria-label="X da Ascen" data-ico="x"></a><a data-k="ascen-linkedin" href="https://www.linkedin.com/company/ascen-cripto" target="_blank" rel="noopener" aria-label="LinkedIn da Ascen" data-ico="linkedin"></a><a data-k="ascen-tiktok" href="https://www.tiktok.com/@ascen.cripto" target="_blank" rel="noopener" aria-label="TikTok da Ascen" data-ico="tiktok"></a><a data-k="ascen-telegram" href="https://t.me/ascencripto" target="_blank" rel="noopener" aria-label="Telegram da Ascen" data-ico="telegram"></a><a data-k="ascen-comunidade" href="https://chat.whatsapp.com/H9ZSOXIqtsI3YuynpOT6Y2" target="_blank" rel="noopener" aria-label="Comunidade Ascen no WhatsApp" data-ico="users"></a></nav>
+    <a class="btn btn-1 brilho" data-k="ascen-links" href="https://links.ascencripto.com.br/?utm_source=links-otacilio&utm_medium=bio&utm_campaign=links-otacilio" target="_blank" rel="noopener">Todos os links da Ascen <svg class="seta-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 
@@ -576,7 +607,7 @@ $('abrir-contato')?.addEventListener('click', e => {
 const emailOk = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
 $('form-contato')?.addEventListener('submit', async e => {
   e.preventDefault();
-  const form = e.target, dados = Object.fromEntries(new FormData(form));
+  const form = e.target, dados = Object.fromEntries(new FormData(form)); dados.mensagem = '[via página de ' + PAGINA.titulo + '] ' + (dados.mensagem || '');
   const faltando = ['nome', 'empresa', 'email', 'tipo', 'mensagem'].filter(k => !String(dados[k] || '').trim());
   if (!emailOk(dados.email || '')) faltando.push('email');
   form.querySelectorAll('input,select,textarea').forEach(el => el.style.borderColor = faltando.includes(el.name) ? '#E0566B' : '');

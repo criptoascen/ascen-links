@@ -96,6 +96,9 @@
         "tipo": "newsletter"
       },
       {
+        "tipo": "parceria"
+      },
+      {
         "tipo": "ascen"
       }
     ],
