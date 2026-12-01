@@ -138,7 +138,7 @@ def pagina(p):
                 multi = '<span class="igp-multi" aria-hidden="true"></span>' if i.get('carrossel') else ''
                 return (f'<a class="igp" data-k="ig-post-{n}" href="{i["url"]}" target="_blank" rel="noopener">'
                         f'<span class="igp-top"><img class="igp-av" src="/assets/ig-perfil/{av}" alt="" width="32" height="32" loading="lazy">'
-                        f'<span class="igp-who"><b>{i["autores"]}</b><span>{i["local"]}</span></span><span class="igp-ig" aria-hidden="true"></span></span>'
+                        f'<span class="igp-who"><b>{i["autores"]}</b><span>{i["local"]}</span></span></span>'
                         f'<span class="igp-capa"><img src="/assets/ig-posts/{i["capa"]}" alt="" loading="lazy">{play}{multi}</span>'
                         f'<span class="igp-leg"><b>{b["usuario"]}</b> {i["legenda"]}</span>'
                         f'<span class="igp-mais"><span class="igp-ig igp-ig-p" aria-hidden="true"></span>Ver no Instagram {SETA}</span></a>')
