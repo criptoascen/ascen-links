@@ -78,6 +78,24 @@
     "numeros": false
    },
    {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/otacilio-lobo-9641ab74/",
+    "avatar": "otacilio-li-avatar.jpg",
+    "nome": "Otacilio Lobo",
+    "titulo": "Digital Assets Strategy &amp; Operations | Ascen Cripto",
+    "local": "Fortaleza, Ceará, Brasil",
+    "itens": [
+     [
+      "ascen",
+      "Ascen Cripto"
+     ],
+     [
+      "formacao",
+      "Faculdade Pitágoras"
+     ]
+    ]
+   },
+   {
     "tipo": "produtos"
    },
    {

@@ -33,6 +33,10 @@ for a, b in trocas:
     js = js.replace(a, b)
 
 MARCAS = re.search(r'(<section id="marcas" class="rv">.*?</section>)', base, re.S).group(1)
+ICO_LI = {
+  'ascen': '<img src="/assets/badge-256.png" alt="" width="34" height="34">',
+  'formacao': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>',
+}
 CAST_AUTO = re.search(r'(<section id="sec-cast" class="rv">.*?</section>)', base, re.S).group(1).replace('<div id="cast-lista" style="margin-top:12px"></div>', '<div id="cast-lista" hidden></div>').replace('Todos no YouTube', 'YouTube').replace('Ouvir no Spotify', 'Spotify')
 PRODUTOS = re.search(r'(<section class="rv">\s*<div class="olho">Produtos e serviços</div>.*?</section>)', base, re.S).group(1)
 
@@ -99,6 +103,22 @@ def pagina(p):
     <span class="ig-bio"><span class="ig-cat">{b['categoria']}</span>{bio}</span>
     <span class="ig-dests">{dest}</span>
     <span class="btn btn-1 ig-btn"><span data-ico="instagram" class="ig-ico"></span>Seguir no Instagram</span>
+  </a>
+</section>''')
+        elif t == 'linkedin':
+            itens = ''.join(f'<span class="li-item"><span class="li-ico">{ICO_LI.get(i[0], "")}</span><span>{i[1]}</span></span>' for i in b.get('itens', []))
+            blocos.append(f'''<section class="rv">
+  <div class="olho">LinkedIn</div>
+  <a class="card li-card" data-k="li-perfil" href="{b['url']}" target="_blank" rel="noopener">
+    <span class="li-capa" aria-hidden="true"><span class="li-glifo"><span data-ico="linkedin"></span></span></span>
+    <span class="li-corpo">
+      <span class="li-anel"><img src="/assets/ig-perfil/{b['avatar']}" alt="{p['nome']}" width="88" height="88"></span>
+      <b class="li-nome">{b['nome']}</b>
+      <span class="li-titulo">{b['titulo']}</span>
+      <span class="li-local">{b['local']}</span>
+      <span class="li-itens">{itens}</span>
+      <span class="btn btn-1 ig-btn"><span data-ico="linkedin" class="ig-ico"></span>Conectar no LinkedIn</span>
+    </span>
   </a>
 </section>''')
         elif t == 'parceria':
@@ -190,6 +210,25 @@ def pagina(p):
 h1{color:var(--laranja)}
 .foto-topo{aspect-ratio:20/8;max-height:190px}
 [data-k="destaque-consultoria-whatsapp"]{white-space:nowrap;font-size:clamp(13px,4vw,15px);padding-left:16px;padding-right:16px;gap:8px}
+.li-card{display:block;position:relative;padding:0;overflow:hidden;transition:border-color .25s,transform .25s}
+.li-card:hover{border-color:var(--linha-forte);transform:translateY(-2px)}
+.li-capa{display:block;position:relative;height:84px;background:radial-gradient(ellipse 70% 120% at 85% 0%,rgba(10,102,194,.55),transparent 70%),linear-gradient(120deg,#0b1c31,#123a63);border-bottom:1px solid var(--linha)}
+.li-capa::after{content:"";position:absolute;inset:0;background:url(/assets/marca-dagua.png) right -30px top -40px/170px no-repeat;opacity:.08}
+.li-glifo{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:7px;background:#0A66C2;display:grid;place-items:center}
+.li-glifo [data-ico]{width:16px;height:16px;display:grid}
+.li-glifo svg{width:16px;height:16px}
+.li-glifo svg,.li-card .ig-ico svg{fill:#fff}
+.li-corpo{display:block;position:relative;padding:0 20px 20px;margin-top:-46px}
+.li-anel{display:block;width:92px;height:92px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#0A66C2,#5aa3e6)}
+.li-anel img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--navy-up)}
+.li-nome{display:block;font-family:var(--serif);font-size:21px;font-weight:700;margin-top:12px}
+.li-titulo{display:block;font-size:14px;color:#dfe6ee;margin-top:4px;line-height:1.45}
+.li-local{display:block;font-size:12.5px;color:var(--txt2);margin-top:4px}
+.li-itens{display:grid;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--linha)}
+.li-item{display:flex;align-items:center;gap:12px;font-size:14px;color:#fff;font-weight:600}
+.li-ico{flex:0 0 auto;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--dourado);overflow:hidden}
+.li-ico img{width:34px;height:34px;object-fit:cover}
+.li-ico svg{width:19px;height:19px}
 .ig-card{display:block;position:relative;padding:22px 20px 20px;overflow:hidden;transition:border-color .25s,transform .25s}
 .ig-card::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(214,41,118,.22),rgba(150,47,191,.10) 45%,transparent 70%);pointer-events:none}
 .ig-card:hover{border-color:var(--linha-forte);transform:translateY(-2px)}
