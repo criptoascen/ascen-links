@@ -152,7 +152,7 @@ def pagina(p):
   <div class="olho">{b['olho']}</div>
   <div class="card pad sh-card">
     <div class="sh-lado">
-      <a class="sh-thumb" data-k="shorts-capa" href="{b['playlist']}" target="_blank" rel="noopener"><img src="/assets/shorts/{b['capa']}" alt="{b['titulo']}" loading="lazy"><span class="sh-qtd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12M3 11h12M3 16h8"/><path d="m16 14 5 3-5 3z" fill="currentColor"/></svg>{b['qtd']}</span></a>
+      <a class="sh-thumb" data-k="shorts-capa" href="{b['playlist']}" target="_blank" rel="noopener"><span class="sh-tw"><img src="/assets/shorts/{b['capa']}" alt="{b['titulo']}" loading="lazy"><span class="sh-qtd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12M3 11h12M3 16h8"/><path d="m16 14 5 3-5 3z" fill="currentColor"/></svg>{b['qtd']}</span></span></a>
       <div class="sh-info">
         <p class="sh-yt">{YT}<b>YouTube</b></p>
         <p class="sh-tipo">Playlist de shorts</p>
@@ -285,21 +285,24 @@ h1{color:var(--laranja)}
 .igp-mais{display:flex!important;align-items:center;gap:7px;font-size:12.5px!important;font-weight:600;color:#f5f5f5!important;padding:10px 10px 12px!important;margin-top:auto;border-top:1px solid var(--linha)}
 .igp-mais svg{width:13px;height:13px;margin-left:auto;opacity:.8}
 .igp-leg{padding-top:0!important;padding-bottom:0!important;margin:10px 0}
-.sh-lado{display:grid;grid-template-columns:38% 1fr;gap:18px;align-items:center}
+.sh-lado{display:grid;grid-template-columns:46% 1fr;gap:22px;align-items:stretch}
+.sh-info{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
 .sh-thumb{display:block}
-.sh-thumb img{display:block;width:100%;aspect-ratio:272/403;object-fit:cover;border-radius:14px;border:1px solid var(--linha);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .3s}
-.sh-thumb:hover img{transform:translateY(-2px)}
-.sh-qtd{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:9px;font-size:12.5px;font-weight:600;color:#e6ebf1}
-.sh-qtd svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.sh-yt{display:flex;align-items:center;gap:7px;font-size:14px;margin:0}
-.sh-yt svg{width:24px;height:24px}
-.sh-yt b{color:#fff;font-weight:700}
-.sh-tipo{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado);font-weight:600;margin:10px 0 0}
-.sh-h{font-family:var(--serif);font-size:24px;margin:4px 0 8px;color:var(--laranja)}
-.sh-card .p{text-align:left;hyphens:none;-webkit-hyphens:none;font-size:13.5px}
+.sh-tw{display:block;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--linha);box-shadow:0 12px 32px rgba(0,0,0,.4);transition:transform .3s}
+.sh-thumb:hover .sh-tw{transform:translateY(-2px)}
+.sh-tw img{display:block;width:100%;aspect-ratio:274/403;object-fit:cover}
+.sh-qtd{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;background:rgba(0,0,0,.78);font-size:13px;font-weight:700;color:#fff}
+.sh-qtd svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sh-yt{display:flex;align-items:center;gap:10px;font-size:23px;margin:0}
+.sh-yt svg{width:38px;height:38px}
+.sh-yt b{color:#fff;font-weight:700;letter-spacing:-.01em}
+.sh-tipo{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado);font-weight:600;margin:12px 0 0}
+.sh-h{font-family:var(--serif);font-size:34px;line-height:1.08;margin:4px 0 10px;color:var(--laranja)}
+.sh-card .p{text-align:left;hyphens:none;-webkit-hyphens:none;font-size:16.5px;line-height:1.5;margin:0}
 .sh-btn{margin-top:14px}
 .sh-btn-m{display:none}
-@media (max-width:480px){.sh-btn-d{display:none}.sh-btn-m{display:flex;margin-top:16px}.sh-h{font-size:21px}.sh-card .p{font-size:13px}}
+@media (max-width:480px){.sh-lado{grid-template-columns:50% 1fr;gap:14px;align-items:stretch}.sh-info{justify-content:center}.sh-btn-d{display:none}.sh-btn-m{display:flex;margin-top:16px}.sh-yt{font-size:clamp(15px,4.6vw,20px)}.sh-yt svg{width:clamp(24px,7.4vw,32px);height:clamp(24px,7.4vw,32px)}.sh-tipo{font-size:10px;letter-spacing:.08em;margin-top:8px;white-space:nowrap}.sh-h{font-size:clamp(20px,6vw,27px);margin-bottom:6px}.sh-card .p{font-size:clamp(12.5px,3.65vw,15.5px);line-height:1.42}.sh-qtd{font-size:11.5px;padding:4px 8px}.sh-qtd svg{width:14px;height:14px}}
+@media (max-width:380px){.sh-lado{grid-template-columns:48% 1fr;gap:12px}}
 .li-card{display:block;position:relative;padding:0;overflow:hidden;transition:border-color .25s,transform .25s}
 .li-card:hover{border-color:var(--linha-forte);transform:translateY(-2px)}
 .li-capa{display:block;position:relative;height:84px;background:radial-gradient(ellipse 70% 120% at 85% 0%,rgba(10,102,194,.55),transparent 70%),linear-gradient(120deg,#0b1c31,#123a63);border-bottom:1px solid var(--linha)}
