@@ -74,7 +74,8 @@
             "otacilio-d6.jpg",
             "Bitcoin"
           ]
-        ]
+        ],
+        "numeros": true
       },
       {
         "tipo": "produtos"
@@ -98,7 +99,7 @@
         "tipo": "ascen"
       }
     ],
-    "whatsapp": "",
+    "whatsapp": "558287196034",
     "msg_consultoria": "Olá, Otacílio! Vim pela sua página de links e quero minha consultoria gratuita."
   }
 ]

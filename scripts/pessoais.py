@@ -57,7 +57,7 @@ def pagina(p):
     wa = f"https://wa.me/{p['whatsapp']}" if p.get('whatsapp') else 'https://wa.me/message/5CR5RNL3K3BZD1'
     wa_consult = wa + ('?text=' + urllib.parse.quote(p['msg_consultoria']) if p.get('whatsapp') else '')
     lista = list(p['redes'])
-    lista.insert(0, ['whatsapp', wa, f"WhatsApp de {p['nome'].split()[0]}"])
+    lista.insert(0, ['whatsapp', wa_consult, f"WhatsApp de {p['nome'].split()[0]}"])
     # e-mail logo depois do WhatsApp
     lista.sort(key=lambda r: {'whatsapp': 0, 'email': 1}.get(r[0], 2))
     redes = ''.join(ico_link(f"rede-{k}", h, r, k) for k, h, r in lista)
@@ -83,13 +83,14 @@ def pagina(p):
             ig = f"https://www.instagram.com/{b['usuario']}/"
             dest = ''.join(f'<span class="ig-dest"><img src="/assets/ig-perfil/{d[0]}" alt="" loading="lazy"><span>{d[1]}</span></span>' for d in b.get('destaques', []))
             bio = '<br>'.join(b['bio'])
+            num = f'<span class="ig-num"><span><b>{b["posts"]}</b> posts</span><span><b>{b["seguidores"]}</b> seguidores</span><span><b>{b["seguindo"]}</b> seguindo</span></span>' if b.get('numeros', True) else ''
             blocos.append(f'''<section class="rv">
   <div class="olho">Instagram</div>
   <a class="card ig-card" data-k="ig-perfil" href="{ig}" target="_blank" rel="noopener">
     <span class="ig-perfil">
       <span class="ig-anel"><img src="/assets/ig-perfil/{b['avatar']}" alt="{p['nome']}" width="86" height="86"></span>
       <span class="ig-dados"><b class="ig-user">{b['usuario']}</b><span class="ig-nome">{b['nome_ig']}</span>
-        <span class="ig-num"><span><b>{b['posts']}</b> posts</span><span><b>{b['seguidores']}</b> seguidores</span><span><b>{b['seguindo']}</b> seguindo</span></span></span>
+        {num}</span>
     </span>
     <span class="ig-bio"><span class="ig-cat">{b['categoria']}</span>{bio}</span>
     <span class="ig-botoes"><span class="btn ig-btn">Seguir</span><span class="btn ig-btn2">Mensagem</span></span>
