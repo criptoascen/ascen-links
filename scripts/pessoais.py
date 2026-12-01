@@ -79,6 +79,20 @@ def pagina(p):
     <a class="prod prod-largo" data-k="prod-{b['k']}" href="{b['href']}?{utm}" target="_blank" rel="noopener"><span class="pimg"><img src="/assets/prod/{b['img']}" alt="{b['nome']}" loading="lazy"></span><span class="pt"><b>{b['nome']}</b><span>{b['desc']}</span></span></a>
   </div>
 </section>''')
+        elif t == 'instagram':
+            ig = f"https://www.instagram.com/{b['usuario']}/"
+            blocos.append(f'''<section class="rv">
+  <div class="olho">Instagram</div>
+  <a class="card ig-card" data-k="ig-perfil" href="{ig}" target="_blank" rel="noopener">
+    <span class="ig-topo"><span data-ico="instagram" class="ig-logo"></span><b>{b['usuario']}</b></span>
+    <span class="ig-perfil">
+      <span class="ig-anel"><img src="/assets/team/{p['slug']}.jpg" alt="{p['nome']}" width="76" height="76"></span>
+      <span class="ig-dados"><b>{p['nome']}</b><span>{b['bio']}</span></span>
+    </span>
+    <span class="ig-chamada">{b['chamada']}</span>
+    <span class="btn ig-btn">Seguir no Instagram</span>
+  </a>
+</section>''')
         elif t == 'produtos':
             blocos.append(PRODUTOS.replace('utm_source=links&utm_medium=bio&utm_campaign=links-ascen', utm).replace('src="assets/', 'src="/assets/'))
         elif t == 'episodio':
@@ -145,6 +159,20 @@ def pagina(p):
 .ascen-t span{display:block;color:var(--txt2);font-size:13.5px;margin-top:4px}
 .badge.foto{object-fit:cover}
 h1{color:var(--laranja)}
+.foto-topo{aspect-ratio:20/8;max-height:190px}
+.ig-card{display:block;padding:18px 20px 20px;transition:border-color .25s,transform .25s}
+.ig-card:hover{border-color:var(--linha-forte);transform:translateY(-2px)}
+.ig-topo{display:flex;align-items:center;gap:8px;font-size:14px;padding-bottom:14px;border-bottom:1px solid var(--linha)}
+.ig-logo{width:18px;height:18px;display:grid;color:var(--dourado)}
+.ig-logo svg{width:18px;height:18px}
+.ig-perfil{display:flex;align-items:center;gap:16px;margin-top:16px}
+.ig-anel{flex:0 0 auto;width:82px;height:82px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5,#FEDA75)}
+.ig-anel img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--navy-up)}
+.ig-dados b{display:block;font-size:16px}
+.ig-dados span{display:block;color:var(--txt2);font-size:13.5px;line-height:1.4;margin-top:3px}
+.ig-chamada{display:block;color:var(--txt2);font-size:14px;margin-top:14px}
+.ig-btn{display:flex;margin-top:16px;color:#fff;background:linear-gradient(90deg,#962FBF,#D62976 45%,#FA7E1E);box-shadow:0 8px 24px rgba(214,41,118,.28)}
+.ig-card:hover .ig-btn{filter:brightness(1.08)}
 '''
     css_p = css.replace('url(assets/marca-dagua.png)', 'url(/assets/marca-dagua.png)')
     dados_pagina = json.dumps({'url': p['url'], 'titulo': p['nome'], 'prefixo': p['slug'] + ':', 'utm': utm}, ensure_ascii=False)
