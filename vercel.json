@@ -4,7 +4,7 @@
     {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "news.ascencripto.com.br" }],
-      "destination": "https://ascencriptonewsletter.substack.com/?utm_source=instagram&utm_medium=bio&utm_campaign=bio-instagram",
+      "destination": "https://ascencriptonewsletter.substack.com/",
       "permanent": false
     }
   ],
