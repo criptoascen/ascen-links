@@ -138,14 +138,13 @@ def pagina(p):
                 multi = '<span class="igp-multi" aria-hidden="true"></span>' if i.get('carrossel') else ''
                 return (f'<a class="igp" data-k="ig-post-{n}" href="{i["url"]}" target="_blank" rel="noopener">'
                         f'<span class="igp-top"><img class="igp-av" src="/assets/ig-perfil/{av}" alt="" width="32" height="32" loading="lazy">'
-                        f'<span class="igp-who"><b>{i["autores"]}</b><span>{i["local"]}</span></span><span class="igp-dots" aria-hidden="true">•••</span></span>'
+                        f'<span class="igp-who"><b>{i["autores"]}</b><span>{i["local"]}</span></span><span class="igp-ig" aria-hidden="true"></span></span>'
                         f'<span class="igp-capa"><img src="/assets/ig-posts/{i["capa"]}" alt="" loading="lazy">{play}{multi}</span>'
-                        f'<span class="igp-acoes"><span>' + ''.join(f'<span class="igp-a">{ICS[k]}{"<em>" + str(i[c]) + "</em>" if i.get(c) else ""}</span>' for k, c in (('cur', 'curtidas'), ('com', 'comentarios'), ('env', 'envios'))) + f'</span>{ICS["sal"]}</span>' +
                         f'<span class="igp-leg"><b>{b["usuario"]}</b> {i["legenda"]}</span>'
-                        f'<span class="igp-mais">Ver publicação completa</span></a>')
+                        f'<span class="igp-mais"><span class="igp-ig igp-ig-p" aria-hidden="true"></span>Ver no Instagram {SETA}</span></a>')
             posts = ''.join(_post(i, n + 1) for n, i in enumerate(b['posts']) if i.get('url'))
             blocos.append(f'''<section class="rv">
-  <div class="olho">{b.get('olho', 'Publicações')}</div>
+  <div class="olho">{b.get('olho', 'Publicações no Instagram')}</div>
   <div class="igp-faixa">{posts}</div>
 </section>''')
         elif t == 'parceria':
@@ -264,6 +263,11 @@ h1{color:var(--laranja)}
 .igp-leg i{font-style:normal;color:#8AB4F8}
 .igp-mais{display:block;font-size:12px;color:#a8b0ba;padding:6px 10px 12px;margin-top:auto}
 @media (min-width:561px){.igp-leg{font-size:12px}.igp-acoes svg{width:17px;height:17px}.igp-acoes>span{gap:9px}.igp-a{gap:3px!important}.igp-a em{font-size:11px}.igp-acoes{padding:10px 9px 4px}}
+.igp-ig{flex:0 0 auto;width:20px;height:20px;background:linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 55%,#962FBF 80%,#4F5BD5);-webkit-mask:url(/assets/icons/instagram.svg) center/contain no-repeat;mask:url(/assets/icons/instagram.svg) center/contain no-repeat}
+.igp-ig-p{width:16px;height:16px}
+.igp-mais{display:flex!important;align-items:center;gap:7px;font-size:12.5px!important;font-weight:600;color:#f5f5f5!important;padding:10px 10px 12px!important;margin-top:auto;border-top:1px solid var(--linha)}
+.igp-mais svg{width:13px;height:13px;margin-left:auto;opacity:.8}
+.igp-leg{padding-top:0!important;padding-bottom:0!important;margin:10px 0}
 .li-card{display:block;position:relative;padding:0;overflow:hidden;transition:border-color .25s,transform .25s}
 .li-card:hover{border-color:var(--linha-forte);transform:translateY(-2px)}
 .li-capa{display:block;position:relative;height:84px;background:radial-gradient(ellipse 70% 120% at 85% 0%,rgba(10,102,194,.55),transparent 70%),linear-gradient(120deg,#0b1c31,#123a63);border-bottom:1px solid var(--linha)}
