@@ -121,8 +121,7 @@ def pagina(p):
                 return f'<span class="li-sec"><span class="li-sec-t">{sec["titulo"]}</span>{vis}{resto}</span>'
             secs = b.get('secoes', [])
             if len(secs) > 1:
-                seg = ('<span class="li-seg"><b>' + b['seguidores'] + '</b><span>seguidores<br>no LinkedIn</span></span>') if b.get('seguidores') else ''
-                itens = f'<span class="li-col">{_li_sec(secs[0])}</span><span class="li-col">' + ''.join(_li_sec(x) for x in secs[1:]) + seg + '</span>'
+                itens = f'<span class="li-col">{_li_sec(secs[0])}</span><span class="li-col">' + ''.join(_li_sec(x) for x in secs[1:]) + '</span>'
             else:
                 itens = ''.join(_li_sec(x) for x in secs)
             blocos.append(f'''<section class="rv">
@@ -133,7 +132,7 @@ def pagina(p):
       <span class="li-anel"><img src="/assets/ig-perfil/{b['avatar']}" alt="{p['nome']}" width="88" height="88"></span>
       <b class="li-nome">{b['nome']}</b>
       <span class="li-titulo">{b['titulo']}</span>
-      <span class="li-local">{b['local']}</span>
+      <span class="li-local">{b['local']}{(' · <b class="li-seg2">' + b['seguidores'] + '</b> seguidores no LinkedIn') if b.get('seguidores') else ''}</span>
       <span class="li-itens">{itens}</span>
       <span class="btn btn-1 ig-btn"><span data-ico="linkedin" class="ig-ico"></span>Conectar no LinkedIn</span>
     </span>
@@ -499,6 +498,7 @@ h1{color:var(--laranja)}
 .news-num b{font-family:var(--serif);font-size:30px;line-height:1;color:var(--laranja);white-space:nowrap}
 .news-num span{font-size:12.5px;line-height:1.35;color:#e6ebf1}
 .li-col:last-child{align-content:space-between}
+.li-seg2{color:var(--laranja);font-weight:700}
 .li-seg{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(10,102,194,.18);border:1px solid rgba(90,163,230,.45);font-size:13px;color:#e6ebf1}
 .li-seg b{font-family:var(--serif);font-size:28px;line-height:1;color:var(--laranja);white-space:nowrap}
 .li-seg span{font-size:12px;line-height:1.3}
