@@ -328,7 +328,8 @@
      "⚜️ Unus Sed Leo"
     ],
     "destaques": [],
-    "numeros": true
+    "numeros": true,
+    "verificado": true
    },
    {
     "tipo": "ig-posts",
@@ -453,7 +454,7 @@
         "sub": "Equipe de pesquisa"
        }
       ],
-      "mostrar": 3
+      "mostrar": 4
      },
      {
       "titulo": "Formação",

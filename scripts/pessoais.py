@@ -98,7 +98,7 @@ def pagina(p):
     <span class="ig-glifo" aria-hidden="true"></span>
     <span class="ig-perfil">
       <span class="ig-anel"><img src="/assets/ig-perfil/{b['avatar']}" alt="{p['nome']}" width="86" height="86"></span>
-      <span class="ig-dados"><b class="ig-user">@{b['usuario']}</b><span class="ig-nome">{b['nome_ig']}</span>
+      <span class="ig-dados"><b class="ig-user">@{b['usuario']}{'<svg class="ig-ver" viewBox="0 0 40 40" width="18" height="18" aria-label="Verificado"><path fill="#0095F6" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Z"/><path fill="#fff" d="m17.47 27.02-6.06-6.06 2.12-2.12 3.94 3.94 8.1-8.1 2.12 2.12z"/></svg>' if b.get('verificado') else ''}</b><span class="ig-nome">{b['nome_ig']}</span>
         {num}</span>
     </span>
     <span class="ig-bio"><span class="ig-cat">{b['categoria']}</span>{bio}</span>
@@ -119,7 +119,11 @@ def pagina(p):
                 if len(its) > lim:
                     resto = f'<details class="li-mais"><summary>… e mais {len(its) - lim}</summary>' + ''.join(_li_item(i) for i in its[lim:]) + '</details>'
                 return f'<span class="li-sec"><span class="li-sec-t">{sec["titulo"]}</span>{vis}{resto}</span>'
-            itens = ''.join(_li_sec(sec) for sec in b.get('secoes', []))
+            secs = b.get('secoes', [])
+            if len(secs) > 1:
+                itens = f'<span class="li-col">{_li_sec(secs[0])}</span><span class="li-col">' + ''.join(_li_sec(x) for x in secs[1:]) + '</span>'
+            else:
+                itens = ''.join(_li_sec(x) for x in secs)
             blocos.append(f'''<section class="rv">
   <div class="olho">LinkedIn</div>
   <a class="card li-card" data-k="li-perfil" href="{b['url']}" target="_blank" rel="noopener">
@@ -491,6 +495,8 @@ h1{color:var(--laranja)}
 .li-local{display:block;font-size:12.5px;color:var(--txt2);margin-top:4px}
 .li-itens{display:grid;gap:13px;margin-top:12px;padding-top:12px;border-top:1px solid var(--linha)}
 .li-sec{display:grid;gap:9px}
+.li-col{display:grid;gap:13px;align-content:start;min-width:0}
+@media (min-width:480px){.li-itens{grid-template-columns:1fr 1fr;column-gap:18px}}
 .li-sec-t{display:block;color:var(--dourado);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
 .li-item{display:flex;align-items:center;gap:12px}
 .li-mais{display:grid;gap:9px}
@@ -511,7 +517,8 @@ h1{color:var(--laranja)}
 .ig-anel{flex:0 0 auto;width:86px;height:86px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#D62976,#FA7E1E,#FEDA75)}
 .ig-anel img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--navy-up)}
 .ig-dados{flex:1}
-.ig-user{display:block;font-family:var(--serif);font-size:19px;font-weight:700}
+.ig-user{display:flex;align-items:center;gap:6px;font-family:var(--serif);font-size:19px;font-weight:700}
+.ig-ver{flex:0 0 auto}
 .ig-nome{display:block;font-size:13px;color:var(--txt2);margin-top:2px}
 .ig-num{display:flex;gap:18px;margin-top:10px;font-size:12px;color:var(--txt2);line-height:1.25}
 .ig-num b{display:block;color:#fff;font-weight:700;font-size:15px}
