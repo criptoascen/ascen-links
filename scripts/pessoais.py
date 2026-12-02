@@ -153,8 +153,8 @@ def pagina(p):
                         f'<span class="igp-mais"><span class="igp-ig igp-ig-p" aria-hidden="true"></span>Ver no Instagram {SETA}</span></a>')
             posts = ''.join(_post(i, n + 1) for n, i in enumerate(b['posts']) if i.get('url'))
             blocos.append(f'''<section class="rv">
-  <div class="olho">{b.get('olho', 'Publicações no Instagram')}</div>
-  <div class="igp-faixa">{posts}</div>
+  <div class="olho">{b.get('olho', 'Publicações no Instagram')}{'<span class="setas" data-alvo="igp-' + p['slug'] + '"><button type="button" data-dir="-1" aria-label="Publicações anteriores">←</button><button type="button" data-dir="1" aria-label="Próximas publicações">→</button></span>' if len(b['posts']) > 3 else ''}</div>
+  <div class="igp-faixa" id="igp-{p['slug']}">{posts}</div>
 </section>''')
         elif t == 'shorts':
             blocos.append(f'''<section class="rv">
@@ -339,7 +339,7 @@ document.getElementById('ag-dias').innerHTML=o;}}catch(e){{}}}})();
 h1{color:var(--laranja)}
 .foto-topo{aspect-ratio:20/8;max-height:190px}
 [data-k="destaque-consultoria-whatsapp"]{white-space:nowrap;font-size:clamp(13px,4vw,15px);padding-left:16px;padding-right:16px;gap:8px}
-.igp-faixa{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.igp-faixa{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 20px) / 3);gap:10px;scroll-behavior:smooth;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .igp-faixa::-webkit-scrollbar{display:none}
 @media (max-width:560px){.igp-faixa{grid-auto-columns:80%;margin-right:-20px;padding-right:20px}}
 .igp{display:flex;flex-direction:column;min-width:0;scroll-snap-align:start;background:#0b1626;border:1px solid var(--linha);border-radius:14px;overflow:hidden;transition:transform .25s,border-color .25s;color:#f5f5f5}

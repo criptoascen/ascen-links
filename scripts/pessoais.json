@@ -331,6 +331,77 @@
     "numeros": true
    },
    {
+    "tipo": "ig-posts",
+    "olho": "Publicações no Instagram",
+    "usuario": "daniel.ascen",
+    "avatar": "daniel-avatar.jpg",
+    "posts": [
+     {
+      "url": "https://www.instagram.com/daniel.ascen/p/DfdazPkEXfE/",
+      "capa": "daniel-1.jpg",
+      "autores": "daniel.ascen e outros 3",
+      "local": "Universidade Federal do Ceará",
+      "legenda": "No dia 27/10/2026, voltei à Universidade Federal do Ceará (UFC), onde estudei economia, para uma apresentação sobre o mercado de criptoativos além do bitcoin.",
+      "video": false,
+      "carrossel": true
+     },
+     {
+      "url": "https://www.instagram.com/daniel.ascen/p/DdKJ9FNj-w1/",
+      "capa": "daniel-2.jpg",
+      "autores": "daniel.ascen e ascen.cripto",
+      "local": "Rio de Janeiro, Brasil",
+      "legenda": "A <i>@ascen.cripto</i> foi parceira educacional da <i>@blockchainrio</i> 2026, o maior evento de blockchain e Web3 da América Latina.",
+      "video": false,
+      "carrossel": true
+     },
+     {
+      "url": "https://www.instagram.com/daniel.ascen/p/Dc1_l8fDZq3/",
+      "capa": "daniel-3.jpg",
+      "autores": "daniel.ascen e ascen.cripto",
+      "local": "Piracicaba, São Paulo",
+      "legenda": "Recentemente, estive na ESALQ da Universidade de São Paulo (USP) em Piracicaba para uma palestra sobre como avaliar um criptoativo, através da <i>@ascen.cripto</i>.",
+      "video": false,
+      "carrossel": true
+     },
+     {
+      "url": "https://www.instagram.com/daniel.ascen/p/DZxzxF3FTvR/",
+      "capa": "daniel-4.jpg",
+      "autores": "daniel.ascen e ascen.cripto",
+      "local": "USP, Universidade de São Paulo",
+      "legenda": "Recentemente, estive na <i>@inteli_edu</i> em São Paulo para falar aos alunos sobre o que eu faço como economista e analista de criptoativos através da <i>@ascen.cripto</i>.",
+      "video": false,
+      "carrossel": true
+     },
+     {
+      "url": "https://www.instagram.com/daniel.ascen/p/DV83W7AjXnS/",
+      "capa": "daniel-5.jpg",
+      "autores": "daniel.ascen e ascen.cripto",
+      "local": "Universidade Federal do Ceará",
+      "legenda": "Quando eu era aluno de economia na Universidade Federal do Ceará (UFC), assisti várias e várias palestras e sempre imaginei que um dia seria eu no palco ali.",
+      "video": false,
+      "carrossel": true
+     },
+     {
+      "url": "https://www.instagram.com/daniel.ascen/p/DYLWbK6jeFG/",
+      "capa": "daniel-6.jpg",
+      "autores": "daniel.ascen e ascen.cripto",
+      "local": "Fortaleza, Brasil",
+      "legenda": "No último sábado de abril (25/04/2026), em Fortaleza (CE), nós da <i>@ascen.cripto</i> fizemos a nossa primeira imersão presencial, “Bitcoin e Criptoativos na Prática”.",
+      "video": false,
+      "carrossel": true
+     },
+     {
+      "url": "https://www.instagram.com/p/Dfqg6XqDQ-f/",
+      "capa": "daniel-7.jpg",
+      "autores": "daniel.ascen e ascen.cripto",
+      "local": "UECE, Universidade Estadual do Ceará",
+      "legenda": "Criptoativos e economia: moeda, incentivos e inovação. Esse foi o tema da palestra que dei no dia 29/10/2026 na Universidade Estadual do Ceará (UECE), em Fortaleza.",
+      "video": false,
+      "carrossel": true
+     }
+    ]
+   },
+   {
     "tipo": "linkedin",
     "url": "https://www.linkedin.com/in/daniel-ascen/",
     "avatar": "daniel-x-avatar.jpg",
