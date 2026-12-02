@@ -313,6 +313,24 @@
     "legenda": "economista e fundador da Ascen"
    },
    {
+    "tipo": "instagram",
+    "usuario": "daniel.ascen",
+    "avatar": "daniel-avatar.jpg",
+    "nome_ig": "Daniel Ascen",
+    "posts": "71",
+    "seguidores": "3.900",
+    "seguindo": "1.986",
+    "categoria": "",
+    "bio": [
+     "🟠 Fundador da <span style=\"color:#8AB4F8\">@ascen.cripto</span>",
+     "📊 Economista, Especialista em Ativos Virtuais (CEAV)",
+     "✍️ Escritor, Filósofo",
+     "⚜️ Unus Sed Leo"
+    ],
+    "destaques": [],
+    "numeros": true
+   },
+   {
     "tipo": "linkedin",
     "url": "https://www.linkedin.com/in/daniel-ascen/",
     "avatar": "daniel-x-avatar.jpg",
