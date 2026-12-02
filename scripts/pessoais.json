@@ -313,6 +313,121 @@
     "legenda": "economista e fundador da Ascen"
    },
    {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/daniel-ascen/",
+    "avatar": "daniel-x-avatar.jpg",
+    "nome": "Daniel Ascen",
+    "titulo": "Fundador da Ascen Cripto | Economista | Analista de Criptoativos",
+    "local": "São Paulo - Brasil · Quase 15 mil seguidores",
+    "secoes": [
+     {
+      "titulo": "Experiência",
+      "itens": [
+       {
+        "logo": "li-ascen-cripto.png",
+        "nome": "Ascen Cripto",
+        "sub": "Fundador"
+       },
+       {
+        "logo": "li-investing.png",
+        "nome": "Investing.com",
+        "sub": "Colunista"
+       },
+       {
+        "logo": "li-livecoins.png",
+        "nome": "Livecoins",
+        "sub": "Colunista"
+       },
+       {
+        "logo": "li-defi-bank.png",
+        "nome": "DeFi Bank Digital",
+        "sub": "Analista independente de research"
+       },
+       {
+        "logo": "li-empreende.png",
+        "nome": "Empreende Club",
+        "sub": "Professor associado"
+       },
+       {
+        "logo": "li-blockmarket.png",
+        "nome": "Blockmarket",
+        "sub": "Coordenador de conteúdo"
+       },
+       {
+        "logo": "li-ascen-research.png",
+        "nome": "Ascen Research",
+        "sub": "Fundador"
+       },
+       {
+        "logo": "li-cnpq.png",
+        "nome": "CNPq",
+        "sub": "Equipe de pesquisa: crise fiscal-financeira dos estados brasileiros"
+       }
+      ]
+     },
+     {
+      "titulo": "Formação",
+      "itens": [
+       {
+        "logo": "li-ufc.png",
+        "nome": "Universidade Federal do Ceará (UFC)",
+        "sub": "Bacharelado em Economia"
+       }
+      ]
+     },
+     {
+      "titulo": "Certificações",
+      "itens": [
+       {
+        "logo": "cert-ceav.png",
+        "nome": "Especialista em Ativos Digitais (CEAV)",
+        "sub": "ABcripto, Associação Brasileira de Criptoeconomia",
+        "destaque": true
+       },
+       {
+        "logo": "cert-nicosia.png",
+        "nome": "Mastering Web3",
+        "sub": "University of Nicosia"
+       },
+       {
+        "logo": "cert-anbima.png",
+        "nome": "Criptoeconomia",
+        "sub": "ANBIMA"
+       },
+       {
+        "logo": "cert-dalhousie.png",
+        "nome": "Bitcoin and Cryptocurrency Technologies",
+        "sub": "Dalhousie University"
+       },
+       {
+        "logo": "cert-oulu.png",
+        "nome": "Blockchain for Business Sustainability",
+        "sub": "University of Oulu"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tipo": "x",
+    "url": "https://x.com/ascendani",
+    "usuario": "ascendani",
+    "nome": "Daniel Ascen",
+    "avatar": "daniel-x-avatar.jpg",
+    "capa": "daniel-x-capa.jpg",
+    "bio": [
+     "🔶 Bitcoin is the answer",
+     "🧠 Economista, Analista Cripto, Empreendedor, Escritor e Filósofo",
+     "💡 Fins educativos",
+     "🎲 Fortis Fortuna Adiuvat | Alea Jacta Est"
+    ],
+    "seguindo": "1.394",
+    "seguidores": "1.667"
+   },
+   {
+    "tipo": "newsletter"
+   },
+   {
     "tipo": "artigos",
     "externos": [
      {
@@ -431,52 +546,6 @@
     ]
    },
    {
-    "tipo": "x",
-    "url": "https://x.com/ascendani",
-    "usuario": "ascendani",
-    "nome": "Daniel Ascen",
-    "avatar": "daniel-x-avatar.jpg",
-    "capa": "daniel-x-capa.jpg",
-    "bio": [
-     "🔶 Bitcoin is the answer",
-     "🧠 Economista, Analista Cripto, Empreendedor, Escritor e Filósofo",
-     "💡 Fins educativos",
-     "🎲 Fortis Fortuna Adiuvat | Alea Jacta Est"
-    ],
-    "seguindo": "1.394",
-    "seguidores": "1.667"
-   },
-   {
-    "tipo": "linkedin",
-    "url": "https://www.linkedin.com/in/daniel-ascen/",
-    "avatar": "daniel-x-avatar.jpg",
-    "nome": "Daniel Ascen",
-    "titulo": "Fundador da Ascen Cripto | Economista | Analista de Criptoativos",
-    "local": "São Paulo - Brasil",
-    "secoes": [
-     {
-      "titulo": "Experiência",
-      "itens": [
-       {
-        "logo": "li-ascen.png",
-        "nome": "Ascen Cripto",
-        "sub": "Fundador"
-       }
-      ]
-     },
-     {
-      "titulo": "Formação",
-      "itens": [
-       {
-        "logo": "/assets/badge-256.png",
-        "nome": "Universidade Federal do Ceará (UFC)",
-        "sub": "Bacharelado em Economia"
-       }
-      ]
-     }
-    ]
-   },
-   {
     "tipo": "cast-auto"
    },
    {
@@ -486,12 +555,8 @@
     "tipo": "tiktok"
    },
    {
-    "tipo": "newsletter"
-   },
-   {
     "tipo": "agenda",
-    "url": "https://calendly.com/daniel-ascen",
-    "desc": "Escolha um horário livre na agenda e a reunião já fica marcada."
+    "url": "https://calendly.com/daniel-ascen/30min"
    },
    {
     "tipo": "parceria"

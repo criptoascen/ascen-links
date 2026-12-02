@@ -110,7 +110,8 @@ def pagina(p):
             def _li_item(i):
                 logo = i['logo'] if i['logo'].startswith('/') else '/assets/ig-perfil/' + i['logo']
                 data = f'<span class="li-data">{i["data"]}</span>' if i.get('data') else ''
-                return f'<span class="li-item"><img class="li-logo" src="{logo}" alt="" width="40" height="40" loading="lazy"><span class="li-txt"><b>{i["nome"]}</b><span>{i["sub"]}</span>{data}</span></span>'
+                cls = 'li-item li-dest' if i.get('destaque') else 'li-item'
+                return f'<span class="{cls}"><img class="li-logo" src="{logo}" alt="" width="40" height="40" loading="lazy"><span class="li-txt"><b>{i["nome"]}</b><span>{i["sub"]}</span>{data}</span></span>'
             itens = ''.join(f'<span class="li-sec"><span class="li-sec-t">{sec["titulo"]}</span>' + ''.join(_li_item(i) for i in sec['itens']) + '</span>' for sec in b.get('secoes', []))
             blocos.append(f'''<section class="rv">
   <div class="olho">LinkedIn</div>
@@ -172,7 +173,7 @@ def pagina(p):
                 return (f'<a class="art" data-k="{pref}-{n}" href="{a["url"]}" target="_blank" rel="noopener">'
                         f'<span class="art-capa"><img src="/assets/art/{a["img"]}" alt="" loading="lazy"><span class="art-tag">{a["tag"]}</span></span>'
                         f'<span class="art-txt"><b>{a["titulo"]}</b><span class="art-por">por <em>Daniel Ascen</em></span>'
-                        f'<span class="art-pe"><span>{a["data"]}</span><span class="art-ler">Ler {SETA}</span></span></span></a>')
+                        f'<span class="art-pe"><span class="art-ler">Ler {SETA}</span></span></span></a>')
             ext = ''.join(_art(a, n + 1, 'art-ext') for n, a in enumerate(b['externos']))
             nl = ''.join(_art(a, n + 1, 'art-nl') for n, a in enumerate(b['newsletter']))
             canais = ''.join(f'<a class="canal" data-k="canal-{c["k"]}" href="{c["url"]}" target="_blank" rel="noopener"><img src="/assets/fav/{c["ico"]}" alt="" width="28" height="28" loading="lazy"><span><b>{c["nome"]}</b><span>{c["desc"]}</span></span><span class="seta">→</span></a>' for c in b['canais'])
@@ -196,13 +197,23 @@ def pagina(p):
         elif t == 'agenda':
             blocos.append(f'''<section class="rv" id="sec-agenda">
   <div class="olho">Agenda</div>
-  <div class="card agenda-card">
-    <div class="pad" style="padding-bottom:6px"><p class="kicker">Reuniões</p><h2 class="sh-h" style="color:#fff">Marque uma conversa <em style="color:var(--laranja);font-style:italic">comigo.</em></h2><p class="p" style="text-align:left">{b['desc']}</p></div>
-    <div class="calendly-inline-widget" data-url="{b['url']}?hide_gdpr_banner=1&background_color=0f1f33&text_color=e6ebf1&primary_color=ff6600" style="min-width:280px;height:700px"></div>
-    <div class="pad" style="padding-top:0"><a class="btn btn-2" data-k="agenda-abrir" href="{b['url']}" target="_blank" rel="noopener">Abrir a agenda em outra aba</a></div>
-  </div>
+  <a class="card pad ag-card" data-k="agenda-calendly" href="{b['url']}" target="_blank" rel="noopener">
+    <span class="ag-top"><img src="/assets/team/daniel.jpg" alt="" width="52" height="52" loading="lazy"><span><b>Reunião com Daniel Ascen</b><span class="ag-meta"><span>⏱ 30 min</span><span>📹 Google Meet</span></span></span></span>
+    <span class="ag-cal" aria-hidden="true">
+      <span class="ag-mes"><span id="ag-mes"></span><span class="ag-nav">‹ ›</span></span>
+      <span class="ag-sem"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></span>
+      <span class="ag-dias" id="ag-dias"></span>
+    </span>
+    <span class="btn btn-1 brilho ag-btn">Escolher um horário {SETA}</span>
+  </a>
 </section>
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>''')
+<script>
+(function(){{try{{var h=new Date(),y=h.getFullYear(),m=h.getMonth(),d0=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),hoje=h.getDate();
+var meses=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+document.getElementById('ag-mes').textContent=meses[m]+' '+y;var o='';for(var i=0;i<d0;i++)o+='<span></span>';
+for(var d=1;d<=n;d++){{var w=new Date(y,m,d).getDay(),livre=d>hoje&&w>0&&w<6;o+='<span class="'+(livre?'livre':'')+(d===hoje?' hoje':'')+'">'+d+'</span>';}}
+document.getElementById('ag-dias').innerHTML=o;}}catch(e){{}}}})();
+</script>''')
         elif t == 'carta':
             paras = ''.join(f'<p>{x}</p>' for x in b['paragrafos'])
             blocos.append(f'''<section class="rv">
@@ -213,7 +224,7 @@ def pagina(p):
     {paras}
     <blockquote>{b['destaque']}</blockquote>
     <p class="carta-fim">{b['fim']}</p>
-    <div class="carta-ass"><img src="/assets/assinatura-daniel.png" alt="Assinatura de Daniel Ascen" width="300" height="80" loading="lazy"><b>Daniel Ascen</b><span>Fundador · Ascen Cripto</span></div>
+    <div class="carta-ass"><img src="/assets/assinatura-daniel.png" alt="Assinatura de Daniel Ascen" width="300" height="80" loading="lazy"><span>Fundador · Ascen Cripto</span></div>
   </div>
 </section>''')
         elif t == 'x':
@@ -221,9 +232,9 @@ def pagina(p):
             blocos.append(f'''<section class="rv">
   <div class="olho">X</div>
   <a class="card x-card" data-k="x-perfil" href="{b['url']}" target="_blank" rel="noopener">
-    <span class="x-capa"><img src="/assets/ig-perfil/{b['capa']}" alt="" loading="lazy"></span>
+    <span class="li-capa x-faixa" aria-hidden="true"><span class="li-glifo x-glifo"><span data-ico="x"></span></span></span>
     <span class="x-corpo">
-      <span class="x-top"><img class="x-av" src="/assets/ig-perfil/{b['avatar']}" alt="{p['nome']}" width="88" height="88"><span class="x-logo" data-ico="x"></span></span>
+      <span class="x-top"><img class="x-av" src="/assets/ig-perfil/{b['avatar']}" alt="{p['nome']}" width="88" height="88"></span>
       <b class="x-nome">{b['nome']} <svg viewBox="0 0 24 24" width="18" height="18" aria-label="Verificado"><path fill="#1D9BF0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91C2.63 9.33 1.75 10.57 1.75 12s.88 2.67 2.19 3.34c-.46 1.39-.2 2.9.81 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.46 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/><path fill="#fff" d="m10.54 16.2-3.6-3.6 1.42-1.42 2.18 2.18 4.95-4.95 1.42 1.42z"/></svg></b>
       <span class="x-user">@{b['usuario']}</span>
       <span class="x-bio">{bio}</span>
@@ -366,7 +377,7 @@ h1{color:var(--laranja)}
 .art-txt b{font-size:13.5px;line-height:1.35;font-weight:600;color:#fff}
 .art-por{font-size:11.5px;color:var(--txt2);margin-top:6px}
 .art-por em{font-style:normal;color:var(--laranja);font-weight:600}
-.art-pe{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;font-size:11px;color:var(--txt3);letter-spacing:.06em}
+.art-pe{display:flex;justify-content:flex-end;align-items:center;margin-top:auto;padding-top:12px;font-size:11px;color:var(--txt3);letter-spacing:.06em}
 .art-ler{display:inline-flex;align-items:center;gap:4px;color:var(--laranja);font-weight:700;text-transform:uppercase}
 .art-ler svg{width:12px;height:12px}
 @media (min-width:640px){.art-grade{grid-template-columns:repeat(4,1fr)}}
@@ -387,8 +398,24 @@ h1{color:var(--laranja)}
 .livro>span:not(.livro-img){font-size:12px;color:var(--txt3);margin-top:4px}
 .livro .livro-amz{display:inline-flex;align-items:center;gap:5px;color:var(--laranja)!important;font-weight:700;font-size:12.5px!important;margin-top:8px!important}
 .livro-amz svg{width:13px;height:13px}
-.agenda-card{overflow:hidden;padding:0}
-.calendly-inline-widget{margin:0 6px}
+.ag-card{display:block;transition:transform .25s,border-color .25s}
+.ag-card:hover{transform:translateY(-2px);border-color:var(--linha-forte)}
+.ag-top{display:flex;align-items:center;gap:12px}
+.ag-top img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--laranja)}
+.ag-top b{display:block;font-size:16px}
+.ag-meta{display:flex;gap:14px;font-size:12.5px;color:var(--txt3);margin-top:3px}
+.ag-cal{display:block;margin-top:16px;padding:14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--linha)}
+.ag-mes{display:flex;justify-content:space-between;font-family:var(--serif);font-size:16px;margin-bottom:10px}
+.ag-nav{color:var(--txt3);letter-spacing:6px;font-family:inherit}
+.ag-sem,.ag-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.ag-sem span{font-size:10.5px;color:var(--txt3);font-weight:700;letter-spacing:.08em}
+.ag-dias{margin-top:6px}
+.ag-dias span{font-size:12.5px;line-height:32px;border-radius:50%;color:rgba(230,235,241,.35)}
+.ag-dias .livre{color:#fff;background:rgba(255,102,0,.14);font-weight:600}
+.ag-dias .hoje{outline:1px solid var(--laranja);color:var(--laranja)}
+.ag-btn{margin-top:16px}
+.agenda-cal{margin:6px 14px 14px;border-radius:14px;overflow:hidden;border:1px solid var(--linha);background:#0f1f33}
+.calendly-inline-widget{margin:0}
 .carta{position:relative;padding:30px 24px 26px;text-align:left}
 .carta::before,.carta::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--laranja);opacity:.8}
 .carta::before{left:12px;top:12px;border-right:0;border-bottom:0}
@@ -397,13 +424,13 @@ h1{color:var(--laranja)}
 .carta-h{text-align:center;font-family:var(--serif);font-size:28px;margin:6px 0 0}
 .carta-h em{color:var(--laranja);font-style:italic}
 .carta-fio{display:block;width:44px;height:2px;background:var(--laranja);margin:12px auto 18px}
-.carta p:not(.carta-k):not(.carta-fim){font-size:14.5px;line-height:1.65;color:var(--txt2);margin:0 0 12px}
+.carta p:not(.carta-k):not(.carta-fim){font-size:14.5px;line-height:1.65;color:var(--txt2);margin:0 0 12px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .carta p b{color:#fff;font-weight:600}
 .carta p .lj{color:var(--laranja);font-weight:600}
 .carta blockquote{margin:18px 0 14px;padding:2px 0 2px 16px;border-left:3px solid var(--laranja);font-family:var(--serif);font-size:18px;line-height:1.45;color:#fff}
 .carta-fim{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--dourado);margin:0 0 18px}
-.carta-ass{border-top:1px solid var(--linha);padding-top:16px}
-.carta-ass img{display:block;width:190px;height:auto;margin:0 0 6px -4px;opacity:.95}
+.carta-ass{border-top:1px solid var(--linha);padding-top:16px;display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.carta-ass img{display:block;width:210px;height:auto;margin:0 0 4px;opacity:.95}
 .carta-ass b{display:block;font-size:14px}
 .carta-ass span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt3);margin-top:2px}
 .x-card{display:block;padding:0;overflow:hidden;transition:transform .25s,border-color .25s}
@@ -411,7 +438,9 @@ h1{color:var(--laranja)}
 .x-capa{display:block;aspect-ratio:3/1;overflow:hidden;border-bottom:1px solid var(--linha)}
 .x-capa img{width:100%;height:100%;object-fit:cover;display:block}
 .x-corpo{display:block;padding:0 20px 20px}
-.x-top{display:flex;justify-content:space-between;align-items:flex-end;margin-top:-44px}
+.x-faixa{background:radial-gradient(ellipse 70% 120% at 85% 0%,rgba(255,255,255,.14),transparent 70%),linear-gradient(120deg,#0b1c31,#1b2a3d)}
+.x-faixa .x-glifo{background:#000!important;border:1px solid rgba(255,255,255,.25)}
+.x-top{display:flex;justify-content:space-between;align-items:flex-end;margin-top:-46px;position:relative}
 .x-av{width:88px;height:88px;border-radius:50%;object-fit:cover;border:4px solid var(--navy-up)}
 .x-logo{width:30px;height:30px;border-radius:8px;background:#000;display:grid;place-items:center;margin-bottom:6px}
 .x-logo svg{width:15px;height:15px}
@@ -457,6 +486,8 @@ h1{color:var(--laranja)}
 .li-sec{display:grid;gap:12px}
 .li-sec-t{display:block;color:var(--dourado);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
 .li-item{display:flex;align-items:flex-start;gap:12px}
+.li-dest{padding:10px;margin:0 -10px;border-radius:12px;background:rgba(255,102,0,.08);border:1px solid rgba(255,102,0,.35)}
+.li-dest .li-txt b{color:var(--laranja)}
 .li-logo{flex:0 0 auto;width:40px;height:40px;border-radius:8px;object-fit:cover;background:#fff}
 .li-txt{display:block;font-size:13px;line-height:1.4;color:var(--txt2)}
 .li-txt b{display:block;color:#fff;font-size:14px;font-weight:600}
