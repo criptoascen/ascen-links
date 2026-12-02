@@ -154,6 +154,9 @@ h2 em{font-style:normal;color:var(--laranja)}
 .short .previa{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .4s}
 .short .previa.ok{opacity:1}
 .short .leg{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 10px;font-size:12px;font-weight:600;line-height:1.3;background:linear-gradient(transparent,rgba(0,0,0,.85));z-index:2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.news-num{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:10px 14px;border-radius:12px;background:rgba(255,102,0,.09);border:1px solid rgba(255,102,0,.3)}
+.news-num b{font-family:var(--serif);font-size:30px;line-height:1;color:var(--laranja);white-space:nowrap}
+.news-num span{font-size:12.5px;line-height:1.35;color:#e6ebf1}
 .setas{display:flex;gap:6px;margin-left:auto}
 .setas button{width:30px;height:30px;border-radius:50%;border:1px solid var(--linha-forte);background:transparent;color:var(--txt2);cursor:pointer;font-size:14px;transition:border-color .2s,color .2s}
 .setas button:hover{border-color:var(--dourado);color:var(--dourado)}
@@ -322,7 +325,8 @@ footer p+p{margin-top:8px}
       <span><span class="kicker" id="news-data">Última edição</span><h3 id="news-tit" style="margin-top:3px">Ascen Cripto Newsletter</h3></span>
     </a>
     <div class="pad" style="padding-top:16px">
-      <p class="p" style="margin:0 0 12px">Notícias e análises do mercado cripto, toda segunda, quarta e sexta, para mais de 12 mil assinantes.</p>
+      <p class="news-num"><b>+12 mil</b><span>assinantes recebem toda<br>segunda, quarta e sexta</span></p>
+      <p class="p" style="margin:0 0 12px">Notícias e análises do mercado cripto direto no seu e-mail.</p>
       <form class="assinar" id="form-news" action="https://ascencriptonewsletter.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
         <input type="email" name="email" required placeholder="Seu melhor e-mail" autocomplete="email" aria-label="Seu e-mail">
         <button class="btn btn-1" type="submit"><svg class="marca" style="width:15px;height:15px" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>Assinar grátis</button>

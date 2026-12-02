@@ -121,7 +121,8 @@ def pagina(p):
                 return f'<span class="li-sec"><span class="li-sec-t">{sec["titulo"]}</span>{vis}{resto}</span>'
             secs = b.get('secoes', [])
             if len(secs) > 1:
-                itens = f'<span class="li-col">{_li_sec(secs[0])}</span><span class="li-col">' + ''.join(_li_sec(x) for x in secs[1:]) + '</span>'
+                seg = ('<span class="li-seg"><b>' + b['seguidores'] + '</b><span>seguidores<br>no LinkedIn</span></span>') if b.get('seguidores') else ''
+                itens = f'<span class="li-col">{_li_sec(secs[0])}</span><span class="li-col">' + ''.join(_li_sec(x) for x in secs[1:]) + seg + '</span>'
             else:
                 itens = ''.join(_li_sec(x) for x in secs)
             blocos.append(f'''<section class="rv">
@@ -310,7 +311,8 @@ document.getElementById('ag-dias').innerHTML=o;}}catch(e){{}}}})();
       <span><span class="kicker" id="news-data">Última edição</span><h3 id="news-tit" style="margin-top:3px">Ascen Cripto Newsletter</h3></span>
     </a>
     <div class="pad" style="padding-top:16px">
-      <p class="p" style="margin:0 0 12px">Notícias e análises do mercado cripto, toda segunda, quarta e sexta, para mais de 12 mil assinantes.</p>
+      <p class="news-num"><b>+12 mil</b><span>assinantes recebem toda<br>segunda, quarta e sexta</span></p>
+      <p class="p" style="margin:0 0 12px">Notícias e análises do mercado cripto direto no seu e-mail.</p>
       <form class="assinar" id="form-news" action="https://ascencriptonewsletter.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
         <input type="email" name="email" required placeholder="Seu melhor e-mail" autocomplete="email" aria-label="Seu e-mail">
         <button class="btn btn-1" type="submit">Assinar grátis</button>
@@ -493,6 +495,13 @@ h1{color:var(--laranja)}
 .li-nome{display:block;font-family:var(--serif);font-size:21px;font-weight:700;margin-top:12px;color:var(--laranja)}
 .li-titulo{display:block;font-size:14px;color:#dfe6ee;margin-top:4px;line-height:1.45}
 .li-local{display:block;font-size:12.5px;color:var(--txt2);margin-top:4px}
+.news-num{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:10px 14px;border-radius:12px;background:rgba(255,102,0,.09);border:1px solid rgba(255,102,0,.3)}
+.news-num b{font-family:var(--serif);font-size:30px;line-height:1;color:var(--laranja);white-space:nowrap}
+.news-num span{font-size:12.5px;line-height:1.35;color:#e6ebf1}
+.li-col:last-child{align-content:space-between}
+.li-seg{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(10,102,194,.18);border:1px solid rgba(90,163,230,.45);font-size:13px;color:#e6ebf1}
+.li-seg b{font-family:var(--serif);font-size:28px;line-height:1;color:var(--laranja);white-space:nowrap}
+.li-seg span{font-size:12px;line-height:1.3}
 .li-itens{display:grid;gap:13px;margin-top:12px;padding-top:12px;border-top:1px solid var(--linha)}
 .li-sec{display:grid;gap:9px}
 .li-col{display:grid;gap:13px;align-content:start;min-width:0}
