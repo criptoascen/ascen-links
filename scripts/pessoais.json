@@ -361,9 +361,10 @@
        {
         "logo": "li-cnpq.png",
         "nome": "CNPq",
-        "sub": "Equipe de pesquisa: crise fiscal-financeira dos estados brasileiros"
+        "sub": "Equipe de pesquisa"
        }
-      ]
+      ],
+      "mostrar": 3
      },
      {
       "titulo": "Formação",
@@ -381,8 +382,7 @@
        {
         "logo": "cert-ceav.png",
         "nome": "Especialista em Ativos Digitais (CEAV)",
-        "sub": "ABcripto, Associação Brasileira de Criptoeconomia",
-        "destaque": true
+        "sub": "ABcripto, Associação Brasileira de Criptoeconomia"
        },
        {
         "logo": "cert-nicosia.png",
@@ -404,7 +404,8 @@
         "nome": "Blockchain for Business Sustainability",
         "sub": "University of Oulu"
        }
-      ]
+      ],
+      "mostrar": 3
      }
     ]
    },
@@ -415,12 +416,7 @@
     "nome": "Daniel Ascen",
     "avatar": "daniel-x-avatar.jpg",
     "capa": "daniel-x-capa.jpg",
-    "bio": [
-     "🔶 Bitcoin is the answer",
-     "🧠 Economista, Analista Cripto, Empreendedor, Escritor e Filósofo",
-     "💡 Fins educativos",
-     "🎲 Fortis Fortuna Adiuvat | Alea Jacta Est"
-    ],
+    "bio": [],
     "seguindo": "1.394",
     "seguidores": "1.667"
    },
