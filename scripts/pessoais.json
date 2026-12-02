@@ -306,6 +306,7 @@
   "whatsapp": "5511925712121",
   "msg_consultoria": "Olá, Daniel! Vim pela sua página de links e quero minha consultoria gratuita.",
   "og": "og-daniel-v2.jpg",
+    "foto": "team/daniel-v2.jpg",
   "blocos": [
    {
     "tipo": "consultoria",
