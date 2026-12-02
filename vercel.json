@@ -11,17 +11,6 @@
       ],
       "destination": "https://ascencriptonewsletter.substack.com/",
       "permanent": false
-    },
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "daniel.ascencripto.com.br"
-        }
-      ],
-      "destination": "https://mono.direct/danielascen",
-      "permanent": false
     }
   ],
   "headers": [
@@ -58,6 +47,16 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "daniel.ascencripto.com.br"
+        }
+      ],
+      "destination": "/p/daniel"
+    },
     {
       "source": "/",
       "has": [

@@ -38,6 +38,7 @@ ICO_LI = {
   'formacao': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>',
 }
 CAST_AUTO = re.search(r'(<section id="sec-cast" class="rv">.*?</section>)', base, re.S).group(1).replace('<div id="cast-lista" style="margin-top:12px"></div>', '<div id="cast-lista" hidden></div>').replace('Todos no YouTube', 'YouTube').replace('Ouvir no Spotify', 'Spotify')
+VT = re.search(r'(<section id="sec-vt" class="rv">.*?</section>)', base, re.S).group(1)
 PRODUTOS = re.search(r'(<section class="rv">\s*<div class="olho">Produtos e serviços</div>.*?</section>)', base, re.S).group(1)
 
 def ico_link(k, href, rotulo, ico):
@@ -164,6 +165,73 @@ def pagina(p):
     <a class="btn btn-1 brilho sh-btn sh-btn-m" data-k="shorts-playlist" href="{b['playlist']}" target="_blank" rel="noopener">Ver a playlist no YouTube {SETA}</a>
   </div>
 </section>''')
+        elif t == 'tiktok':
+            blocos.append(VT)
+        elif t == 'artigos':
+            def _art(a, n, pref):
+                return (f'<a class="art" data-k="{pref}-{n}" href="{a["url"]}" target="_blank" rel="noopener">'
+                        f'<span class="art-capa"><img src="/assets/art/{a["img"]}" alt="" loading="lazy"><span class="art-tag">{a["tag"]}</span></span>'
+                        f'<span class="art-txt"><b>{a["titulo"]}</b><span class="art-por">por <em>Daniel Ascen</em></span>'
+                        f'<span class="art-pe"><span>{a["data"]}</span><span class="art-ler">Ler {SETA}</span></span></span></a>')
+            ext = ''.join(_art(a, n + 1, 'art-ext') for n, a in enumerate(b['externos']))
+            nl = ''.join(_art(a, n + 1, 'art-nl') for n, a in enumerate(b['newsletter']))
+            canais = ''.join(f'<a class="canal" data-k="canal-{c["k"]}" href="{c["url"]}" target="_blank" rel="noopener"><img src="/assets/fav/{c["ico"]}" alt="" width="28" height="28" loading="lazy"><span><b>{c["nome"]}</b><span>{c["desc"]}</span></span><span class="seta">→</span></a>' for c in b['canais'])
+            blocos.append(f'''<section class="rv">
+  <div class="olho">Artigos</div>
+  <h2 class="art-h">Publicado em <em>veículos de referência.</em></h2>
+  <div class="art-grade">{ext}</div>
+  <h3 class="art-sub">Artigos especiais na <em>newsletter</em></h3>
+  <div class="art-grade">{nl}</div>
+  <div class="card pad canais"><p class="kicker">Todos os artigos</p>{canais}</div>
+</section>''')
+        elif t == 'livros':
+            lv = ''.join(f'<a class="livro" data-k="livro-{n + 1}" href="{l["url"]}" target="_blank" rel="noopener"><span class="livro-img"><img src="/assets/livros/{l["img"]}" alt="{l["titulo"]}" loading="lazy"></span><b>{l["titulo"]}</b><span>{l["sub"]}</span><span class="livro-amz">Ver na Amazon {SETA}</span></a>' for n, l in enumerate(b['itens']))
+            blocos.append(f'''<section class="rv">
+  <div class="olho">Livros</div>
+  <div class="card pad livros-card">
+    <div class="livros">{lv}</div>
+    <a class="btn btn-2" data-k="livros-todos" href="{b['todos']}" target="_blank" rel="noopener" style="margin-top:16px">Todos os livros na Amazon</a>
+  </div>
+</section>''')
+        elif t == 'agenda':
+            blocos.append(f'''<section class="rv" id="sec-agenda">
+  <div class="olho">Agenda</div>
+  <div class="card agenda-card">
+    <div class="pad" style="padding-bottom:6px"><p class="kicker">Reuniões</p><h2 class="sh-h" style="color:#fff">Marque uma conversa <em style="color:var(--laranja);font-style:italic">comigo.</em></h2><p class="p" style="text-align:left">{b['desc']}</p></div>
+    <div class="calendly-inline-widget" data-url="{b['url']}?hide_gdpr_banner=1&background_color=0f1f33&text_color=e6ebf1&primary_color=ff6600" style="min-width:280px;height:700px"></div>
+    <div class="pad" style="padding-top:0"><a class="btn btn-2" data-k="agenda-abrir" href="{b['url']}" target="_blank" rel="noopener">Abrir a agenda em outra aba</a></div>
+  </div>
+</section>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>''')
+        elif t == 'carta':
+            paras = ''.join(f'<p>{x}</p>' for x in b['paragrafos'])
+            blocos.append(f'''<section class="rv">
+  <div class="card carta">
+    <p class="carta-k">Carta aberta</p>
+    <h2 class="carta-h">Mensagem do <em>Fundador</em></h2>
+    <span class="carta-fio"></span>
+    {paras}
+    <blockquote>{b['destaque']}</blockquote>
+    <p class="carta-fim">{b['fim']}</p>
+    <div class="carta-ass"><img src="/assets/assinatura-daniel.png" alt="Assinatura de Daniel Ascen" width="300" height="80" loading="lazy"><b>Daniel Ascen</b><span>Fundador · Ascen Cripto</span></div>
+  </div>
+</section>''')
+        elif t == 'x':
+            bio = ''.join(f'<span>{l}</span>' for l in b['bio'])
+            blocos.append(f'''<section class="rv">
+  <div class="olho">X</div>
+  <a class="card x-card" data-k="x-perfil" href="{b['url']}" target="_blank" rel="noopener">
+    <span class="x-capa"><img src="/assets/ig-perfil/{b['capa']}" alt="" loading="lazy"></span>
+    <span class="x-corpo">
+      <span class="x-top"><img class="x-av" src="/assets/ig-perfil/{b['avatar']}" alt="{p['nome']}" width="88" height="88"><span class="x-logo" data-ico="x"></span></span>
+      <b class="x-nome">{b['nome']} <svg viewBox="0 0 24 24" width="18" height="18" aria-label="Verificado"><path fill="#1D9BF0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91C2.63 9.33 1.75 10.57 1.75 12s.88 2.67 2.19 3.34c-.46 1.39-.2 2.9.81 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.46 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/><path fill="#fff" d="m10.54 16.2-3.6-3.6 1.42-1.42 2.18 2.18 4.95-4.95 1.42 1.42z"/></svg></b>
+      <span class="x-user">@{b['usuario']}</span>
+      <span class="x-bio">{bio}</span>
+      <span class="x-num"><span><b>{b['seguindo']}</b> Seguindo</span><span><b>{b['seguidores']}</b> Seguidores</span></span>
+      <span class="btn btn-1 ig-btn"><span data-ico="x" class="ig-ico"></span>Seguir no X</span>
+    </span>
+  </a>
+</section>''')
         elif t == 'parceria':
             blocos.append(MARCAS)
         elif t == 'produtos':
@@ -285,6 +353,74 @@ h1{color:var(--laranja)}
 .igp-mais{display:flex!important;align-items:center;gap:7px;font-size:12.5px!important;font-weight:600;color:#f5f5f5!important;padding:10px 10px 12px!important;margin-top:auto;border-top:1px solid var(--linha)}
 .igp-mais svg{width:13px;height:13px;margin-left:auto;opacity:.8}
 .igp-leg{padding-top:0!important;padding-bottom:0!important;margin:10px 0}
+.art-h{font-family:var(--serif);font-size:26px;line-height:1.15;margin:4px 0 14px}
+.art-h em,.art-sub em{color:var(--laranja);font-style:italic}
+.art-sub{font-family:var(--serif);font-size:20px;margin:22px 0 12px}
+.art-grade{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.art{display:flex;flex-direction:column;background:var(--navy-up);border:1px solid var(--linha);border-radius:14px;overflow:hidden;transition:transform .25s,border-color .25s;min-width:0}
+.art:hover{transform:translateY(-2px);border-color:var(--linha-forte)}
+.art-capa{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b1626}
+.art-capa img{width:100%;height:100%;object-fit:cover;display:block}
+.art-tag{position:absolute;left:8px;top:8px;background:var(--laranja);color:#fff;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:999px}
+.art-txt{display:flex;flex-direction:column;flex:1;padding:11px 12px 12px}
+.art-txt b{font-size:13.5px;line-height:1.35;font-weight:600;color:#fff}
+.art-por{font-size:11.5px;color:var(--txt2);margin-top:6px}
+.art-por em{font-style:normal;color:var(--laranja);font-weight:600}
+.art-pe{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;font-size:11px;color:var(--txt3);letter-spacing:.06em}
+.art-ler{display:inline-flex;align-items:center;gap:4px;color:var(--laranja);font-weight:700;text-transform:uppercase}
+.art-ler svg{width:12px;height:12px}
+@media (min-width:640px){.art-grade{grid-template-columns:repeat(4,1fr)}}
+.canais{margin-top:16px}
+.canal{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--linha)}
+.canal:last-child{border-bottom:0;padding-bottom:0}
+.canal img{width:32px;height:32px;border-radius:8px;object-fit:cover;background:#fff;flex:0 0 auto}
+.canal>span:not(.seta){flex:1;min-width:0}
+.canal b{display:block;font-size:14.5px;font-weight:600}
+.canal span span{display:block;font-size:12.5px;color:var(--txt3)}
+.canal .seta{color:var(--laranja)}
+.livros{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.livro{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.livro-img{display:block;width:100%;aspect-ratio:344/600;transition:transform .3s}
+.livro:hover .livro-img{transform:translateY(-3px) rotate(-1deg)}
+.livro-img img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.livro b{font-family:var(--serif);font-size:15.5px;line-height:1.25;margin-top:12px;color:#fff}
+.livro>span:not(.livro-img){font-size:12px;color:var(--txt3);margin-top:4px}
+.livro .livro-amz{display:inline-flex;align-items:center;gap:5px;color:var(--laranja)!important;font-weight:700;font-size:12.5px!important;margin-top:8px!important}
+.livro-amz svg{width:13px;height:13px}
+.agenda-card{overflow:hidden;padding:0}
+.calendly-inline-widget{margin:0 6px}
+.carta{position:relative;padding:30px 24px 26px;text-align:left}
+.carta::before,.carta::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--laranja);opacity:.8}
+.carta::before{left:12px;top:12px;border-right:0;border-bottom:0}
+.carta::after{right:12px;bottom:12px;border-left:0;border-top:0}
+.carta-k{text-align:center;color:var(--laranja);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin:0}
+.carta-h{text-align:center;font-family:var(--serif);font-size:28px;margin:6px 0 0}
+.carta-h em{color:var(--laranja);font-style:italic}
+.carta-fio{display:block;width:44px;height:2px;background:var(--laranja);margin:12px auto 18px}
+.carta p:not(.carta-k):not(.carta-fim){font-size:14.5px;line-height:1.65;color:var(--txt2);margin:0 0 12px}
+.carta p b{color:#fff;font-weight:600}
+.carta p .lj{color:var(--laranja);font-weight:600}
+.carta blockquote{margin:18px 0 14px;padding:2px 0 2px 16px;border-left:3px solid var(--laranja);font-family:var(--serif);font-size:18px;line-height:1.45;color:#fff}
+.carta-fim{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--dourado);margin:0 0 18px}
+.carta-ass{border-top:1px solid var(--linha);padding-top:16px}
+.carta-ass img{display:block;width:190px;height:auto;margin:0 0 6px -4px;opacity:.95}
+.carta-ass b{display:block;font-size:14px}
+.carta-ass span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt3);margin-top:2px}
+.x-card{display:block;padding:0;overflow:hidden;transition:transform .25s,border-color .25s}
+.x-card:hover{transform:translateY(-2px);border-color:var(--linha-forte)}
+.x-capa{display:block;aspect-ratio:3/1;overflow:hidden;border-bottom:1px solid var(--linha)}
+.x-capa img{width:100%;height:100%;object-fit:cover;display:block}
+.x-corpo{display:block;padding:0 20px 20px}
+.x-top{display:flex;justify-content:space-between;align-items:flex-end;margin-top:-44px}
+.x-av{width:88px;height:88px;border-radius:50%;object-fit:cover;border:4px solid var(--navy-up)}
+.x-logo{width:30px;height:30px;border-radius:8px;background:#000;display:grid;place-items:center;margin-bottom:6px}
+.x-logo svg{width:15px;height:15px}
+.x-nome{display:flex;align-items:center;gap:5px;font-size:20px;font-weight:700;margin-top:10px;color:var(--laranja)}
+.x-user{display:block;font-size:13.5px;color:var(--txt3)}
+.x-bio{display:block;margin-top:12px;font-size:14.5px;line-height:1.5;color:#e6ebf1}
+.x-bio span{display:block;margin-bottom:6px}
+.x-num{display:flex;gap:18px;margin-top:8px;font-size:13.5px;color:var(--txt3)}
+.x-num b{color:#fff;font-weight:700}
 .sh-lado{display:grid;grid-template-columns:46% 1fr;gap:22px;align-items:stretch}
 .sh-info{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
 .sh-thumb{display:block}
@@ -361,7 +497,7 @@ h1{color:var(--laranja)}
     vf = next((b for b in p['blocos'] if b['tipo'] == 'video-fixo'), None)
     if vf:
         ep_js += f"montaVideo($('vfixo-video'), '{vf['id']}', {json.dumps(vf['titulo'], ensure_ascii=False)}, {vf.get('inicio', 0)});\n"
-    js_p = js.replace("fetch('data.json'", "fetch('/data.json'").replace("fetch(`assets/icons/", "fetch(`/assets/icons/")
+    js_p = js.replace("fetch('data.json'", "fetch('/data.json'").replace("fetch(`assets/icons/", "fetch(`/assets/icons/").replace("${IMG(v.imagem)}", "${IMG('/' + v.imagem)}")
     html = f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>

@@ -268,5 +268,246 @@
   "whatsapp": "5511949411878",
   "msg_consultoria": "Olá, Marcos! Vim pela sua página de links e quero minha consultoria gratuita.",
   "og": "og-marcos.jpg"
+ },
+ {
+  "slug": "daniel",
+  "nome": "Daniel Ascen",
+  "url": "https://daniel.ascencripto.com.br/",
+  "sub": "Economista, analista de criptoativos e fundador da Ascen Cripto",
+  "descricao": "Links oficiais de Daniel Ascen, economista, analista de criptoativos e fundador da Ascen Cripto: artigos, livros, Ascen Cast, newsletter e agenda.",
+  "tema": {},
+  "redes": [
+   [
+    "instagram",
+    "https://www.instagram.com/daniel.ascen/",
+    "Instagram do Daniel"
+   ],
+   [
+    "x",
+    "https://x.com/ascendani",
+    "X do Daniel"
+   ],
+   [
+    "linkedin",
+    "https://www.linkedin.com/in/daniel-ascen/",
+    "LinkedIn do Daniel"
+   ],
+   [
+    "telegram",
+    "https://t.me/ascendaniel",
+    "Telegram do Daniel"
+   ],
+   [
+    "email",
+    "mailto:daniel.ascen@ascencripto.com.br",
+    "E-mail daniel.ascen@ascencripto.com.br"
+   ]
+  ],
+  "whatsapp": "5511925712121",
+  "msg_consultoria": "Olá, Daniel! Vim pela sua página de links e quero minha consultoria gratuita.",
+  "og": "og-daniel.jpg",
+  "blocos": [
+   {
+    "tipo": "consultoria",
+    "foto": "consultoria-terno-v3.jpg",
+    "legenda": "economista e fundador da Ascen"
+   },
+   {
+    "tipo": "artigos",
+    "externos": [
+     {
+      "url": "https://www.investing.com/analysis/minskys-financial-instability-and-the-crypto-cycle-euphoria-ponzi-and-collapse-200679320",
+      "img": "investing-us.jpg",
+      "tag": "Investing USA",
+      "titulo": "Minsky's Financial Instability and the Crypto Cycle: Euphoria, Ponzi, and Collapse",
+      "data": "28/04/2026"
+     },
+     {
+      "url": "https://livecoins.com.br/fundo-do-bitcoin-aonde-os-dados-apontam-para-um-possivel-fundo-da-criptomoeda/",
+      "img": "livecoins.jpg",
+      "tag": "Livecoins",
+      "titulo": "Fundo do Bitcoin: onde os dados apontam para um possível fundo da criptomoeda?",
+      "data": "23/04/2026"
+     },
+     {
+      "url": "https://br.investing.com/analysis/o-impacto-da-inclusao-de-criptoativos-em-carteiras-diversificadas-no-brasil-200469351",
+      "img": "investing-br.jpg",
+      "tag": "Investing Brasil",
+      "titulo": "O impacto da inclusão de criptoativos em carteiras diversificadas no Brasil",
+      "data": "18/03/2026"
+     },
+     {
+      "url": "https://mises.org.br/artigos/16966/volatilidade-nao-e-defeito-das-criptomoedas-mas-um-processo-de-descoberta-de-valor/",
+      "img": "mises.jpg",
+      "tag": "Mises Brasil",
+      "titulo": "Volatilidade não é defeito das criptomoedas, mas um processo de descoberta de valor",
+      "data": "24/11/2025"
+     }
+    ],
+    "newsletter": [
+     {
+      "url": "https://ascencriptonewsletter.substack.com/p/medo-e-ganancia-no-bitcoin-o-que",
+      "img": "nl-medo-e-ganancia-no-bitcoin-o-que.jpg",
+      "tag": "Newsletter",
+      "titulo": "Medo e Ganância no Bitcoin: o que a série mostra",
+      "data": "25/11/2026"
+     },
+     {
+      "url": "https://ascencriptonewsletter.substack.com/p/bitcoin-vs-renda-fixa-no-brasil",
+      "img": "nl-bitcoin-vs-renda-fixa-no-brasil.jpg",
+      "tag": "Newsletter",
+      "titulo": "Bitcoin vs Renda Fixa no Brasil",
+      "data": "07/10/2026"
+     },
+     {
+      "url": "https://ascencriptonewsletter.substack.com/p/o-bitcoin-foi-a-destruicao-criativa",
+      "img": "nl-o-bitcoin-foi-a-destruicao-criativa.jpg",
+      "tag": "Newsletter",
+      "titulo": "O Bitcoin foi a destruição criativa; a CBDC é a tentativa de absorvê-la",
+      "data": "22/07/2026"
+     },
+     {
+      "url": "https://ascencriptonewsletter.substack.com/p/o-que-milton-friedman-diria-sobre",
+      "img": "nl-o-que-milton-friedman-diria-sobre.jpg",
+      "tag": "Newsletter",
+      "titulo": "O que Milton Friedman diria sobre o USDT",
+      "data": "10/06/2026"
+     }
+    ],
+    "canais": [
+     {
+      "k": "investing-br",
+      "url": "https://br.investing.com/members/contributors/206925788/opinion",
+      "ico": "investing.png",
+      "nome": "Investing Brasil",
+      "desc": "Análises em português"
+     },
+     {
+      "k": "investing-us",
+      "url": "https://www.investing.com/members/206925788/opinion",
+      "ico": "investing.png",
+      "nome": "Investing EUA",
+      "desc": "Análises em inglês"
+     },
+     {
+      "k": "livecoins",
+      "url": "https://livecoins.com.br/author/daniel/",
+      "ico": "livecoins.png",
+      "nome": "Livecoins",
+      "desc": "Artigos de opinião"
+     },
+     {
+      "k": "mises",
+      "url": "https://mises.org.br/artigos/author/daniel-ascen/",
+      "ico": "mises.png",
+      "nome": "Mises Brasil",
+      "desc": "Economia e criptoativos"
+     },
+     {
+      "k": "rothbard",
+      "url": "https://rothbardbrasil.com/author/daniel-ascen/",
+      "ico": "rothbard.png",
+      "nome": "Rothbard Brasil",
+      "desc": "Economia austríaca"
+     }
+    ]
+   },
+   {
+    "tipo": "livros",
+    "todos": "https://www.amazon.com.br/stores/Daniel-Ascen/author/B0G8JGLKYF/allbooks",
+    "itens": [
+     {
+      "url": "https://www.amazon.com.br/Complete-Cryptoassets-Glossary-terms-English-ebook/dp/B0D1QMXJ3Z",
+      "img": "glossary.png",
+      "titulo": "The Complete Cryptoassets Glossary",
+      "sub": "Livro · Kindle · em inglês"
+     },
+     {
+      "url": "https://www.amazon.com.br/main-cryptocurrencies-market-English-ebook/dp/B0D7KPCNW1",
+      "img": "main-cryptos.png",
+      "titulo": "The Main Cryptocurrencies on the Market",
+      "sub": "Livro · Kindle · em inglês"
+     }
+    ]
+   },
+   {
+    "tipo": "x",
+    "url": "https://x.com/ascendani",
+    "usuario": "ascendani",
+    "nome": "Daniel Ascen",
+    "avatar": "daniel-x-avatar.jpg",
+    "capa": "daniel-x-capa.jpg",
+    "bio": [
+     "🔶 Bitcoin is the answer",
+     "🧠 Economista, Analista Cripto, Empreendedor, Escritor e Filósofo",
+     "💡 Fins educativos",
+     "🎲 Fortis Fortuna Adiuvat | Alea Jacta Est"
+    ],
+    "seguindo": "1.394",
+    "seguidores": "1.667"
+   },
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/daniel-ascen/",
+    "avatar": "daniel-x-avatar.jpg",
+    "nome": "Daniel Ascen",
+    "titulo": "Fundador da Ascen Cripto | Economista | Analista de Criptoativos",
+    "local": "São Paulo - Brasil",
+    "secoes": [
+     {
+      "titulo": "Experiência",
+      "itens": [
+       {
+        "logo": "li-ascen.png",
+        "nome": "Ascen Cripto",
+        "sub": "Fundador"
+       }
+      ]
+     },
+     {
+      "titulo": "Formação",
+      "itens": [
+       {
+        "logo": "/assets/badge-256.png",
+        "nome": "Universidade Federal do Ceará (UFC)",
+        "sub": "Bacharelado em Economia"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tipo": "cast-auto"
+   },
+   {
+    "tipo": "ultimo-video"
+   },
+   {
+    "tipo": "tiktok"
+   },
+   {
+    "tipo": "newsletter"
+   },
+   {
+    "tipo": "agenda",
+    "url": "https://calendly.com/daniel-ascen",
+    "desc": "Escolha um horário livre na agenda e a reunião já fica marcada."
+   },
+   {
+    "tipo": "parceria"
+   },
+   {
+    "tipo": "ascen"
+   },
+   {
+    "tipo": "carta",
+    "paragrafos": [
+     "A <span class=\"lj\">Ascen Cripto</span> surgiu da minha atuação como <b>economista e analista de criptoativos</b>, acompanhando de perto a evolução desse mercado e os problemas que o cercam: <b>ruído</b>, <b>narrativas especulativas</b> e <b>promessas simplistas</b> que dificultam decisões racionais.",
+     "A proposta é oferecer <b>análise fundamentada</b>, contexto econômico e aplicação prática, para que pessoas e instituições se posicionem com mais critério e consciência de risco."
+    ],
+    "destaque": "Acredito fortemente na capacidade dos criptoativos de preservar a autonomia dos indivíduos em contextos onde o sistema financeiro tradicional falha ou se torna inacessível.",
+    "fim": "Estamos apenas no começo."
+   }
+  ]
  }
 ]
