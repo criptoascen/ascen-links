@@ -1,8 +1,8 @@
 {
   "video": {
-    "id": "bAL1ks9vOHE",
-    "titulo": "TEM COMO MEUS FILHOS RECEBEREM MINHAS CRIPTOS SE ACONTECER ALGUMA COISA COMIGO? | ASCEN RESPONDE #09",
-    "data": "2026-11-30T21:30:20+00:00"
+    "id": "b7v0lzb-XSE",
+    "titulo": "COMO MULTIPLICAR SEU CAPITAL COM DEFI (PASSO A PASSO PARA INICIANTES)",
+    "data": "2026-12-04T21:30:10+00:00"
   },
   "cast": [
     {
@@ -35,11 +35,11 @@
     }
   ],
   "newsletter": {
-    "titulo": "A inteligência artificial pode quebrar o Bitcoin?",
-    "resumo": "Os recentes avanços da inteligência artificial na matemática reacenderam o debate sobre a segurança da criptografia e o futuro da propriedade digital.",
-    "link": "https://ascencriptonewsletter.substack.com/p/a-inteligencia-artificial-pode-quebrar-o-bitcoin",
-    "data": "2026-12-02T11:00:46.000Z",
-    "imagem": "https://substackcdn.com/image/fetch/w_480,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F26646968-6410-47ca-bb66-7226855bec98_3780x1890.png"
+    "titulo": "Um alerta sobre computação quântica derrubou o bitcoin",
+    "resumo": "MAIS: CVM prepara fiscalização por dados para o mercado tokenizado | CFTC aperta mercados de previsão e CVM discute o varejo",
+    "link": "https://ascencriptonewsletter.substack.com/p/bitcoin-alerta-computacao-quantica-nsa",
+    "data": "2026-12-04T10:02:14.000Z",
+    "imagem": "https://substackcdn.com/image/fetch/w_480,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe59b3e55-3bbd-49f2-b3a6-97b75b4c03ae_2362x1181.png"
   },
   "research": {
     "titulo": "Tron (TRX): A Rede das Stablecoins",
@@ -47,8 +47,13 @@
     "link": "https://drive.google.com/file/d/1g75h4_12PeZWNoad8an7B1FsfXU-DysI/view",
     "imagem": "https://framerusercontent.com/images/DO3t1mkidEVMyrrvxWBlxCdI3pw.png?scale-down-to=1024"
   },
-  "atualizado": "2026-12-04T04:50:41.536Z",
+  "atualizado": "2026-12-04T23:58:21.513Z",
   "shorts": [
+    {
+      "id": "wLKwYOjyCR0",
+      "titulo": "Enquanto muita gente ainda associa o mercado cripto à especulação...",
+      "data": "2026-12-04T17:44:14+00:00"
+    },
     {
       "id": "m65o4VzTMEQ",
       "titulo": "Bitcoin: A Revolução da Internet na sua Mão",
@@ -73,11 +78,6 @@
       "id": "xTP98zdxkSc",
       "titulo": "Você Manteria Sua Carteira de Cripto Se Começasse do Zero?",
       "data": "2026-11-25T11:00:32+00:00"
-    },
-    {
-      "id": "CN8oTYWWg0w",
-      "titulo": "O que é uma Pool de Liquidez?",
-      "data": "2026-11-24T11:00:26+00:00"
     }
   ],
   "tiktok": [
