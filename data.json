@@ -6,9 +6,16 @@
   },
   "cast": [
     {
+      "id": "puaVl-W9s9w",
+      "numero": "15",
+      "tema": "EM CRIPTO DESDE 2017: O QUE REALMENTE SOBREVIVE AOS CICLOS?",
+      "convidado": "Cristian Gazzetta",
+      "data": "2026-12-02T21:30:08+00:00"
+    },
+    {
       "id": "1Bh1vuhZwhM",
       "numero": "14",
-      "tema": "TOKENIZAÇÃO NO DIA A DIA",
+      "tema": "EFICIÊNCIA NO MERCADO CRIPTO",
       "convidado": "Matheus Farias",
       "data": "2026-11-25T21:30:10+00:00"
     },
@@ -25,21 +32,14 @@
       "tema": "CRIPTO É PARA TODO MUNDO?",
       "convidado": "Otacilio Lobo e Francisco Paulo",
       "data": "2026-11-04T00:08:34+00:00"
-    },
-    {
-      "id": "kwoojn8G1iE",
-      "numero": "11",
-      "tema": "O QUE A HASHDEX ESTÁ VENDO PARA O PRÓXIMO CICLO DE ALTA?",
-      "convidado": "Guilherme Oliveira",
-      "data": "2026-10-21T22:00:07+00:00"
     }
   ],
   "newsletter": {
-    "titulo": "Justiça mais perto de acompanhar contas cripto ao vivo",
-    "resumo": "MAIS: Bitcoin caminha para o pior mês desde 2022 | Justiça manda BitPay devolver 336 bitcoins a brasileiro",
-    "link": "https://ascencriptonewsletter.substack.com/p/vigilancia-conta-cripto-tempo-real",
-    "data": "2026-11-30T18:00:12.000Z",
-    "imagem": "https://substackcdn.com/image/fetch/w_480,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F15555984-e40d-4d66-96a4-453f35f1e546_2362x1181.png"
+    "titulo": "A inteligência artificial pode quebrar o Bitcoin?",
+    "resumo": "Os recentes avanços da inteligência artificial na matemática reacenderam o debate sobre a segurança da criptografia e o futuro da propriedade digital.",
+    "link": "https://ascencriptonewsletter.substack.com/p/a-inteligencia-artificial-pode-quebrar-o-bitcoin",
+    "data": "2026-12-02T11:00:46.000Z",
+    "imagem": "https://substackcdn.com/image/fetch/w_480,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F26646968-6410-47ca-bb66-7226855bec98_3780x1890.png"
   },
   "research": {
     "titulo": "Tron (TRX): A Rede das Stablecoins",
@@ -47,8 +47,23 @@
     "link": "https://drive.google.com/file/d/1g75h4_12PeZWNoad8an7B1FsfXU-DysI/view",
     "imagem": "https://framerusercontent.com/images/DO3t1mkidEVMyrrvxWBlxCdI3pw.png?scale-down-to=1024"
   },
-  "atualizado": "2026-11-30T21:56:20.180Z",
+  "atualizado": "2026-12-04T04:50:41.536Z",
   "shorts": [
+    {
+      "id": "m65o4VzTMEQ",
+      "titulo": "Bitcoin: A Revolução da Internet na sua Mão",
+      "data": "2026-12-02T11:00:32+00:00"
+    },
+    {
+      "id": "migF4rTpgz8",
+      "titulo": "Bitcoin caiu quase 25% em novembro. Mas olha o que aconteceu no mesmo mês",
+      "data": "2026-12-01T21:41:13+00:00"
+    },
+    {
+      "id": "8Yy3sMce8zs",
+      "titulo": "Métricas de análise cripto",
+      "data": "2026-12-01T11:00:20+00:00"
+    },
     {
       "id": "BAioymiKxIs",
       "titulo": "STABLECOINS: Por Que Elas Podem Mudar o Mercado Financeiro?",
@@ -63,24 +78,21 @@
       "id": "CN8oTYWWg0w",
       "titulo": "O que é uma Pool de Liquidez?",
       "data": "2026-11-24T11:00:26+00:00"
-    },
-    {
-      "id": "22TY47vqcU4",
-      "titulo": "Como o Bitcoin Pode SALVAR VIDAS de Verdade?",
-      "data": "2026-11-23T13:02:40+00:00"
-    },
-    {
-      "id": "9RpibppBwV0",
-      "titulo": "Bitcoin: O Fim do Dinheiro Estatal Revelado!",
-      "data": "2026-11-22T14:12:53+00:00"
-    },
-    {
-      "id": "JZ9P8TX6Z2I",
-      "titulo": "99% dos Traders Falham: A Verdade Revelada",
-      "data": "2026-11-21T20:59:45+00:00"
     }
   ],
   "tiktok": [
+    {
+      "id": "7714706770026941717",
+      "titulo": "Bitcoin: A Revolução da Internet na sua Mão",
+      "data": "2026-12-02T14:02:22.000Z",
+      "imagem": "assets/tt/7714706770026941717.jpg"
+    },
+    {
+      "id": "7714450739271159047",
+      "titulo": "Bitcoin caiu quase 25% em novembro. Mas olha o que aconteceu no mesmo mês Em novembro, o Bitcoin teve o pior mês desde junho de 2022. Mas, no mesmo mês, Itaú, Bradesco, Banco do Brasil, BTG e XP entraram na lista de quem pode oferecer cripto no Brasil, e DBS e JPMorgan conectaram suas redes de blockchain pra movimentar dólares tokenizados 24 horas por dia. Nesse vídeo eu explico por que preço e adoção nem sempre andam juntos e o que isso mostra sobre o futuro do mercado. Conteúdo educativo, sem recomendação de compra ou venda. E você: acha que a entrada dos bancos muda o jogo do cripto no Brasil? Escreve aqui nos comentários 👇 - 🔔 Me segue pra acompanhar as principais notícias e atualizações do mercado cripto toda semana, sem enrolação e sem economês.",
+      "data": "2026-12-01T21:28:51.000Z",
+      "imagem": "assets/tt/7714450739271159047.jpg"
+    },
     {
       "id": "7713949108389547285",
       "titulo": "STABLECOINS: Por Que Elas Podem Mudar o Mercado Financeiro?",
@@ -116,18 +128,6 @@
       "titulo": "Bitcoin: de rejeitado a reserva de valor! Investidores e grandes grupos agora diversificam seu patrimônio com ele. A revolução cripto chegou!",
       "data": "2026-11-19T14:15:15.000Z",
       "imagem": "assets/tt/7709885982274833672.jpg"
-    },
-    {
-      "id": "7709511571378130196",
-      "titulo": "Você Manteria Sua Carteira de Cripto Se Começasse do Zero?",
-      "data": "2026-11-18T14:02:21.000Z",
-      "imagem": "assets/tt/7709511571378130196.jpg"
-    },
-    {
-      "id": "7709246614963064065",
-      "titulo": "Criptomoedas voláteis? Operar ativos de baixo valor pode ser viciante. Aprenda a se posicionar com gestão de risco.",
-      "data": "2026-11-17T20:54:11.000Z",
-      "imagem": "assets/tt/7709246614963064065.jpg"
     }
   ]
 }
