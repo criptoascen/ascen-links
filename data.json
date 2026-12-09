@@ -35,11 +35,11 @@
     }
   ],
   "newsletter": {
-    "titulo": "Dois anos de Ascen Cripto Newsletter (e uma carta)",
-    "resumo": "Os fatos que marcaram o mercado cripto desde dezembro de 2024, os números da newsletter e uma carta do fundador",
-    "link": "https://ascencriptonewsletter.substack.com/p/dois-anos-de-ascen-cripto-newsletter",
-    "data": "2026-12-06T11:02:29.000Z",
-    "imagem": "https://substackcdn.com/image/fetch/w_480,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff7abf091-551d-4dda-bccc-b872110e04f4_1600x800.png"
+    "titulo": "O bitcoin perdeu quase um terço em três dias",
+    "resumo": "MAIS: Plano pós-quântico do Bitcoin ganha apoio da BlackRock | MB reabre saques e BC fixa espera de 24 horas | EUA abrem caminho para cripto no 401(k)",
+    "link": "https://ascencriptonewsletter.substack.com/p/bitcoin-41-mil-queda-criptografia-ia",
+    "data": "2026-12-08T21:26:29.000Z",
+    "imagem": "https://substackcdn.com/image/fetch/w_480,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6cfc372b-f754-414f-96f8-7a71210f09ad_2362x1181.png"
   },
   "research": {
     "titulo": "Tron (TRX): A Rede das Stablecoins",
@@ -47,8 +47,13 @@
     "link": "https://drive.google.com/file/d/1g75h4_12PeZWNoad8an7B1FsfXU-DysI/view",
     "imagem": "https://framerusercontent.com/images/DO3t1mkidEVMyrrvxWBlxCdI3pw.png?scale-down-to=1024"
   },
-  "atualizado": "2026-12-09T02:46:31.941Z",
+  "atualizado": "2026-12-09T17:00:49.187Z",
   "shorts": [
+    {
+      "id": "LvcNHl6w9OM",
+      "titulo": "Tokenização: O setor que revoluciona o mercado",
+      "data": "2026-12-09T11:00:02+00:00"
+    },
     {
       "id": "fM9nbVvf4I4",
       "titulo": "Bitcoin caiu cerca de 30% em poucos dias. O que realmente aconteceu?",
@@ -73,14 +78,15 @@
       "id": "8-TOXiWhSok",
       "titulo": "ETFs de Bitcoin e Cripto São IMPORTANTES?",
       "data": "2026-12-07T13:02:55+00:00"
-    },
-    {
-      "id": "wLKwYOjyCR0",
-      "titulo": "Enquanto muita gente ainda associa o mercado cripto à especulação...",
-      "data": "2026-12-04T17:44:14+00:00"
     }
   ],
   "tiktok": [
+    {
+      "id": "7717304354528709909",
+      "titulo": "Tokenização: O setor que revoluciona o mercado",
+      "data": "2026-12-09T14:02:20.000Z",
+      "imagem": "assets/tt/7717304354528709909.jpg"
+    },
     {
       "id": "7716546746767183124",
       "titulo": "ETFs de Bitcoin e Cripto São IMPORTANTES?",
@@ -122,12 +128,6 @@
       "titulo": "Bitcoin questiona o dogma do dinheiro estatal. Será que existe alternativa?",
       "data": "2026-11-22T14:09:21.000Z",
       "imagem": "assets/tt/7710997715513101574.jpg"
-    },
-    {
-      "id": "7710732587227942150",
-      "titulo": "A maioria dos traders falha. A ideia de ser \"só trader\" exclui muito mais do que adiciona.",
-      "data": "2026-11-21T21:00:31.000Z",
-      "imagem": "assets/tt/7710732587227942150.jpg"
     }
   ]
 }
