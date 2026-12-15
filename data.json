@@ -35,11 +35,11 @@
     }
   ],
   "newsletter": {
-    "titulo": "O MB disse que não houve vazamento. Agora admite",
-    "resumo": "MAIS: Senado adia segregação e Câmara ouve críticas ao BC | Fed sobe juros e bitcoin devolve a alta | Google e Coinbase aceleram corrida pós-quântica",
-    "link": "https://ascencriptonewsletter.substack.com/p/mercado-bitcoin-vazamento-dados-clientes",
-    "data": "2026-12-11T10:30:34.000Z",
-    "imagem": "https://substackcdn.com/image/fetch/w_480,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F89622e43-683c-4c79-8f86-1741c6506bfc_2362x1181.png"
+    "titulo": "A Europa decidiu criar o seu dinheiro digital oficial",
+    "resumo": "MAIS: Projeto quer tirar stablecoins da lista de ativos virtuais | CVM suspende oferta do token VEREM | Falha em app antigo da Ledger expõe chaves Taproot",
+    "link": "https://ascencriptonewsletter.substack.com/p/euro-digital-cbdc-piloto-2027",
+    "data": "2026-12-14T10:30:32.000Z",
+    "imagem": "https://substackcdn.com/image/fetch/w_480,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe21066ec-5d5e-4faf-b034-314bc7075636_2362x1181.png"
   },
   "research": {
     "titulo": "Tron (TRX): A Rede das Stablecoins",
@@ -47,8 +47,13 @@
     "link": "https://drive.google.com/file/d/1g75h4_12PeZWNoad8an7B1FsfXU-DysI/view",
     "imagem": "https://framerusercontent.com/images/DO3t1mkidEVMyrrvxWBlxCdI3pw.png?scale-down-to=1024"
   },
-  "atualizado": "2026-12-14T22:57:45.489Z",
+  "atualizado": "2026-12-15T16:52:39.697Z",
   "shorts": [
+    {
+      "id": "EKvB4danMWw",
+      "titulo": "O mercado cripto dominará o mercado tradicional",
+      "data": "2026-12-15T11:00:24+00:00"
+    },
     {
       "id": "Dezqj8VvHy8",
       "titulo": "⏳ MÁQUINA DO TEMPO CRIPTO | 30/07/2015: nasce a Ethereum, a \"máquina de venda automática\".",
@@ -73,11 +78,6 @@
       "id": "fM9nbVvf4I4",
       "titulo": "Bitcoin caiu cerca de 30% em poucos dias. O que realmente aconteceu?",
       "data": "2026-12-08T21:14:28+00:00"
-    },
-    {
-      "id": "dDdjsu7Tj1o",
-      "titulo": "O Bitcoin já foi declarado morto mais de 400 vezes.",
-      "data": "2026-12-08T19:34:46+00:00"
     }
   ],
   "tiktok": [
