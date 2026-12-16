@@ -47,8 +47,13 @@
     "link": "https://drive.google.com/file/d/1g75h4_12PeZWNoad8an7B1FsfXU-DysI/view",
     "imagem": "https://framerusercontent.com/images/DO3t1mkidEVMyrrvxWBlxCdI3pw.png?scale-down-to=1024"
   },
-  "atualizado": "2026-12-15T16:52:39.697Z",
+  "atualizado": "2026-12-16T19:00:07.890Z",
   "shorts": [
+    {
+      "id": "wQ4jAcpFg3E",
+      "titulo": "SEGURANÇA CRIPTO - O BÁSICO QUE SALVA SUA GRANA!",
+      "data": "2026-12-16T11:00:09+00:00"
+    },
     {
       "id": "EKvB4danMWw",
       "titulo": "O mercado cripto dominará o mercado tradicional",
@@ -73,14 +78,15 @@
       "id": "LvcNHl6w9OM",
       "titulo": "Tokenização: O setor que revoluciona o mercado",
       "data": "2026-12-09T11:00:02+00:00"
-    },
-    {
-      "id": "fM9nbVvf4I4",
-      "titulo": "Bitcoin caiu cerca de 30% em poucos dias. O que realmente aconteceu?",
-      "data": "2026-12-08T21:14:28+00:00"
     }
   ],
   "tiktok": [
+    {
+      "id": "7719902272767003924",
+      "titulo": "SEGURANÇA CRIPTO - O BÁSICO QUE SALVA SUA GRANA!",
+      "data": "2026-12-16T14:03:35.000Z",
+      "imagem": "assets/tt/7719902272767003924.jpg"
+    },
     {
       "id": "7719268843259956501",
       "titulo": "MÁQUINA DO TEMPO CRIPTO | 30/07/2015: nasce a Ethereum, a \"máquina de venda automática\" do mundo cripto. E se uma máquina de venda automática pudesse vender qualquer coisa, sem ninguém no balcão? É uma boa forma de entender a Ethereum. 📌 A linha do tempo: * Nov/2013: Vitalik Buterin, então com 19 anos, compartilha o whitepaper da Ethereum. * Jul–set/2014: venda pública de ether por bitcoin (mais de 31 mil BTC, ~US$ 18 milhões na época). * 30/07/2015: a rede entra no ar na versão Frontier O Bitcoin foi criado pra enviar valor de pessoa pra pessoa. A Ethereum propôs algo maior: uma rede onde qualquer pessoa pode publicar programas, os contratos inteligentes, que rodam sozinhos, exatamente como foram escritos. Funciona como a máquina de venda: você põe a moeda, aperta o botão e o produto sai. A regra está no código. A Frontier era uma versão simples, feita pra desenvolvedores: um território novo. E o que se construiu sobre ela? Stablecoins, aplicativos financeiros sem banco (o DeFi) e versões digitais de ativos do mundo real: a tokenização. Hoje, a Ethereum hospeda cerca de 48% das stablecoins e entre 41% e 47% dos ativos do mundo real tokenizados, segundo medições de outubro de 2026 (os números variam por fonte), e grandes gestoras já tokenizam fundos nela. Tudo isso começou com uma ideia ousada e uma equipe de cofundadores. A tecnologia segue evoluindo, mas lembre: criptomoedas envolvem risco. Isso é história, não recomendação de investimento. 🎬 As cenas ilustrativas foram criadas com IA. As capturas e notícias mostradas são reais, com a fonte creditada: ethereum.org, Ethereum Foundation (30/07/2015) e Crypto Briefing.",
@@ -122,12 +128,6 @@
       "titulo": "Bitcoin caiu quase 25% em novembro. Mas olha o que aconteceu no mesmo mês Em novembro, o Bitcoin teve o pior mês desde junho de 2022. Mas, no mesmo mês, Itaú, Bradesco, Banco do Brasil, BTG e XP entraram na lista de quem pode oferecer cripto no Brasil, e DBS e JPMorgan conectaram suas redes de blockchain pra movimentar dólares tokenizados 24 horas por dia. Nesse vídeo eu explico por que preço e adoção nem sempre andam juntos e o que isso mostra sobre o futuro do mercado. Conteúdo educativo, sem recomendação de compra ou venda. E você: acha que a entrada dos bancos muda o jogo do cripto no Brasil? Escreve aqui nos comentários 👇 - 🔔 Me segue pra acompanhar as principais notícias e atualizações do mercado cripto toda semana, sem enrolação e sem economês.",
       "data": "2026-12-01T21:28:51.000Z",
       "imagem": "assets/tt/7714450739271159047.jpg"
-    },
-    {
-      "id": "7713949108389547285",
-      "titulo": "STABLECOINS: Por Que Elas Podem Mudar o Mercado Financeiro?",
-      "data": "2026-11-30T13:02:16.000Z",
-      "imagem": "assets/tt/7713949108389547285.jpg"
     }
   ]
 }
