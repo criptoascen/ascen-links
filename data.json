@@ -35,11 +35,11 @@
     }
   ],
   "newsletter": {
-    "titulo": "Sua cripto pode ficar fora da falência da corretora",
-    "resumo": "MAIS: BC vai receber dados de quem tem US$ 10 mil em cripto | Ethereum relata ataque mais grave à criptografia | Roubos de cripto batem recorde",
-    "link": "https://ascencriptonewsletter.substack.com/p/senado-segregacao-patrimonial-corretora-cripto",
-    "data": "2026-12-18T10:30:37.000Z",
-    "imagem": "https://substackcdn.com/image/fetch/w_480,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8077a0c5-41ef-4419-99fb-d9de735f7359_2362x1181.png"
+    "titulo": "O que pode fazer a sua corretora cripto perder a licença",
+    "resumo": "MAIS: Rastro de bets ilegais chega a empresas de cripto | Devs do Bitcoin se dividem sobre defesa quântica | Zcash ativa proteção quântica",
+    "link": "https://ascencriptonewsletter.substack.com/p/corretora-cripto-perder-licenca-banco-central",
+    "data": "2026-12-21T07:56:55.000Z",
+    "imagem": "https://substackcdn.com/image/fetch/w_480,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F818ef14a-2d0e-476e-8284-04884c2094ee_2362x1181.png"
   },
   "research": {
     "titulo": "Tron (TRX): A Rede das Stablecoins",
@@ -47,8 +47,13 @@
     "link": "https://drive.google.com/file/d/1g75h4_12PeZWNoad8an7B1FsfXU-DysI/view",
     "imagem": "https://framerusercontent.com/images/DO3t1mkidEVMyrrvxWBlxCdI3pw.png?scale-down-to=1024"
   },
-  "atualizado": "2026-12-18T18:13:06.250Z",
+  "atualizado": "2026-12-21T19:14:35.751Z",
   "shorts": [
+    {
+      "id": "keiNdmb5-no",
+      "titulo": "BITCOIN APENAS é EFICIENTE?",
+      "data": "2026-12-21T13:02:47+00:00"
+    },
     {
       "id": "wQ4jAcpFg3E",
       "titulo": "SEGURANÇA CRIPTO - O BÁSICO QUE SALVA SUA GRANA!",
@@ -73,14 +78,15 @@
       "id": "7BR5-MkMOAY",
       "titulo": "Como o Estudo e a Leitura Transformaram a minha vida",
       "data": "2026-12-14T14:05:11+00:00"
-    },
-    {
-      "id": "LvcNHl6w9OM",
-      "titulo": "Tokenização: O setor que revoluciona o mercado",
-      "data": "2026-12-09T11:00:02+00:00"
     }
   ],
   "tiktok": [
+    {
+      "id": "7721741916450065670",
+      "titulo": "BITCOIN APENAS é EFICIENTE?",
+      "data": "2026-12-21T13:02:20.000Z",
+      "imagem": "assets/tt/7721741916450065670.jpg"
+    },
     {
       "id": "7719902272767003924",
       "titulo": "SEGURANÇA CRIPTO - O BÁSICO QUE SALVA SUA GRANA!",
@@ -122,12 +128,6 @@
       "titulo": "Bitcoin: A Revolução da Internet na sua Mão",
       "data": "2026-12-02T14:02:22.000Z",
       "imagem": "assets/tt/7714706770026941717.jpg"
-    },
-    {
-      "id": "7714450739271159047",
-      "titulo": "Bitcoin caiu quase 25% em novembro. Mas olha o que aconteceu no mesmo mês Em novembro, o Bitcoin teve o pior mês desde junho de 2022. Mas, no mesmo mês, Itaú, Bradesco, Banco do Brasil, BTG e XP entraram na lista de quem pode oferecer cripto no Brasil, e DBS e JPMorgan conectaram suas redes de blockchain pra movimentar dólares tokenizados 24 horas por dia. Nesse vídeo eu explico por que preço e adoção nem sempre andam juntos e o que isso mostra sobre o futuro do mercado. Conteúdo educativo, sem recomendação de compra ou venda. E você: acha que a entrada dos bancos muda o jogo do cripto no Brasil? Escreve aqui nos comentários 👇 - 🔔 Me segue pra acompanhar as principais notícias e atualizações do mercado cripto toda semana, sem enrolação e sem economês.",
-      "data": "2026-12-01T21:28:51.000Z",
-      "imagem": "assets/tt/7714450739271159047.jpg"
     }
   ]
 }
