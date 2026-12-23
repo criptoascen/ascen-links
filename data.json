@@ -47,8 +47,13 @@
     "link": "https://drive.google.com/file/d/1g75h4_12PeZWNoad8an7B1FsfXU-DysI/view",
     "imagem": "https://framerusercontent.com/images/DO3t1mkidEVMyrrvxWBlxCdI3pw.png?scale-down-to=1024"
   },
-  "atualizado": "2026-12-22T16:58:36.657Z",
+  "atualizado": "2026-12-23T17:58:36.332Z",
   "shorts": [
+    {
+      "id": "Do6G-8bonE8",
+      "titulo": "Bitcoin: A Revolução do Dinheiro que Cabe na Sua Cabeça",
+      "data": "2026-12-23T11:00:06+00:00"
+    },
     {
       "id": "12uN2vq4KkY",
       "titulo": "Fraude no mercado cripto",
@@ -73,14 +78,15 @@
       "id": "Dezqj8VvHy8",
       "titulo": "⏳ MÁQUINA DO TEMPO CRIPTO | 30/07/2015: nasce a Ethereum, a \"máquina de venda automática\".",
       "data": "2026-12-14T20:58:06+00:00"
-    },
-    {
-      "id": "wCIHY3P6ysw",
-      "titulo": "Entre o desespero de quem vende e a euforia de quem compra...",
-      "data": "2026-12-14T20:27:35+00:00"
     }
   ],
   "tiktok": [
+    {
+      "id": "7722499870313123092",
+      "titulo": "Bitcoin: A Revolução do Dinheiro que Cabe na Sua Cabeça",
+      "data": "2026-12-23T14:03:35.000Z",
+      "imagem": "assets/tt/7722499870313123092.jpg"
+    },
     {
       "id": "7721741916450065670",
       "titulo": "BITCOIN APENAS é EFICIENTE?",
@@ -122,12 +128,6 @@
       "titulo": "ETFs de Bitcoin e Cripto São IMPORTANTES?",
       "data": "2026-12-07T13:02:25.000Z",
       "imagem": "assets/tt/7716546746767183124.jpg"
-    },
-    {
-      "id": "7714706770026941717",
-      "titulo": "Bitcoin: A Revolução da Internet na sua Mão",
-      "data": "2026-12-02T14:02:22.000Z",
-      "imagem": "assets/tt/7714706770026941717.jpg"
     }
   ]
 }
