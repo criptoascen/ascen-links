@@ -306,7 +306,8 @@
   "whatsapp": "5511925712121",
   "msg_consultoria": "Olá, Daniel! Vim pela sua página de links e quero minha consultoria gratuita.",
   "og": "og-daniel-v2.jpg",
-    "foto": "team/daniel-v2.jpg",
+  "foto": "team/daniel-v2.jpg",
+  "newsletter_url": "https://news.ascencripto.com.br/",
   "blocos": [
    {
     "tipo": "consultoria",
@@ -318,9 +319,9 @@
     "usuario": "daniel.ascen",
     "avatar": "daniel-avatar.jpg",
     "nome_ig": "Daniel Ascen",
-    "posts": "71",
-    "seguidores": "3.900",
-    "seguindo": "1.986",
+    "posts": "73",
+    "seguidores": "4.211",
+    "seguindo": "1.993",
     "categoria": "",
     "bio": [
      "🟠 Fundador da <span style=\"color:#8AB4F8\">@ascen.cripto</span>",
@@ -447,12 +448,26 @@
        {
         "logo": "li-ascen-cripto.png",
         "nome": "Ascen Cripto",
-        "sub": "Fundador"
+        "sub": "Fundador",
+        "atual": true
        },
        {
         "logo": "li-investing.png",
         "nome": "Investing.com",
-        "sub": "Colunista"
+        "sub": "Colunista",
+        "atual": true
+       },
+       {
+        "logo": "li-weex.png",
+        "nome": "WEEX",
+        "sub": "Host e Apresentador",
+        "atual": true
+       },
+       {
+        "logo": "li-techcripto.png",
+        "nome": "TechCripto",
+        "sub": "Colunista",
+        "atual": true
        },
        {
         "logo": "li-livecoins.png",
@@ -485,7 +500,7 @@
         "sub": "Equipe de pesquisa"
        }
       ],
-      "mostrar": 2
+      "mostrar": 4
      },
      {
       "titulo": "Formação",
@@ -498,7 +513,7 @@
       ]
      }
     ],
-    "seguidores": "+14 mil"
+    "seguidores": "+15 mil"
    },
    {
     "tipo": "x",
@@ -508,8 +523,8 @@
     "avatar": "daniel-x-avatar.jpg",
     "capa": "daniel-x-capa.jpg",
     "bio": [],
-    "seguindo": "1.394",
-    "seguidores": "1.667"
+    "seguindo": "1.375",
+    "seguidores": "1.655"
    },
    {
     "tipo": "newsletter"
@@ -592,9 +607,16 @@
       "desc": "Análises em inglês"
      },
      {
+      "k": "techcripto",
+      "url": "https://techcripto.com/autor/daniel-ascen/",
+      "ico": "techcripto.png",
+      "nome": "TechCripto",
+      "desc": "Coluna de opinião"
+     },
+     {
       "k": "livecoins",
       "url": "https://livecoins.com.br/author/daniel/",
-      "ico": "livecoins.png",
+      "ico": "livecoins-v2.png",
       "nome": "Livecoins",
       "desc": "Artigos de opinião"
      },

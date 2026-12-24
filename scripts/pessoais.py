@@ -111,7 +111,8 @@ def pagina(p):
                 logo = i['logo'] if i['logo'].startswith('/') else '/assets/ig-perfil/' + i['logo']
                 data = f'<span class="li-data">{i["data"]}</span>' if i.get('data') else ''
                 cls = 'li-item li-dest' if i.get('destaque') else 'li-item'
-                return f'<span class="{cls}"><img class="li-logo" src="{logo}" alt="" width="40" height="40" loading="lazy"><span class="li-txt"><b>{i["nome"]}</b><span>{i["sub"]}</span>{data}</span></span>'
+                selo = '<em class="li-atual">Atual</em>' if i.get('atual') else ''
+                return f'<span class="{cls}"><img class="li-logo" src="{logo}" alt="" width="40" height="40" loading="lazy"><span class="li-txt"><b>{i["nome"]}{selo}</b><span>{i["sub"]}</span>{data}</span></span>'
             def _li_sec(sec):
                 its = sec['itens']; lim = sec.get('mostrar', len(its))
                 vis = ''.join(_li_item(i) for i in its[:lim])
@@ -305,7 +306,7 @@ document.getElementById('ag-dias').innerHTML=o;}}catch(e){{}}}})();
             blocos.append(f'''<section id="sec-news" class="rv">
   <div class="olho">Newsletter da Ascen</div>
   <div class="card">
-    <a class="news" id="news-link" data-k="news-ultima" href="https://ascencriptonewsletter.substack.com/?{utm}" target="_blank" rel="noopener">
+    <a class="news" id="news-link" data-k="news-ultima" href="{p.get('newsletter_url', 'https://ascencriptonewsletter.substack.com/')}?{utm}" target="_blank" rel="noopener">
       <img class="capa" id="news-capa" alt="">
       <span><span class="kicker" id="news-data">Última edição</span><h3 id="news-tit" style="margin-top:3px">Ascen Cripto Newsletter</h3></span>
     </a>
@@ -517,6 +518,7 @@ h1{color:var(--laranja)}
 .li-txt{display:block;font-size:12px;line-height:1.35;color:var(--txt2);min-width:0}
 .li-txt b{display:block;color:#fff;font-size:13.5px;font-weight:600}
 .li-txt span{display:block}
+.li-atual{display:inline-block;margin-left:7px;padding:2px 7px;border-radius:99px;background:rgba(46,139,87,.2);border:1px solid rgba(95,201,140,.45);color:#8FE0B0;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;vertical-align:1.5px;white-space:nowrap}
 .li-data{font-size:12px;opacity:.8;margin-top:1px}
 .ig-card{display:block;position:relative;padding:22px 20px 20px;overflow:hidden;transition:border-color .25s,transform .25s}
 .ig-card::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(214,41,118,.22),rgba(150,47,191,.10) 45%,transparent 70%);pointer-events:none}
