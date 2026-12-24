@@ -47,8 +47,13 @@
     "link": "https://drive.google.com/file/d/1g75h4_12PeZWNoad8an7B1FsfXU-DysI/view",
     "imagem": "https://framerusercontent.com/images/DO3t1mkidEVMyrrvxWBlxCdI3pw.png?scale-down-to=1024"
   },
-  "atualizado": "2026-12-23T23:15:51.744Z",
+  "atualizado": "2026-12-24T18:58:05.296Z",
   "shorts": [
+    {
+      "id": "qbWLjgw_NXM",
+      "titulo": "Cartas de um Diabo a seu Aprendiz: Livro que Faz Pensar",
+      "data": "2026-12-24T14:00:37+00:00"
+    },
     {
       "id": "Do6G-8bonE8",
       "titulo": "Bitcoin: A Revolução do Dinheiro que Cabe na Sua Cabeça",
@@ -73,14 +78,15 @@
       "id": "EKvB4danMWw",
       "titulo": "O mercado cripto dominará o mercado tradicional",
       "data": "2026-12-15T11:00:24+00:00"
-    },
-    {
-      "id": "Dezqj8VvHy8",
-      "titulo": "⏳ MÁQUINA DO TEMPO CRIPTO | 30/07/2015: nasce a Ethereum, a \"máquina de venda automática\".",
-      "data": "2026-12-14T20:58:06+00:00"
     }
   ],
   "tiktok": [
+    {
+      "id": "7722870875954957569",
+      "titulo": "Cartas de um Diabo a seu Aprendiz: Livro que Faz Pensar",
+      "data": "2026-12-24T14:03:16.000Z",
+      "imagem": "assets/tt/7722870875954957569.jpg"
+    },
     {
       "id": "7722499870313123092",
       "titulo": "Bitcoin: A Revolução do Dinheiro que Cabe na Sua Cabeça",
@@ -122,12 +128,6 @@
       "titulo": "Tokenização: O setor que revoluciona o mercado",
       "data": "2026-12-09T14:02:20.000Z",
       "imagem": "assets/tt/7717304354528709909.jpg"
-    },
-    {
-      "id": "7716546746767183124",
-      "titulo": "ETFs de Bitcoin e Cripto São IMPORTANTES?",
-      "data": "2026-12-07T13:02:25.000Z",
-      "imagem": "assets/tt/7716546746767183124.jpg"
     }
   ]
 }
