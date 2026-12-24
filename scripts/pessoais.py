@@ -65,7 +65,7 @@ def pagina(p):
     wa = f"https://wa.me/{p['whatsapp']}" if p.get('whatsapp') else 'https://wa.me/message/5CR5RNL3K3BZD1'
     wa_consult = wa + ('?text=' + urllib.parse.quote(p['msg_consultoria']) if p.get('whatsapp') else '')
     lista = list(p['redes'])
-    lista.insert(0, ['whatsapp', wa, f"WhatsApp de {p['nome'].split()[0]}"])
+    if not p.get('sem_whatsapp'): lista.insert(0, ['whatsapp', wa, f"WhatsApp de {p['nome'].split()[0]}"])
     # e-mail logo depois do WhatsApp
     lista.sort(key=lambda r: {'whatsapp': 0, 'email': 1}.get(r[0], 2))
     redes = ''.join(ico_link(f"rede-{k}", h, r, k) for k, h, r in lista)
@@ -78,7 +78,7 @@ def pagina(p):
   <div class="olho" style="margin:0 0 12px">Consultoria gratuita</div>
   <h2>Uma conversa sobre o seu portfólio, <em>sem&nbsp;custo.</em></h2>
   <p class="p">Cerca de 45 minutos com a Ascen para entender seus objetivos, seu perfil de risco e o que pode ser melhor estruturado na sua carteira.</p>
-  <a class="btn btn-1 brilho" data-k="destaque-consultoria-whatsapp" href="{wa_consult}" target="_blank" rel="noopener">Quero minha consultoria gratuita {SETA}</a>
+  <a class="btn btn-1 brilho" data-k="{'destaque-consultoria' if b.get('url') else 'destaque-consultoria-whatsapp'}" href="{b['url'] + '?' + utm + '&utm_content=destaque' if b.get('url') else wa_consult}" target="_blank" rel="noopener">Quero minha consultoria gratuita {SETA}</a>
 </div>''')
         elif t == 'produto':
             blocos.append(f'''<section class="rv">
@@ -196,6 +196,18 @@ def pagina(p):
   <h3 class="art-sub">Artigos especiais na <em>newsletter</em></h3>
   <div class="art-grade">{nl}</div>
   <div class="card pad canais"><p class="kicker">Todos os artigos</p>{canais}</div>
+</section>''')
+        elif t == 'publicacoes':
+            def _pub(i, n):
+                miolo = f'<span class="pub-ano">{i["ano"]}</span><span><b>{i["titulo"]}</b><span>{i["desc"]}</span></span>'
+                if not i.get('url'):
+                    return f'<span class="canal pub">{miolo}</span>'
+                return f'<a class="canal pub" data-k="pub-{n}" href="{i["url"]}" target="_blank" rel="noopener">{miolo}<span class="seta">→</span></a>'
+            itens = ''.join(_pub(i, n + 1) for n, i in enumerate(b['itens']))
+            perfis = ''.join(f'<a class="btn btn-2" data-k="pub-{k}" href="{h}" target="_blank" rel="noopener">{r}</a>' for k, r, h in b['perfis'])
+            blocos.append(f'''<section class="rv">
+  <div class="olho">Publicações acadêmicas</div>
+  <div class="card pad canais">{itens}<div class="pub-perfis">{perfis}</div></div>
 </section>''')
         elif t == 'livros':
             lv = ''.join(f'<a class="livro" data-k="livro-{n + 1}" href="{l["url"]}" target="_blank" rel="noopener"><span class="livro-img"><img src="/assets/livros/{l["img"]}" alt="{l["titulo"]}" loading="lazy"></span><b>{l["titulo"]}</b><span>{l["sub"]}</span><span class="livro-amz">Ver na Amazon {SETA}</span></a>' for n, l in enumerate(b['itens']))
@@ -402,6 +414,11 @@ h1{color:var(--laranja)}
 .canal b{display:block;font-size:14.5px;font-weight:600}
 .canal span span{display:block;font-size:12.5px;color:var(--txt3)}
 .canal .seta{color:var(--laranja)}
+.pub{align-items:flex-start}
+.pub b{line-height:1.35}
+.pub>span.pub-ano{flex:0 0 42px;color:var(--dourado);font-size:13px;font-weight:700;padding-top:1px}
+.pub-perfis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.pub-perfis .btn{width:100%}
 .livros{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .livro{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
 .livro-img{display:block;width:100%;aspect-ratio:344/600;transition:transform .3s}

@@ -79,6 +79,16 @@
     },
     {
       "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "francisco.ascencripto.com.br"
+        }
+      ],
+      "destination": "/p/francisco"
+    },
+    {
+      "source": "/",
       "destination": "/ascen"
     }
   ]

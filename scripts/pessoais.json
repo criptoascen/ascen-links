@@ -683,5 +683,164 @@
     "fim": "Estamos apenas no começo."
    }
   ]
- }
+ },
+{
+ "slug": "francisco",
+ "nome": "Francisco Paulo",
+ "url": "https://francisco.ascencripto.com.br/",
+ "sub": "Analista quantitativo da Ascen Cripto e doutor em Economia",
+ "descricao": "Links oficiais de Francisco Paulo, analista quantitativo da Ascen Cripto e doutor em Economia: publicações acadêmicas, LinkedIn, Ascen Cast e newsletter.",
+ "tema": {},
+ "redes": [
+  [
+   "email",
+   "mailto:franciscopaulo.alves@uece.br",
+   "E-mail franciscopaulo.alves@uece.br"
+  ],
+  [
+   "linkedin",
+   "https://www.linkedin.com/in/francisco-paulo-alves-de-oliveira-filho-b9ba3b43a/",
+   "LinkedIn do Francisco"
+  ],
+  [
+   "instagram",
+   "https://www.instagram.com/fcopaulofilho/",
+   "Instagram do Francisco"
+  ],
+  [
+   "lattes",
+   "http://lattes.cnpq.br/4621567087056924",
+   "Currículo Lattes do Francisco"
+  ],
+  [
+   "orcid",
+   "https://orcid.org/0000-0003-0781-4990",
+   "ORCID do Francisco"
+  ]
+ ],
+ "sem_whatsapp": true,
+ "foto": "team/francisco-v2.jpg",
+ "og": "og-francisco.jpg",
+ "newsletter_url": "https://news.ascencripto.com.br/",
+ "blocos": [
+  {
+   "tipo": "consultoria",
+   "foto": "consultoria-francisco.jpg",
+   "legenda": "analista quantitativo da Ascen",
+   "url": "https://consultoriagratuita.ascencripto.com.br/"
+  },
+  {
+   "tipo": "linkedin",
+   "url": "https://www.linkedin.com/in/francisco-paulo-alves-de-oliveira-filho-b9ba3b43a/",
+   "avatar": "francisco-li-avatar.jpg",
+   "nome": "Francisco Paulo",
+   "titulo": "Analista quantitativo na Ascen Cripto | Professor de Economia e Finanças | Econometria",
+   "local": "Fortaleza, Ceará - Brasil",
+   "secoes": [
+    {
+     "titulo": "Experiência",
+     "itens": [
+      {
+       "logo": "li-ascen-cripto.png",
+       "nome": "Ascen Cripto",
+       "sub": "Analista quantitativo",
+       "atual": true
+      },
+      {
+       "logo": "li-uece.png",
+       "nome": "UECE",
+       "sub": "Professor temporário",
+       "atual": true
+      },
+      {
+       "logo": "li-ufc.png",
+       "nome": "UFC",
+       "sub": "Professor substituto"
+      },
+      {
+       "logo": "li-empresa.png",
+       "nome": "MJ Indústria",
+       "sub": "Consultor de inteligência de mercado"
+      }
+     ]
+    },
+    {
+     "titulo": "Formação",
+     "itens": [
+      {
+       "logo": "li-ufc.png",
+       "nome": "Doutorado em Economia",
+       "sub": "Universidade Federal do Ceará (UFC)"
+      },
+      {
+       "logo": "li-ufc.png",
+       "nome": "Mestrado em Economia",
+       "sub": "Universidade Federal do Ceará (UFC)"
+      },
+      {
+       "logo": "li-ufc.png",
+       "nome": "Graduação em Finanças",
+       "sub": "Universidade Federal do Ceará (UFC)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "publicacoes",
+   "itens": [
+    {
+     "ano": "2025",
+     "titulo": "O impacto das moedas digitais no sistema financeiro brasileiro: um estudo comparativo entre o DREX e USDC",
+     "desc": "Artigo · Revista DELOS · em coautoria",
+     "url": "https://doi.org/10.55905/rdelosv18.n75-249"
+    },
+    {
+     "ano": "2025",
+     "titulo": "Have Agricultural Derivatives and International Trade Boost the Brazilian Agricultural Sector? Empirical Evidence via Long-Run Non-Causality Test",
+     "desc": "Artigo · International Journal of Economics and Finance · em coautoria",
+     "url": "https://doi.org/10.5539/ijef.v17n8p36"
+    },
+    {
+     "ano": "2024",
+     "titulo": "Um breve ensaio sobre os derivativos agropecuários e o comércio internacional do setor agropecuário brasileiro",
+     "desc": "Livro · Atena Editora"
+    }
+   ],
+   "perfis": [
+    [
+     "lattes",
+     "Currículo Lattes",
+     "http://lattes.cnpq.br/4621567087056924"
+    ],
+    [
+     "orcid",
+     "ORCID",
+     "https://orcid.org/0000-0003-0781-4990"
+    ]
+   ]
+  },
+  {
+   "tipo": "episodio",
+   "id": "923psgYGqtU",
+   "numero": "12",
+   "data": "4 de novembro de 2026",
+   "titulo": "Cripto é para todo mundo?",
+   "com": "Com Otacilio Lobo e Francisco Paulo",
+   "inicio": 60
+  },
+  {
+   "tipo": "produtos"
+  },
+  {
+   "tipo": "newsletter"
+  },
+  {
+   "tipo": "parceria"
+  },
+  {
+   "tipo": "ascen"
+  }
+ ]
+}
 ]
