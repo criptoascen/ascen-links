@@ -7,7 +7,7 @@ Página de links própria da Ascen Cripto, substituta do Linktree.
 - último vídeo longo do YouTube (sem Shorts e sem Ascen Cast), feed `UULF` do canal UC9ht2vXJkPvEAn41qbaFVDA;
 - últimos 4 episódios do Ascen Cast, playlist PLGFtzIPkYqnk;
 - última edição da newsletter, feed do Substack;
-- último relatório do Research Free, lido da página ascencripto.com.br/research (link do Drive).
+- último relatório do Research Free, lido da página ascencripto.com.br/research (link da página do relatório).
 
 A GitHub Action `.github/workflows/atualizar.yml` roda às 07h17 e 19h47 (horário de São Paulo). Se uma fonte falhar, o valor anterior fica.
 Rodar na mão: aba Actions do GitHub, "Atualizar conteúdo", Run workflow. Local: `node scripts/atualizar.mjs`.

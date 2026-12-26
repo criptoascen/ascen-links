@@ -26,9 +26,13 @@ const tag = (xml, t) => { const m = xml.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?
 const leve = u => { const m = u.match(/substackcdn\.com\/image\/fetch\/[^/]*\/(https?%3A.*)$/); return m ? `https://substackcdn.com/image/fetch/w_480,c_limit,f_auto,q_auto:good,fl_progressive:steep/${m[1]}` : u; };
 
 async function texto(url) {
-  const r = await fetch(url, { headers: UA });
-  if (!r.ok) throw new Error(`${url} -> HTTP ${r.status}`);
-  return r.text();
+  // O YouTube devolve 503 de vez em quando (mais de madrugada): tenta até 3 vezes antes de desistir.
+  for (let tentativa = 1; ; tentativa++) {
+    const r = await fetch(url, { headers: UA });
+    if (r.ok) return r.text();
+    if (tentativa === 3 || !(r.status === 429 || r.status >= 500)) throw new Error(`${url} -> HTTP ${r.status}`);
+    await new Promise(ok => setTimeout(ok, tentativa * 5000));
+  }
 }
 
 async function videosYouTube(playlist) {
@@ -82,26 +86,22 @@ async function newsletter() {
   throw new Error(erros.join(' | '));
 }
 
-const MESES = { jan: 0, fev: 1, mar: 2, abr: 3, mai: 4, jun: 5, jul: 6, ago: 7, set: 8, out: 9, nov: 10, dez: 11 };
+// Desde 17/12/2026 os cards do site apontam para a página de cada relatório (/research/<slug>), não mais para o Drive.
+// Em cada card, a capa e a data (<time datetime>) vêm ANTES do link; o título está no texto alternativo da capa.
 async function research() {
   const html = await texto(PAG_RESEARCH);
   const achados = [];
-  const re = /href="(https:\/\/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)[^"]*)"/g;
-  const links = [...html.matchAll(re)];
-  links.forEach((m, k) => {
-    // Na página do Framer, título e data ficam DENTRO do link, logo depois do href.
-    const fim = k + 1 < links.length ? links[k + 1].index : m.index + 4000;
-    const trecho = html.slice(m.index + m[0].length, Math.min(fim, m.index + 4000));
-    const textos = trecho.replace(/^[^>]*>/, '').replace(/<[^>]+>/g, '§').split('§').map(s => ent(s)).filter(Boolean);
-    const iData = textos.findIndex(s => /^\d{1,2} de [a-zç]{3}\.? de \d{4}$/i.test(s));
-    if (iData < 1) return;
-    const [d, mes, ano] = textos[iData].replace('.', '').split(' de ');
-    const data = new Date(Date.UTC(+ano, MESES[mes.slice(0, 3).toLowerCase()], +d, 15)); // meio-dia em São Paulo
-    const tituloRel = textos[iData - 1];
-    if (!tituloRel || Number.isNaN(data.getTime())) return;
-    const img = (trecho.match(/https:\/\/framerusercontent\.com\/images\/[A-Za-z0-9]+\.(?:png|jpe?g|webp)/) || [])[0];
-    achados.push({ titulo: tituloRel, data: data.toISOString(), link: `https://drive.google.com/file/d/${m[2]}/view`, imagem: img ? img + '?scale-down-to=1024' : '' });
-  });
+  let inicio = 0;
+  for (const m of html.matchAll(/<a\b[^>]*href="(?:https:\/\/ascencripto\.com\.br|\.)?\/research\/([a-z0-9-]+)"[^>]*>/g)) {
+    const card = html.slice(inicio, m.index);
+    inicio = m.index + m[0].length;
+    const capa = [...card.matchAll(/<img\b[^>]*>/g)].map(x => x[0]).filter(x => /alt="Capa do relatório /.test(x)).pop();
+    const dia = [...card.matchAll(/<time datetime="(\d{4}-\d{2}-\d{2})/g)].map(x => x[1]).pop();
+    if (!capa || !dia) continue;
+    const titulo = ent(capa.match(/alt="Capa do relatório ([^"]+)"/)[1]);
+    const img = (capa.match(/https:\/\/framerusercontent\.com\/images\/[A-Za-z0-9]+\.(?:png|jpe?g|webp)/) || [])[0];
+    achados.push({ titulo, data: `${dia}T15:00:00.000Z`, link: `${PAG_RESEARCH}/${m[1]}`, imagem: img ? img + '?scale-down-to=1024' : '' }); // meio-dia em São Paulo
+  }
   if (!achados.length) throw new Error('nenhum relatório encontrado na página do Research');
   achados.sort((a, b) => b.data.localeCompare(a.data));
   return achados[0];
@@ -110,8 +110,10 @@ async function research() {
 const anterior = JSON.parse(await readFile(ARQ, 'utf8').catch(() => '{}'));
 const novo = { ...anterior };
 const erros = [];
+let fontes = 0;
 
 async function passo(nome, fn) {
+  fontes++;
   try { novo[nome] = await fn(); }
   catch (e) { erros.push(`${nome}: ${e.message}`); }
 }
@@ -185,4 +187,4 @@ if (mudou || !anterior.atualizado) novo.atualizado = new Date().toISOString();
 await writeFile(ARQ, JSON.stringify(novo, null, 2) + '\n');
 
 console.log(mudou ? 'data.json atualizado' : 'sem novidades');
-if (erros.length) { console.error('Falhas (valor anterior mantido):\n- ' + erros.join('\n- ')); process.exitCode = erros.length === 4 ? 1 : 0; }
+if (erros.length) { console.error('Falhas (valor anterior mantido):\n- ' + erros.join('\n- ')); process.exitCode = erros.length === fontes ? 1 : 0; /* vermelho só se TODAS as fontes falharem */ }
