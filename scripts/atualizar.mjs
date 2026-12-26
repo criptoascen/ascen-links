@@ -1,5 +1,5 @@
 // Atualiza data.json com o conteúdo mais recente da Ascen Cripto.
-// Roda na GitHub Action diária (Node 20+). Uso local: node scripts/atualizar.mjs
+// Roda na GitHub Action de hora em hora (Node 22). Uso local: node scripts/atualizar.mjs
 // Regra: se uma fonte falhar, mantém o valor anterior daquela seção.
 
 import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
@@ -112,10 +112,17 @@ const novo = { ...anterior };
 const erros = [];
 let fontes = 0;
 
+// Desde quando cada fonte está falhando. Falha curta (YouTube 503, TikTok 429) se resolve sozinha e não gera alerta;
+// fonte parada há mais de 48 h deixa a rodada vermelha, e o GitHub avisa por e-mail.
+const ARQ_FALHAS = new URL('falhas.json', import.meta.url);
+const LIMITE_HORAS = 48;
+const falhasAntes = JSON.parse(await readFile(ARQ_FALHAS, 'utf8').catch(() => '{}'));
+const falhas = {};
+
 async function passo(nome, fn) {
   fontes++;
   try { novo[nome] = await fn(); }
-  catch (e) { erros.push(`${nome}: ${e.message}`); }
+  catch (e) { erros.push(`${nome}: ${e.message}`); falhas[nome] = falhasAntes[nome] || new Date().toISOString(); }
 }
 
 await passo('video', async () => {
@@ -187,4 +194,10 @@ if (mudou || !anterior.atualizado) novo.atualizado = new Date().toISOString();
 await writeFile(ARQ, JSON.stringify(novo, null, 2) + '\n');
 
 console.log(mudou ? 'data.json atualizado' : 'sem novidades');
-if (erros.length) { console.error('Falhas (valor anterior mantido):\n- ' + erros.join('\n- ')); process.exitCode = erros.length === fontes ? 1 : 0; /* vermelho só se TODAS as fontes falharem */ }
+await writeFile(ARQ_FALHAS, JSON.stringify(falhas, null, 2) + '\n');
+
+if (erros.length) console.error('Falhas (valor anterior mantido):\n- ' + erros.join('\n- '));
+const paradas = Object.keys(falhas).filter(n => Date.now() - new Date(falhas[n]) > LIMITE_HORAS * 36e5);
+if (paradas.length) console.log(`::error::Fonte parada há mais de ${LIMITE_HORAS} h: ${paradas.map(n => `${n} (desde ${falhas[n].slice(0, 10)})`).join(', ')}`);
+if (erros.length === fontes) console.log('::error::Todas as fontes falharam nesta rodada');
+if (paradas.length || erros.length === fontes) process.exitCode = 1;
