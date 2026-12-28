@@ -1,8 +1,8 @@
 {
   "video": {
-    "id": "GanQcPms6Is",
-    "titulo": "COMO ABRIR UMA POOL DE LIQUIDEZ USANDO DÓLAR EMPRESTADO (PASSO A PASSO)",
-    "data": "2026-12-11T21:30:33+00:00"
+    "id": "pQMXG1-otfE",
+    "titulo": "Cada GERAÇÃO Enxerga o Bitcoin de Uma Forma Diferente?  #Bitcoin #Cripto #EducaçãoFinanceira",
+    "data": "2026-12-28T13:02:40+00:00"
   },
   "cast": [
     {
@@ -35,19 +35,19 @@
     }
   ],
   "newsletter": {
-    "titulo": "Vender à noite? O dinheiro vai ter trava | Agenda Cripto 2027 | Feliz Natal! 🎄",
-    "resumo": "MAIS: PF indicia Paulo Guedes | Bitcoin encosta nos US$ 50 mil | BC e CVM se unem para supervisionar tokens",
-    "link": "https://ascencriptonewsletter.substack.com/p/bc-limite-dinheiro-noite-fim-semana-cripto",
-    "data": "2026-12-25T10:01:52.000Z",
-    "imagem": "https://substackcdn.com/image/fetch/w_480,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0da4c967-5920-434f-931e-5bbc2b91bdc9_2362x1181.png"
+    "titulo": "A maior corretora dos EUA foi atacada no dia de Natal",
+    "resumo": "MAIS: Os planos das corretoras para o Brasil em 2027 | Minerar bitcoin custa mais do que ele vale | Ações em blockchain crescem seis vezes",
+    "link": "https://ascencriptonewsletter.substack.com/p/coinbase-ataque-hacker-natal",
+    "data": "2026-12-28T10:30:55.000Z",
+    "imagem": "https://substackcdn.com/image/fetch/w_480,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F68d95671-4b56-4073-9420-f8d0490a9877_2362x1181.png"
   },
   "research": {
-    "titulo": "Tron (TRX): A Rede das Stablecoins",
-    "data": "2026-11-16T15:00:00.000Z",
-    "link": "https://ascencripto.com.br/research/tron-trx",
-    "imagem": "https://framerusercontent.com/images/DO3t1mkidEVMyrrvxWBlxCdI3pw.png?scale-down-to=1024"
+    "titulo": "Retrospectiva 2026: O Preço Caiu e a Infraestrutura Resistiu",
+    "data": "2026-12-28T15:00:00.000Z",
+    "link": "https://ascencripto.com.br/research/retrospectiva-2026",
+    "imagem": "https://framerusercontent.com/images/EW2JOuC9cQgrsnOLfhtx3OU1nk.png?scale-down-to=1024"
   },
-  "atualizado": "2026-12-26T16:46:01.124Z",
+  "atualizado": "2026-12-28T22:44:11.237Z",
   "shorts": [
     {
       "id": "qbWLjgw_NXM",
@@ -81,6 +81,12 @@
     }
   ],
   "tiktok": [
+    {
+      "id": "7724339533516442881",
+      "titulo": "Cada GERAÇÃO Enxerga o Bitcoin de Uma Forma Diferente?",
+      "data": "2026-12-28T13:02:25.000Z",
+      "imagem": "assets/tt/7724339533516442881.jpg"
+    },
     {
       "id": "7722870875954957569",
       "titulo": "Cartas de um Diabo a seu Aprendiz: Livro que Faz Pensar",
@@ -122,12 +128,6 @@
       "titulo": "Como o Estudo e a Leitura Transformaram a minha vida",
       "data": "2026-12-14T14:04:45.000Z",
       "imagem": "assets/tt/7719160405284687125.jpg"
-    },
-    {
-      "id": "7717304354528709909",
-      "titulo": "Tokenização: O setor que revoluciona o mercado",
-      "data": "2026-12-09T14:02:20.000Z",
-      "imagem": "assets/tt/7717304354528709909.jpg"
     }
   ]
 }
