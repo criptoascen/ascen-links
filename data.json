@@ -47,8 +47,13 @@
     "link": "https://ascencripto.com.br/research/retrospectiva-2026",
     "imagem": "https://framerusercontent.com/images/EW2JOuC9cQgrsnOLfhtx3OU1nk.png?scale-down-to=1024"
   },
-  "atualizado": "2026-12-30T23:48:03.753Z",
+  "atualizado": "2026-12-31T15:28:57.241Z",
   "shorts": [
+    {
+      "id": "AsXTNsidqHA",
+      "titulo": "IA para Aprender Mais Rápido: Ciência de Foguete em Uma Semana",
+      "data": "2026-12-31T14:00:30+00:00"
+    },
     {
       "id": "aQmZVfaNp-g",
       "titulo": "POOL de LIQUIDEZ: A Casa de Câmbio das Finanças Descentralizas (DeFi)",
@@ -73,14 +78,15 @@
       "id": "qbWLjgw_NXM",
       "titulo": "Cartas de um Diabo a seu Aprendiz: Livro que Faz Pensar",
       "data": "2026-12-24T14:00:37+00:00"
-    },
-    {
-      "id": "Do6G-8bonE8",
-      "titulo": "Bitcoin: A Revolução do Dinheiro que Cabe na Sua Cabeça",
-      "data": "2026-12-23T11:00:06+00:00"
     }
   ],
   "tiktok": [
+    {
+      "id": "7725469016487382273",
+      "titulo": "IA para Aprender Mais Rápido: Ciência de Foguete em Uma Semana",
+      "data": "2026-12-31T14:05:23.000Z",
+      "imagem": "assets/tt/7725469016487382273.jpg"
+    },
     {
       "id": "7725097460586122504",
       "titulo": "Criptomoedas: Lucrando com Baixas (Estratégia Simples!)",
@@ -122,12 +128,6 @@
       "titulo": "MÁQUINA DO TEMPO CRIPTO | 30/07/2015: nasce a Ethereum, a \"máquina de venda automática\" do mundo cripto. E se uma máquina de venda automática pudesse vender qualquer coisa, sem ninguém no balcão? É uma boa forma de entender a Ethereum. 📌 A linha do tempo: * Nov/2013: Vitalik Buterin, então com 19 anos, compartilha o whitepaper da Ethereum. * Jul–set/2014: venda pública de ether por bitcoin (mais de 31 mil BTC, ~US$ 18 milhões na época). * 30/07/2015: a rede entra no ar na versão Frontier O Bitcoin foi criado pra enviar valor de pessoa pra pessoa. A Ethereum propôs algo maior: uma rede onde qualquer pessoa pode publicar programas, os contratos inteligentes, que rodam sozinhos, exatamente como foram escritos. Funciona como a máquina de venda: você põe a moeda, aperta o botão e o produto sai. A regra está no código. A Frontier era uma versão simples, feita pra desenvolvedores: um território novo. E o que se construiu sobre ela? Stablecoins, aplicativos financeiros sem banco (o DeFi) e versões digitais de ativos do mundo real: a tokenização. Hoje, a Ethereum hospeda cerca de 48% das stablecoins e entre 41% e 47% dos ativos do mundo real tokenizados, segundo medições de outubro de 2026 (os números variam por fonte), e grandes gestoras já tokenizam fundos nela. Tudo isso começou com uma ideia ousada e uma equipe de cofundadores. A tecnologia segue evoluindo, mas lembre: criptomoedas envolvem risco. Isso é história, não recomendação de investimento. 🎬 As cenas ilustrativas foram criadas com IA. As capturas e notícias mostradas são reais, com a fonte creditada: ethereum.org, Ethereum Foundation (30/07/2015) e Crypto Briefing.",
       "data": "2026-12-14T21:05:33.000Z",
       "imagem": "assets/tt/7719268843259956501.jpg"
-    },
-    {
-      "id": "7719261646136298804",
-      "titulo": "Entre o desespero de quem vende e a euforia de quem compra, existe um período de silêncio ao qual poucos prestam atenção. O interesse diminui, as notícias perdem força e o Bitcoin parece esquecido. Mas o silêncio do mercado não significa ausência de movimento. Entender os ciclos também é entender o valor da paciência.",
-      "data": "2026-12-14T20:37:37.000Z",
-      "imagem": "assets/tt/7719261646136298804.jpg"
     }
   ]
 }
